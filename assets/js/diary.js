@@ -179,12 +179,13 @@
     rows.slice(1).forEach(function (r) {
       var g = function (k) { return c[k] >= 0 ? r[c[k]] : (k === 'sym' && c.sym === -2 ? fsym.toUpperCase() : ''); };
       var date = toDate(g('date')); if (!date) return;
-      if (/^true$/i.test(String(g('shadow')).trim()) || /^SH_/i.test(String(g('result')).trim())) return;   // practice (shadow) trades are not real trades
+      var practice = /^true$/i.test(String(g('shadow')).trim()) || /^SH_/i.test(String(g('result')).trim());   // shadow / paper trade: kept, marked as practice
       var sd = String(g('side')).toLowerCase(), side = /short|sell|^s$/.test(sd) ? 'short' : 'long';
       if (c.side < 0 && c.tin >= 0 && c.tout >= 0 && H[c.tin].indexOf('bought') >= 0) side = new Date(g('tin')) <= new Date(g('tout')) ? 'long' : 'short';
       var t = { date: date, tin: toTime(g('tin')), tout: toTime(g('tout')), symbol: String(g('sym')).trim(), kind: 'futures', side: side, qty: Math.abs(num(g('qty')) || 1),
                 entry: num(g('entry')), exit: num(g('exit')), pnl: num(g('pnl')), fees: Math.abs(num(g('fees')) || 0), account: String(g('acct')).trim(),
                 setup: String(g('setup')).trim(), grade: '', notes: String(g('notes')).trim() };
+      if (practice) { t.account = (t.account || 'Account') + ' (practice)'; t.setup = t.setup || 'Practice'; }
       if (/^[A-Z]{1,5}\s*\d{6}[CP]/.test(t.symbol.toUpperCase()) || /\d+(\.\d+)?\s*[CP]$/i.test(t.symbol)) t.kind = 'option';
       if (t.pnl == null) t.pnl = autoPnl(t);
       if (t.pnl == null) return;
@@ -195,7 +196,7 @@
 
   var BADFILE = 'That file is not a trade list we can read. Use a NinjaTrader Trades export, a Tradovate Performance report, a DDAlgo log or trades file, a Live Hub log, or any CSV with date, symbol and P&L columns.';
   function importLog(text) {
-    var lines = text.split(/\r?\n/), out = [], open = {}, qty = {}, sym = null;
+    var lines = text.split(/\r?\n/), out = [], open = {}, qty = {}, sym = null, shadows = 0;
     var head = /^(\d{4}-\d{2}-\d{2})[ T](\d{2}:\d{2})(?::\d{2})?\s+\[([^\]]+)\]\s+(.*)$/;
     lines.forEach(function (ln) {
       ln = ln.trim(); if (!ln) return;
@@ -212,7 +213,7 @@
       var d = m[1], t = m[2], acct = m[3], body = m[4];
       var sm = body.match(/DDAlgo\s+(MNQ|MES|NQ|ES|YM|RTY|CL|GC)\s+v/); if (sm) sym = sm[1];
       var q = body.match(/\|\s*(\d+)\s+contracts?\s*\|/); if (q) qty[acct] = +q[1];
-      if (/SHADOW/.test(body)) return;   // practice entries, not real trades
+      if (/SHADOW/.test(body)) { shadows++; return; }   // the log has no result line for practice entries (the trades file has them)
       var e = body.match(/:\s+(LONG|SHORT)\s+\[[^\]]*\]\s+@\s+([\d.]+)\s+TP:([\d.]+)\S*\s+SL:([\d.]+)/);
       if (e) { open[acct] = { date: d, tin: t, side: e[1].toLowerCase(), entry: +e[2], tp: +e[3], sl: +e[4] }; return; }
       var r = body.match(/TRADE RESULT\s*\|[^|]*\|\s*Exit:(\w+)\s*\|\s*PnL:\$?([+-]?[\d,.]+)/);
@@ -222,12 +223,15 @@
                    exit: r[1] === 'TP' ? o.tp : (r[1] === 'SL' ? o.sl : null), pnl: +r[2].replace(/,/g, ''), fees: 0, account: acct, setup: 'DDAlgo', grade: '', notes: 'Exit: ' + r[1] });
       }
     });
+    out.shadows = shadows;
     return out;
   }
   function importFile(text, fname) {
     var first = text.replace(/^\uFEFF/, '').trim().split(/\r?\n/)[0] || '';
     if (first.charAt(0) === '{' || /^\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}(:\d{2})?\s+\[/.test(first)) {
-      var lg = importLog(text); if (!lg.length) throw new Error('No finished real trades in that log (practice / shadow trades are skipped).'); return lg;
+      var lg = importLog(text);
+      if (!lg.length) throw new Error(lg.shadows ? 'That log only has practice (shadow) entries, and the log never writes their results. Import the matching DDAlgo_..._trades.csv instead: it has every practice trade with its P&L.' : 'No finished trades in that log.');
+      return lg;
     }
     return importRows(parseCSV(text.replace(/^\uFEFF/, '')), fname);
   }
@@ -314,7 +318,8 @@
   function runOpt() {
     var O = $('#dopt'); O.textContent = '';
     var days = byDay(VIEW).map(function (d) { return { date: d.date, trades: d.trades }; });
-    if (days.length < 10) { O.appendChild(el('p', { cls: 'empty', text: 'Log at least 10 trading days to compare accounts. You have ' + days.length + '.' })); return; }
+    if (days.length < 5) { O.appendChild(el('p', { cls: 'empty', text: 'Log at least 5 trading days to compare accounts. You have ' + days.length + '.' })); return; }
+    if (days.length < 20) O.appendChild(el('p', { cls: 'dnote', text: 'Only ' + days.length + ' trading days so far: read this as a rough first look. It gets more reliable past 20 days.' }));
     var prices = {}; $$('.dprice').forEach(function (i) { var v = num(i.value); if (v != null) prices[i.dataset.id] = v; });
     var res = window.DiaryFirms.optimize(days, { prices: prices, personalBalance: num($('#pbal').value) || 2500, personalSize: num($('#psize').value) || 100 });
     var best = res[0];
@@ -382,7 +387,14 @@
     $('#dcancel').addEventListener('click', resetForm);
     $('#dfile').addEventListener('change', function (ev) {
       var file = ev.target.files[0]; if (!file) return;
-      file.text().then(function (txt) { var tr = importFile(txt, file.name); if (!tr.length) throw new Error('No trades found in that file.'); return Store.add(tr).then(function () { alertBox('Imported ' + tr.length + ' trades.', true); return load(); }); })
+      file.text().then(function (txt) {
+        var tr = importFile(txt, file.name); if (!tr.length) throw new Error('No trades found in that file.');
+        var key = function (x) { return [x.date, x.tin || '', x.tout || '', x.symbol, x.side, +x.entry || 0, Math.round(+x.pnl * 100), x.account || ''].join('|'); };
+        var have = {}; ALL.forEach(function (x) { have[key(x)] = 1; });
+        var fresh = tr.filter(function (x) { var k = key(x); if (have[k]) return false; have[k] = 1; return true; }), dup = tr.length - fresh.length;
+        if (!fresh.length) throw new Error('All ' + tr.length + ' trades in that file are already in your diary.');
+        var prac = fresh.filter(function (x) { return / \(practice\)$/.test(x.account || ''); }).length;
+        return Store.add(fresh).then(function () { alertBox('Imported ' + fresh.length + ' trades' + (prac ? ' (' + prac + ' of them practice)' : '') + (dup ? '; skipped ' + dup + ' already in your diary' : '') + '.', true); return load(); }); })
         .catch(function (e) { alertBox(e.message || String(e)); }).then(function () { ev.target.value = ''; });
     });
     $('#dexport').addEventListener('click', exportCSV);
