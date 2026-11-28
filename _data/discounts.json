@@ -1,8 +1,23 @@
 {
   "updated": "2026-11-28",
   "firms": [
-    {"name": "Lucid Trading", "what": "Futures evaluations and funded accounts", "code": "DaddyDersch", "url": "https://lucidtrading.com"},
-    {"name": "FundedNext Futures", "what": "Futures evaluations and funded accounts", "code": "Daddyd", "url": "https://fundednext.com/futures"},
-    {"name": "Tradeify", "what": "Futures evaluations and funded accounts", "code": "DaddyDersch", "url": "https://tradeify.co/?ref=DaddyDersch"}
+    {
+      "name": "Lucid Trading",
+      "what": "Futures evaluations and funded accounts",
+      "code": "DaddyDersch",
+      "url": "https://lucidtrading.com"
+    },
+    {
+      "name": "FundedNext Futures",
+      "what": "Futures evaluations and funded accounts",
+      "code": "Daddyd",
+      "url": "https://fundednext.com/?fpr=DADDYD"
+    },
+    {
+      "name": "Tradeify",
+      "what": "Futures evaluations and funded accounts",
+      "code": "DaddyDersch",
+      "url": "https://tradeify.co/?ref=DaddyDersch"
+    }
   ]
 }
