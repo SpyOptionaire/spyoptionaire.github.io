@@ -1,0 +1,100 @@
+{
+  "start-here": [
+    {"q": "What is this site's main goal?", "a": ["Send buy and sell signals to copy", "Teach the why behind every trade so you can make your own calls", "Predict exactly where the market goes"], "c": 1, "w": "It's a teaching site, not a signal service. Every plan comes with a why and a level that proves it wrong."},
+    {"q": "How are the plans in the posts written?", "a": ["As certain predictions", "As 'if / then' plans with a bull case and a bear case", "As one direction only"], "c": 1, "w": "The job is not to predict; it's to give both cases and the level that proves each one."},
+    {"q": "About how many trading days are there in a year?", "a": ["100", "250", "365"], "c": 1, "w": "About 250. You don't need to make a year's profit in one day."},
+    {"q": "A $250-a-day average over a year of trading days comes to about:", "a": ["$25,000", "$62,500", "$125,000"], "c": 1, "w": "$250 x 250 trading days = $62,500."},
+    {"q": "What is called the number one killer of traders?", "a": ["Greed", "Commissions", "Bad internet"], "c": 0, "w": "Greed. Most blown accounts come from turning a good day into a bad one with 'one more trade'."}
+  ],
+  "risk-management": [
+    {"q": "Your average winner is 10% and your average loser is 20%. What win rate do you need just to break even?", "a": ["33%", "50%", "67%"], "c": 2, "w": "Breakeven win rate = loss / (win + loss) = 20 / 30 = 67%."},
+    {"q": "You lose 50% of an account. How much do you need to make back to get to even?", "a": ["50%", "75%", "100%"], "c": 2, "w": "Half of the account has to double: +100%."},
+    {"q": "What really turned 6 red weeks out of 8 into 8 green weeks in a row?", "a": ["A new indicator", "Closing losers at the stop instead of holding them", "Trading more often"], "c": 1, "w": "The trades were mostly the same; the stop losses were the difference."},
+    {"q": "After a bad stretch, what should you do with your size?", "a": ["Size up to win it back", "Size down hard and build back slowly", "Keep it the same"], "c": 1, "w": "Size down, focus on percent not dollars, and size back up slowly as the trades come back."},
+    {"q": "What's the rule after two red trades in a row?", "a": ["Double the next trade", "Step back and wait for a clean setup", "Switch to a different ticker"], "c": 1, "w": "Two red trades in a row: step back, reset, and wait."}
+  ],
+  "price-action": [
+    {"q": "Which breaks a level?", "a": ["A wick through it", "A candle body closing through it", "Price touching it"], "c": 1, "w": "A wick only tests a level. A body close through it breaks it."},
+    {"q": "A failed breakdown (price drops under a level and can't stay there) usually leans:", "a": ["Bullish", "Bearish", "Neither"], "c": 0, "w": "When sellers can't hold price under a level, buyers usually take over."},
+    {"q": "Which chart is used for the intraday trend?", "a": ["1-minute", "15-minute", "Monthly"], "c": 1, "w": "15-minute for the trend, 1-5 minute for the entry, daily and weekly for the story."},
+    {"q": "Price is stuck in a range with overlapping candles. What's the play?", "a": ["Trade every break", "Sit out until a clean move starts", "Add size"], "c": 1, "w": "Recognize chop and sit out. Cash is a position."},
+    {"q": "Which are the main reversal signs at a level?", "a": ["Double tops/bottoms and dojis", "Any green candle", "News headlines"], "c": 0, "w": "Double bottoms, double tops and dojis at a level, plus failed breakouts and breakdowns."}
+  ],
+  "supply-demand-levels": [
+    {"q": "A supply level later tends to act as:", "a": ["Support", "Resistance", "Nothing"], "c": 1, "w": "Supply is where sellers took over; later it acts as resistance."},
+    {"q": "Which is true?", "a": ["Every resistance is supply", "Every supply is a resistance", "Supply and resistance are unrelated"], "c": 1, "w": "Every supply is a resistance, but not every resistance is supply."},
+    {"q": "In a level-to-level trade, where does the stop go?", "a": ["A fixed 2 points away", "A full candle close beyond the level you entered at", "No stop needed"], "c": 1, "w": "If the level breaks on a close, you're wrong; get out."},
+    {"q": "Which moving average fights are usually the strongest and longest?", "a": ["The 50, 100 and 200 EMA", "The 3 EMA", "The 8 EMA on the 1-minute chart"], "c": 0, "w": "The 50/100/200 EMAs are multi-day battles."},
+    {"q": "What does IMBALANCED mean in the posts?", "a": ["Volume was low", "Price closed and held under its previous daily demand (or over supply)", "The market is closed"], "c": 1, "w": "The old level flipped and price is holding on the other side of it."}
+  ],
+  "entries-exits": [
+    {"q": "Before you click, which three things should you know?", "a": ["Why, where you're wrong, where you take profit", "The news, the weather, the time", "Your P&L, your goal, your mood"], "c": 0, "w": "The setup, the stop and the target. If you can't answer all three, it isn't a trade yet."},
+    {"q": "What does a bracket (OCO) order do?", "a": ["Doubles your size", "Sends your stop and target with the entry", "Delays your entry"], "c": 1, "w": "When one fills, the other cancels. It keeps you mechanical."},
+    {"q": "On futures, why avoid a stop-limit for your stop?", "a": ["It costs more", "In a fast move it can skip past and not fill", "It isn't allowed"], "c": 1, "w": "A plain stop becomes a market order and fills."},
+    {"q": "A green trade stalls. What does the lesson say?", "a": ["Hold, it will come back", "Get out; never let a green trade go red", "Add to it"], "c": 1, "w": "You can always re-enter; you can't always get back your profits."},
+    {"q": "In fast FOMC spikes, which exit order is safer?", "a": ["Market", "Trailing", "Limit"], "c": 2, "w": "Market and trailing orders get terrible fills in spikes; use limits."}
+  ],
+  "options": [
+    {"q": "A put gains value when the stock goes:", "a": ["Up", "Down", "Sideways"], "c": 1, "w": "Calls gain on the way up, puts on the way down."},
+    {"q": "When you buy an option, the most you can lose is:", "a": ["The premium you paid", "Unlimited", "The strike price"], "c": 0, "w": "A bought option can only go to zero."},
+    {"q": "What does theta do?", "a": ["Adds value every day", "Takes value away every day as time passes", "Measures volume"], "c": 1, "w": "Theta is the daily time decay. It eats options when price stalls."},
+    {"q": "On a clear trend day, the lesson's rule of thumb for DTE is:", "a": ["0 DTE always", "3-4 DTE", "30+ DTE"], "c": 1, "w": "Trend days: 3-4 DTE. Range or untrusted days: 5-6 DTE."},
+    {"q": "For quick index scalps, which strikes tend to move best?", "a": ["Far out of the money", "In the money or at the money", "It doesn't matter"], "c": 1, "w": "One strike in the money usually pays and moves the best; far OTM is a lotto."}
+  ],
+  "futures": [
+    {"q": "One point on ES (S&P 500 futures) is worth:", "a": ["$5", "$20", "$50"], "c": 2, "w": "ES $50, MES $5, NQ $20, MNQ $2 a point."},
+    {"q": "One point on MNQ (micro Nasdaq) is worth:", "a": ["$2", "$5", "$20"], "c": 0, "w": "MNQ is one tenth of NQ: $2 a point."},
+    {"q": "You'll risk $250 and the stop is 10 points. How many MES fit?", "a": ["1", "5", "10"], "c": 1, "w": "10 points x $5 = $50 per MES; $250 / $50 = 5."},
+    {"q": "Which is a real downside of futures vs bought options?", "a": ["Time decay", "Losses aren't capped by a premium", "You can't go short"], "c": 1, "w": "No time decay, but your stop is your only protection."},
+    {"q": "What's the path the lesson recommends?", "a": ["Own money with full contracts first", "Paper, then a prop firm, then your own money with micros", "Skip practice"], "c": 1, "w": "Paper, prop, micros, then add size slowly."}
+  ],
+  "prop-firms": [
+    {"q": "$50,000 account, $2,000 drawdown, live (intraday) trailing. A trade goes +$500 open, then closes -$1,000. Where's the floor?", "a": ["$48,000", "$48,500", "$49,000"], "c": 1, "w": "The floor trails your highest balance including open profit: $50,500 - $2,000 = $48,500."},
+    {"q": "With end-of-day trailing, what moves the floor?", "a": ["Your intraday high", "Your closing balance", "Nothing, it's fixed"], "c": 1, "w": "End-of-day trailing follows closing balances only."},
+    {"q": "$2,500 target, 40% consistency rule, best day $1,200. What total profit do you need to pass?", "a": ["$2,500", "$3,000", "$1,200"], "c": 1, "w": "$1,200 / 0.40 = $3,000."},
+    {"q": "Right after you request a payout, you should:", "a": ["Trade bigger", "Not trade that account until it's confirmed", "Close the account"], "c": 1, "w": "If you trade and blow it before the payout clears, you can lose the payout."},
+    {"q": "What passes evals?", "a": ["Max size on day one", "Base hits: take profits quickly and often", "Holding every trade overnight"], "c": 1, "w": "Passing is 100% base hits. Max size is how trailing drawdowns get eaten."}
+  ],
+  "news-calendar": [
+    {"q": "The monthly jobs report usually comes out:", "a": ["The first Friday of the month at 8:30 AM ET", "Every Wednesday at 2 PM ET", "The last Monday of the month"], "c": 0, "w": "Usually the first Friday at 8:30 AM ET."},
+    {"q": "What time are FOMC rate decisions released?", "a": ["8:30 AM ET", "2:00 PM ET", "4:00 PM ET"], "c": 1, "w": "2:00 PM ET, with the press conference at 2:30."},
+    {"q": "How does the lesson describe FOMC days?", "a": ["The cleanest trend days", "Usually choppy, and the first move often reverses", "Always green"], "c": 1, "w": "Choppy, with big spikes; the first move often gets reversed the next day."},
+    {"q": "When did CPI straddles and strangles tend to pay?", "a": ["Always", "Only when volatility spiked into the print", "Never"], "c": 1, "w": "When VIX didn't react, they lost. Lotto size at most."},
+    {"q": "What should you build before CPI?", "a": ["An expected range from the consensus and forecasts", "A big position", "Nothing"], "c": 0, "w": "Then react to where the print lands against the range."}
+  ],
+  "psychology": [
+    {"q": "You hit your daily goal. What's the boring fix that works?", "a": ["One more trade", "You're done for the day", "Double the size"], "c": 1, "w": "Most blown days start with 'one more trade' after a good morning."},
+    {"q": "After a red day you should:", "a": ["Trade bigger to win it back", "Get smaller and take fewer trades", "Raise your daily loss limit"], "c": 1, "w": "Never raise your loss limit mid-day. Slow down after a loss."},
+    {"q": "'Cash is a position' means:", "a": ["Always be in a trade", "Sitting out is a valid choice when there's no setup", "Hold cash forever"], "c": 1, "w": "Recognizing a no-trade day is an expert-level decision."},
+    {"q": "What does 'aggressive without being reckless' mean?", "a": ["Take every trade", "Take the clean setup at a key level with a tight plan", "Never take risk"], "c": 1, "w": "Avoid both paralysis and recklessness."},
+    {"q": "Your system is cold for weeks. What helps?", "a": ["Force more trades", "Size down, take time off, or paper trade", "Switch systems every day"], "c": 1, "w": "No strategy works in every market. Rebuild confidence without bleeding the account."}
+  ],
+  "journal": [
+    {"q": "Why journal?", "a": ["Your memory remembers the big wins and forgets the small losses", "It's required by brokers", "To post screenshots"], "c": 0, "w": "A journal shows what you actually do."},
+    {"q": "Which belongs in every journal entry?", "a": ["Why you took the trade and what you learned", "Only the P&L", "Only winners"], "c": 0, "w": "The why is what lets you find your leak."},
+    {"q": "Win rate 55%, breakeven win rate 51%. You are:", "a": ["4 points over breakeven", "Losing money", "Exactly breakeven"], "c": 0, "w": "Compare your win rate to your breakeven win rate, not to 50%."},
+    {"q": "A profit factor of 1.5 means:", "a": ["You won $1.50 for every $1 you lost", "You won 1.5 trades a day", "50% win rate"], "c": 0, "w": "Profit factor = gross wins / gross losses."},
+    {"q": "In a weekly review you find three leaks. What should you fix next week?", "a": ["All three at once", "The single biggest one", "None"], "c": 1, "w": "Fix one leak at a time."}
+  ],
+  "reading-the-ta": [
+    {"q": "In a levels box, which comes first in the Supply line?", "a": ["The nearest supply above price", "The farthest one", "A random level"], "c": 0, "w": "Supply above price and demand below, nearest first."},
+    {"q": "What does the note in brackets after a level mean, like (weekly) or (200ema)?", "a": ["The why behind the level", "The time it will be hit", "The size to trade"], "c": 0, "w": "Every level comes with a reason."},
+    {"q": "A level in the post is:", "a": ["A promise price gets there", "The next level to watch", "A buy signal"], "c": 1, "w": "It's the next one to watch, not a call that it gets hit."},
+    {"q": "Why are bull and bear triggers written as a CLOSE over or under?", "a": ["A wick through the level doesn't count", "Closes happen less often", "It's just style"], "c": 0, "w": "Wicks test levels; closes break them."},
+    {"q": "Which post comes out about 9 AM ET?", "a": ["Pre-market", "Daily", "Weekly"], "c": 0, "w": "Pre-market about 9 AM, daily after the close, weekly on Fridays."}
+  ],
+  "bitcoin": [
+    {"q": "Where do the Bitcoin levels in the posts come from?", "a": ["A crypto exchange's price", "CME Bitcoin futures (MBT)", "A news site"], "c": 1, "w": "They're based on CME Bitcoin futures."},
+    {"q": "One MBT contract is:", "a": ["One bitcoin", "One tenth of a bitcoin", "Five bitcoin"], "c": 1, "w": "MBT is the micro: one tenth of a bitcoin."},
+    {"q": "Since May 29, 2026, CME crypto futures trade:", "a": ["Weekdays only", "Around the clock, seven days a week", "Only during US hours"], "c": 1, "w": "24/7 with short maintenance breaks; weekend volume is thin."},
+    {"q": "Bitcoin closes and holds under its previous daily demand. In the posts that's called:", "a": ["Imbalanced", "Balanced", "Extreme momentum"], "c": 0, "w": "Same word, same meaning as for SPY or QQQ."},
+    {"q": "Compared with SPY, Bitcoin's moves are usually:", "a": ["Smaller", "Bigger in percent terms", "The same"], "c": 1, "w": "A few percent in a day is normal for Bitcoin, so its levels sit further apart."}
+  ],
+  "beyond-day-trading": [
+    {"q": "About how much of your total portfolio should day trading be at most?", "a": ["10-20%", "50%", "100%"], "c": 0, "w": "The rest belongs in long-term investments you don't trade."},
+    {"q": "'Time in the market beats timing the market' means:", "a": ["Hold quality investments for years instead of jumping in and out", "Trade more often", "Only buy at the bottom"], "c": 0, "w": "Long term means five years at the least, ideally twenty or more."},
+    {"q": "Buying a little every month through a drop is called:", "a": ["Dollar-cost averaging", "Margin trading", "Shorting"], "c": 0, "w": "It lowers the average cost and speeds up the recovery."},
+    {"q": "PEG ratio is:", "a": ["P/E divided by the earnings growth rate", "Price divided by sales", "Dividends divided by price"], "c": 0, "w": "It adjusts P/E for how fast earnings grow; around 1 is often called fair."},
+    {"q": "A yearly outlook should give:", "a": ["One exact price target", "A bull range and a bear range", "No numbers"], "c": 1, "w": "The job is the bull case and the bear case, not a prediction."}
+  ]
+}

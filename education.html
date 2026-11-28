@@ -7,7 +7,7 @@ permalink: /education/
 <link rel="stylesheet" href="{{ '/assets/css/education.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 <section class="hero">
   <h1>Learn to trade, in plain words</h1>
-  <p>Thirteen short modules built from years of DaddyDersch's lessons, live classes and answers to members. Not signals: the why behind every trade, so you can make your own calls.</p>
+  <p>Fourteen short modules built from years of DaddyDersch's lessons, live classes and answers to members. Not signals: the why behind every trade, so you can make your own calls.</p>
 </section>
 
 <div class="card">
@@ -24,12 +24,14 @@ permalink: /education/
 
 <div class="mods">
 {% for m in site.data.education.modules %}
-  <a class="mod" href="{{ '/education/' | append: m.slug | append: '/' | relative_url }}"><span class="mn">Module {{ m.n }}</span><span class="mt">{{ m.title }}</span><span class="mb">{{ m.blurb }}</span></a>
+  <a class="mod" data-slug="{{ m.slug }}" href="{{ '/education/' | append: m.slug | append: '/' | relative_url }}"><span class="mn">Module {{ m.n }}</span><span class="mt">{{ m.title }}</span><span class="mb">{{ m.blurb }}</span></a>
 {% endfor %}
   <a class="mod" href="{{ '/education/glossary/' | relative_url }}"><span class="mn">Reference</span><span class="mt">Glossary</span><span class="mb">Every word used on the site, in plain English: levels, indicators, options, futures and prop firm terms.</span></a>
 </div>
 
+<script src="{{ '/assets/js/quiz.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 <div class="note">
+  <p>Each module ends with a 5-question quiz. Modules you've passed (4 of 5 or better) get a check mark here, on this device.</p>
   <p><b>Live classes.</b> Full recordings are on the <a href="https://www.youtube.com/@spyoptionaire8545">SpyOptionaire YouTube channel</a>, and the key ones are inside the modules.</p>
   <p>Education only, not financial advice. You are responsible for your own trades.</p>
 </div>

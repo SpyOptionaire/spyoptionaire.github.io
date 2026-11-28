@@ -9,6 +9,15 @@ layout: default
   <h1>{{ cur.title }}</h1>
   <p class="lead">{{ cur.blurb }}</p>
   {{ content }}
+  {% assign Q = site.data.quizzes[page.slug] %}{% if Q %}
+  <section class="quiz-wrap">
+    <h2>Quick quiz</h2>
+    <p class="qnote">Five questions. Tap an answer to check it.</p>
+    <div id="quiz" data-slug="{{ page.slug }}"></div>
+  </section>
+  <script>window.QUIZ = {{ Q | jsonify }};</script>
+  <script src="{{ '/assets/js/quiz.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+  {% endif %}
   <nav class="lnav">
     {% if cur.n > 1 %}{% assign p = M[pi] %}<a class="prev" href="{{ '/education/' | append: p.slug | append: '/' | relative_url }}"><span>&larr; Module {{ p.n }}</span>{{ p.title }}</a>{% else %}<span></span>{% endif %}
     {% if cur.n < M.size %}{% assign q = M[ni] %}<a class="next" href="{{ '/education/' | append: q.slug | append: '/' | relative_url }}"><span>Module {{ q.n }} &rarr;</span>{{ q.title }}</a>{% endif %}

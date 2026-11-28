@@ -1,17 +1,88 @@
 {
   "modules": [
-    {"n": 1, "slug": "start-here", "title": "Start here", "blurb": "How DaddyDersch trades, what this site is (and isn't), and the mindset that keeps you in the game."},
-    {"n": 2, "slug": "risk-management", "title": "Risk management", "blurb": "The 10/20 rule, win-rate math, why losses are so hard to recover, sizing, and when to size down."},
-    {"n": 3, "slug": "price-action", "title": "Charts and price action", "blurb": "Candles and timeframes, waiting for confirmation, the patterns he uses most, trend days vs chop, the opening range."},
-    {"n": 4, "slug": "supply-demand-levels", "title": "Supply, demand and levels", "blurb": "What supply and demand are, level-to-level trading, EMAs as levels, and what 'imbalanced' means."},
-    {"n": 5, "slug": "entries-exits", "title": "Entries and exits", "blurb": "Plan the trade before you click, brackets, never let a green trade go red, and why profits are king."},
-    {"n": 6, "slug": "options", "title": "Options for day traders", "blurb": "Calls and puts in plain words, choosing DTE and strikes, theta and IV, and why 0DTE changed the market."},
-    {"n": 7, "slug": "futures", "title": "Futures", "blurb": "What futures are, contract sizes, hours, account size, brackets, and moving over from options."},
-    {"n": 8, "slug": "prop-firms", "title": "Prop firms", "blurb": "Evals, funded accounts and payouts, drawdown types and consistency rules with worked math, and how to pass."},
-    {"n": 9, "slug": "news-calendar", "title": "News days and the calendar", "blurb": "CPI, FOMC, jobs and expiration days: what usually happens, and why trading the number rarely pays."},
-    {"n": 10, "slug": "psychology", "title": "Trading psychology", "blurb": "Greed, the 'one more trade' trap, tilt, over-confidence, and why cash is a position."},
-    {"n": 11, "slug": "journal", "title": "Your journal and weekly review", "blurb": "What to log, how a review finds your leak, and how to read your own stats."},
-    {"n": 12, "slug": "reading-the-ta", "title": "How to read the TA posts", "blurb": "How the pre-market, daily and weekly posts are built, and what each word in them means."},
-    {"n": 13, "slug": "beyond-day-trading", "title": "Beyond day trading", "blurb": "Time in the market, where day-trading profits go, valuation basics, and building a yearly outlook."}
+    {
+      "n": 1,
+      "slug": "start-here",
+      "title": "Start here",
+      "blurb": "How DaddyDersch trades, what this site is (and isn't), and the mindset that keeps you in the game."
+    },
+    {
+      "n": 2,
+      "slug": "risk-management",
+      "title": "Risk management",
+      "blurb": "The 10/20 rule, win-rate math, why losses are so hard to recover, sizing, and when to size down."
+    },
+    {
+      "n": 3,
+      "slug": "price-action",
+      "title": "Charts and price action",
+      "blurb": "Candles and timeframes, waiting for confirmation, the patterns he uses most, trend days vs chop, the opening range."
+    },
+    {
+      "n": 4,
+      "slug": "supply-demand-levels",
+      "title": "Supply, demand and levels",
+      "blurb": "What supply and demand are, level-to-level trading, EMAs as levels, and what 'imbalanced' means."
+    },
+    {
+      "n": 5,
+      "slug": "entries-exits",
+      "title": "Entries and exits",
+      "blurb": "Plan the trade before you click, brackets, never let a green trade go red, and why profits are king."
+    },
+    {
+      "n": 6,
+      "slug": "options",
+      "title": "Options for day traders",
+      "blurb": "Calls and puts in plain words, choosing DTE and strikes, theta and IV, and why 0DTE changed the market."
+    },
+    {
+      "n": 7,
+      "slug": "futures",
+      "title": "Futures",
+      "blurb": "What futures are, contract sizes, hours, account size, brackets, and moving over from options."
+    },
+    {
+      "n": 8,
+      "slug": "prop-firms",
+      "title": "Prop firms",
+      "blurb": "Evals, funded accounts and payouts, drawdown types and consistency rules with worked math, and how to pass."
+    },
+    {
+      "n": 9,
+      "slug": "news-calendar",
+      "title": "News days and the calendar",
+      "blurb": "CPI, FOMC, jobs and expiration days: what usually happens, and why trading the number rarely pays."
+    },
+    {
+      "n": 10,
+      "slug": "psychology",
+      "title": "Trading psychology",
+      "blurb": "Greed, the 'one more trade' trap, tilt, over-confidence, and why cash is a position."
+    },
+    {
+      "n": 11,
+      "slug": "journal",
+      "title": "Your journal and weekly review",
+      "blurb": "What to log, how a review finds your leak, and how to read your own stats."
+    },
+    {
+      "n": 12,
+      "slug": "reading-the-ta",
+      "title": "How to read the TA posts",
+      "blurb": "How the pre-market, daily and weekly posts are built, and what each word in them means."
+    },
+    {
+      "n": 13,
+      "slug": "bitcoin",
+      "title": "Watching Bitcoin",
+      "blurb": "Why Bitcoin is in every post, why the levels come from CME futures, weekend gaps, and how to read the Bitcoin section."
+    },
+    {
+      "n": 14,
+      "slug": "beyond-day-trading",
+      "title": "Beyond day trading",
+      "blurb": "Time in the market, where day-trading profits go, valuation basics, and building a yearly outlook."
+    }
   ]
 }
