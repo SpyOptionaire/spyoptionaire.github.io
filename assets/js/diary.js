@@ -317,7 +317,21 @@
   /* ---------------- optimizer view ---------------- */
   function runOpt() {
     var O = $('#dopt'); O.textContent = '';
-    var days = byDay(VIEW).map(function (d) { return { date: d.date, trades: d.trades }; });
+    // one trader = one stream of trades: with "All accounts", leave practice trades out (unless there is nothing else) and count a trade
+    // copied onto several accounts (same time, side, symbol and entry) once. Picking one account above tests just that account.
+    var src = VIEW, note = '';
+    if (!$('#facct').value) {
+      var real = VIEW.filter(function (x) { return !/ \(practice\)$/.test(x.account || ''); }), pr = VIEW.length - real.length;
+      var base = real.length ? real : VIEW, seen = {}, copies = 0;
+      src = base.filter(function (x) { var k = [x.date, x.tin || x.tout || '', x.side, String(x.symbol || '').toUpperCase(), Math.round((+x.entry || 0) * 100)].join('|');
+        if (x.entry == null || !(x.tin || x.tout)) k += '|' + Math.random(); if (seen[k]) { copies++; return false; } seen[k] = 1; return true; });
+      var accts = {}; src.forEach(function (x) { accts[x.account || '-'] = 1; });
+      note = 'Using ' + src.length + ' trades' + (Object.keys(accts).length > 1 ? ' from ' + Object.keys(accts).length + ' accounts' : '') + '.' +
+        (real.length && pr ? ' ' + pr + ' practice trades left out.' : (!real.length && pr ? ' These are all practice trades.' : '')) +
+        (copies ? ' ' + copies + ' copies of the same trade on other accounts counted once.' : '') + ' Pick one account above to test just that account.';
+    }
+    var days = byDay(src).map(function (d) { return { date: d.date, trades: d.trades }; });
+    if (note) O.appendChild(el('p', { cls: 'dnote', text: note }));
     if (days.length < 5) { O.appendChild(el('p', { cls: 'empty', text: 'Log at least 5 trading days to compare accounts. You have ' + days.length + '.' })); return; }
     if (days.length < 20) O.appendChild(el('p', { cls: 'dnote', text: 'Only ' + days.length + ' trading days so far: read this as a rough first look. It gets more reliable past 20 days.' }));
     var prices = {}; $$('.dprice').forEach(function (i) { var v = num(i.value); if (v != null) prices[i.dataset.id] = v; });
@@ -339,6 +353,11 @@
       var dl = el('dl', { cls: 'met' }); rows.forEach(function (x) { dl.appendChild(el('div', null, [el('dt', { text: x[0] }), el('dd', { text: x[1] })])); });
       var head = el('div', { cls: 'ch' }, [el('span', { cls: 'sym', text: (i + 1) + '. ' + r.name }), el('span', { cls: 'px ' + (r.net >= 0 ? 'up' : 'dn'), text: money(r.net) })]);
       var kids = [head, dl, el('p', { cls: 'asof', text: r.note })];
+      if (r.kind === 'personal') {
+        var pb = num($('#pbal').value) || 2500, psz = (num($('#psize').value) || 100) / 100;
+        var bad = days.map(function (d) { return d.trades.reduce(function (a, x) { return a + x; }, 0) * psz; }).sort(function (a, b) { return a - b; })[Math.floor(days.length * 0.05)] || 0;
+        if (bad < -0.25 * pb) kids.push(el('p', { cls: 'dnote', text: 'Careful: at this size a normal bad day (' + money(bad) + ') is ' + Math.round(-bad / pb * 100) + '% of a ' + money(pb) + ' account, so this line is not realistic. Lower the % (10% is about micro size) or raise the starting balance.' }));
+      }
       if (r.kind === 'prop' && r.walk.log.length) {
         var det = el('details', null, [el('summary', { text: 'What happened, step by step' })]); var ul = el('ul', { cls: 'dlog' });
         r.walk.log.forEach(function (x) { ul.appendChild(el('li', { text: x[1] + ': ' + x[0] })); }); det.appendChild(ul); kids.push(det);

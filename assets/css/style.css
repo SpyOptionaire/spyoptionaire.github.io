@@ -203,3 +203,11 @@ main > .ob { margin:14px 0; }
 @media (min-width:981px) { .shell { background:linear-gradient(90deg, #0b0d10 0 228px, var(--line) 228px 229px, transparent 229px); } .side { border-right:0; } }
 .tile .chips .chip .up { color:var(--accent); } .tile .chips .chip .dn { color:#ef4444; }
 .play .lad td { white-space:normal; vertical-align:top; } .play .lad td:first-child { white-space:nowrap; padding-right:12px; color:var(--muted); }
+/* 11-28 owner: "i didnt even see that they were separated by markets, plays and you" -> clearer group headings + dividers */
+.side nav { gap:0; }
+.side .grp { padding:6px 0 10px; }
+.side .grp + .grp { border-top:1px solid var(--line); padding-top:14px; }
+.side .g { color:var(--sup); font-size:12px; font-weight:800; letter-spacing:1.2px; padding:0 10px 8px; }
+@media (max-width:980px) { .side .grp + .grp { border-top:0; padding-top:6px; border-left:1px solid var(--line); padding-left:8px; } .side nav { gap:0 8px; } }
+.alerts-note { border:1px dashed var(--line); border-radius:10px; padding:10px 14px; color:var(--muted); font-size:14px; margin:12px 0 0; }
+.alerts-note b { color:var(--text); }
