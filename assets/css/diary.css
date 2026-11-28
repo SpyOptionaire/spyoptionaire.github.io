@@ -45,3 +45,12 @@ details summary { cursor:pointer; color:var(--accent); font-size:14px; margin-to
 #sadm .card { margin:12px 0; }
 .btn.bdisc { background:#5865F2; color:#fff; }
 .demail { margin-top:8px; } .demail summary { font-size:13px; }
+/* best account ranking */
+#ffirm { background:#0b0d10; color:var(--text); border:1px solid var(--line); border-radius:6px; padding:6px 8px; font:inherit; font-size:15px; margin-left:4px; max-width:220px; }
+.dsub { margin:16px 0 4px; }
+.dscroll { overflow-x:auto; }
+.drk td { white-space:normal; vertical-align:top; } .drk td:first-child { color:var(--muted); width:28px; }
+.drk tr.drank { cursor:pointer; } .drk tr.drank:hover td { background:#11161c; }
+.drk tr.ddet > td { padding:0 0 8px; } .drk tr.ddet .card { margin:6px 0; border-color:#2a3340; }
+.dasm { color:#f59e0b; font-weight:700; }
+@media (max-width:600px) { .drk th:nth-child(4), .drk td:nth-child(4), .drk th:nth-child(5), .drk td:nth-child(5) { display:none; } }

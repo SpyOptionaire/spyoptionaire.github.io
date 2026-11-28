@@ -322,6 +322,7 @@
   /* ---------------- optimizer view ---------------- */
   function runOpt() {
     var O = $('#dopt'); O.textContent = '';
+    var fs = $('#ffirm'); if (fs && fs.options.length < 2 && window.DiaryFirms) window.DiaryFirms.firms().forEach(function (f) { fs.appendChild(el('option', { value: f.firm, text: f.firm + ' (' + f.plans + ')' })); });
     // one trader = one stream of trades: with "All accounts", a trade copied onto several accounts (same time, side, symbol and entry)
     // counts once. Practice / sim trades are included unless the Real / practice switch above says otherwise.
     var src = VIEW, note = '';
@@ -339,37 +340,61 @@
     if (note) O.appendChild(el('p', { cls: 'dnote', text: note }));
     if (days.length < 5) { O.appendChild(el('p', { cls: 'empty', text: 'Log at least 5 trading days to compare accounts. You have ' + days.length + '.' })); return; }
     if (days.length < 20) O.appendChild(el('p', { cls: 'dnote', text: 'Only ' + days.length + ' trading days so far: read this as a rough first look. It gets more reliable past 20 days.' }));
-    var prices = {}; $$('.dprice').forEach(function (i) { var v = num(i.value); if (v != null) prices[i.dataset.id] = v; });
-    var res = window.DiaryFirms.optimize(days, { prices: prices, personalBalance: num($('#pbal').value) || 2500, personalSize: num($('#psize').value) || 100 });
+    var prices = {}; $$('.dprice').forEach(function (i) { var v = num(i.value); if (v != null) prices[i.dataset.id] = v; }); Object.keys(PRICES).forEach(function (k) { if (prices[k] == null) prices[k] = PRICES[k]; });
+    var DF = window.DiaryFirms, firm = $('#ffirm') ? $('#ffirm').value : '';
+    var res = DF.optimize(days, { prices: prices, firm: firm, noRolling: true, personalBalance: num($('#pbal').value) || 2500, personalSize: num($('#psize').value) || 100 });
+    var props = res.filter(function (r) { return r.kind === 'prop'; });
     var best = res[0];
-    O.appendChild(el('div', { cls: 'card dbest' }, [el('div', { cls: 'dk', text: 'Your best account on these ' + days.length + ' trading days' }), el('div', { cls: 'dbn', text: best.name }),
+    O.appendChild(el('div', { cls: 'card dbest' }, [el('div', { cls: 'dk', text: 'Your best account on these ' + days.length + ' trading days' + (firm ? ' (' + firm + ' only)' : ', out of ' + props.length + ' prop plans + a personal account') }), el('div', { cls: 'dbn', text: best.name }),
       el('div', { cls: best.net >= 0 ? 'up' : 'dn', text: money(best.net) + ' after fees' + (best.kind === 'personal' ? '' : ', what you would have been paid') })]));
+    var top = res.slice(0, firm ? res.length : 5);
+    O.appendChild(el('div', { cls: 'dk dsub', text: firm ? 'Every ' + firm + ' plan, best first' : 'Your top 5' }));
+    top.forEach(function (r, i) { O.appendChild(oneCard(r, i, days)); });
+    // the full ranking
+    var tb = el('tbody');
     res.forEach(function (r, i) {
-      var rows = [];
-      if (r.kind === 'prop') {
-        var w = r.walk, ro = r.roll;
-        rows = [['Net after fees', money(r.net)], ['Paid to you', money(w.paid)], ['Fees', money(-w.fees) + (r.walk.evals ? ' (' + w.evals + ' eval' + (w.evals === 1 ? '' : 's') + ' at ' + money(r.price, 2) + ')' : '')],
-                ['Evals passed / failed', w.passes + ' / ' + w.fails], ['Funded accounts blown', String(w.blown)], ['Payouts', String(w.payouts)],
-                ['Pass rate, any start day', ro.passRate == null ? '-' : pct(ro.passRate) + (ro.medPassDays ? ', median ' + ro.medPassDays + ' days' : '')],
-                ['Funded paid before blowing', ro.payRate == null ? '-' : pct(ro.payRate) + (ro.medFirstPay ? ', median ' + ro.medFirstPay + ' days to the 1st payout' : '')]];
-      } else {
-        var p = r.personal; rows = [['Net', money(r.net)], ['Ending balance', money(p.end)], ['Refills', String(p.refills)], ['Biggest drop', money(-p.drop)]];
-      }
-      var dl = el('dl', { cls: 'met' }); rows.forEach(function (x) { dl.appendChild(el('div', null, [el('dt', { text: x[0] }), el('dd', { text: x[1] })])); });
-      var head = el('div', { cls: 'ch' }, [el('span', { cls: 'sym', text: (i + 1) + '. ' + r.name }), el('span', { cls: 'px ' + (r.net >= 0 ? 'up' : 'dn'), text: money(r.net) })]);
-      var kids = [head, dl, el('p', { cls: 'asof', text: r.note })];
-      if (r.kind === 'personal') {
-        var pb = num($('#pbal').value) || 2500, psz = (num($('#psize').value) || 100) / 100;
-        var bad = days.map(function (d) { return d.trades.reduce(function (a, x) { return a + x; }, 0) * psz; }).sort(function (a, b) { return a - b; })[Math.floor(days.length * 0.05)] || 0;
-        if (bad < -0.25 * pb) kids.push(el('p', { cls: 'dnote', text: 'Careful: at this size a normal bad day (' + money(bad) + ') is ' + Math.round(-bad / pb * 100) + '% of a ' + money(pb) + ' account, so this line is not realistic. Lower the % (10% is about micro size) or raise the starting balance.' }));
-      }
-      if (r.kind === 'prop' && r.walk.log.length) {
-        var det = el('details', null, [el('summary', { text: 'What happened, step by step' })]); var ul = el('ul', { cls: 'dlog' });
-        r.walk.log.forEach(function (x) { ul.appendChild(el('li', { text: x[1] + ': ' + x[0] })); }); det.appendChild(ul); kids.push(det);
-      }
-      if (r.kind === 'prop') kids.push(el('label', { cls: 'dpl' }, ['Price you pay ', el('input', { cls: 'dprice', 'data-id': r.id, value: String(r.price), inputmode: 'decimal', onchange: runOpt })]));
-      O.appendChild(el('div', { cls: 'card' }, kids));
+      var w = r.walk, det = el('tr', { cls: 'ddet', hidden: '' }, [el('td', { colspan: '6' })]);
+      var row = el('tr', { cls: 'drank', onclick: function () { if (det.hidden) { det.firstChild.textContent = ''; det.firstChild.appendChild(oneCard(r, i, days)); } det.hidden = !det.hidden; } }, [
+        el('td', { text: String(i + 1) }),
+        el('td', null, [el('b', { text: r.name }), r.status === 'assumed' ? el('span', { cls: 'dasm', title: 'Some rules are not published by the firm and were assumed', text: ' *' }) : null]),
+        el('td', { cls: r.net >= 0 ? 'up' : 'dn', text: money(r.net) }),
+        el('td', { text: r.kind === 'prop' ? money(w.paid) : '-' }),
+        el('td', { text: r.kind === 'prop' ? money(-w.fees) : '-' }),
+        el('td', { text: r.kind === 'prop' ? (w.evals ? w.passes + ' / ' + w.fails : 'no eval') + ' · ' + w.payouts + ' paid' : 'personal' })]);
+      tb.appendChild(row); tb.appendChild(det);
     });
+    O.appendChild(el('div', { cls: 'card' }, [el('div', { cls: 'dk', text: (firm ? firm : 'All ' + props.length + ' prop plans') + ', ranked. Tap a row for the details.' }),
+      el('div', { cls: 'dscroll' }, [el('table', { cls: 'dtab drk' }, [el('thead', null, [el('tr', null, ['#', 'Plan', 'Net', 'Paid', 'Fees', 'Evals passed / failed · payouts'].map(function (h) { return el('th', { text: h }); }))]), tb])]),
+      el('p', { cls: 'asof', text: '* Some of this plan’s rules are not published by the firm, so they were assumed. Prices are typical Nov 2026 prices with common discount codes: change any of them in the plan’s details. ' + DF.NOT_MODELLED })]));
+  }
+  var PRICES = {};
+  function oneCard(r, i, days) {
+    var rows = [];
+    if (r.kind === 'prop') {
+      var plan = window.DiaryFirms.PLANS.filter(function (p) { return p.id === r.id; })[0];
+      var w = r.walk, ro = r.roll || (r.roll = window.DiaryFirms.rolling(days, plan));
+      rows = [['Net after fees', money(r.net)], ['Paid to you', money(w.paid)],
+              ['Fees', money(-w.fees) + (w.evals ? ' (' + w.evals + ' eval' + (w.evals === 1 ? '' : 's') + ' at ' + money(r.price, 2) + (r.basis === 'month' ? '/month' : '') + (r.act ? ', + ' + money(r.act) + ' activation per pass' : '') + ')' : '')],
+              ['Evals passed / failed', w.evals ? w.passes + ' / ' + w.fails : 'no eval (straight to funded)'], ['Funded accounts blown', String(w.blown)], ['Payouts', String(w.payouts)],
+              ['Pass rate, any start day', ro.passRate == null ? '-' : pct(ro.passRate) + (ro.medPassDays ? ', median ' + ro.medPassDays + ' days' : '')],
+              ['Funded paid before blowing', ro.payRate == null ? '-' : pct(ro.payRate) + (ro.medFirstPay ? ', median ' + ro.medFirstPay + ' days to the 1st payout' : '')]];
+    } else {
+      var p = r.personal; rows = [['Net', money(r.net)], ['Ending balance', money(p.end)], ['Refills', String(p.refills)], ['Biggest drop', money(-p.drop)]];
+    }
+    var dl = el('dl', { cls: 'met' }); rows.forEach(function (x) { dl.appendChild(el('div', null, [el('dt', { text: x[0] }), el('dd', { text: x[1] })])); });
+    var head = el('div', { cls: 'ch' }, [el('span', { cls: 'sym', text: (i + 1) + '. ' + r.name }), el('span', { cls: 'px ' + (r.net >= 0 ? 'up' : 'dn'), text: money(r.net) })]);
+    var kids = [head, dl, el('p', { cls: 'asof', text: r.note + (r.status === 'assumed' ? ' (Some rules assumed.)' : '') })];
+    if (r.kind === 'personal') {
+      var pb = num($('#pbal').value) || 2500, psz = (num($('#psize').value) || 100) / 100;
+      var bad = days.map(function (d) { return d.trades.reduce(function (a, x) { return a + x; }, 0) * psz; }).sort(function (a, b) { return a - b; })[Math.floor(days.length * 0.05)] || 0;
+      if (bad < -0.25 * pb) kids.push(el('p', { cls: 'dnote', text: 'Careful: at this size a normal bad day (' + money(bad) + ') is ' + Math.round(-bad / pb * 100) + '% of a ' + money(pb) + ' account, so this line is not realistic. Lower the % (10% is about micro size) or raise the starting balance.' }));
+    }
+    if (r.kind === 'prop' && r.walk.log.length) {
+      var det = el('details', null, [el('summary', { text: 'What happened, step by step' })]); var ul = el('ul', { cls: 'dlog' });
+      r.walk.log.forEach(function (x) { ul.appendChild(el('li', { text: x[1] + ': ' + x[0] })); }); det.appendChild(ul); kids.push(det);
+    }
+    if (r.kind === 'prop') kids.push(el('label', { cls: 'dpl' }, ['Price you pay' + (r.basis === 'month' ? ' a month' : '') + ' ', el('input', { cls: 'dprice', 'data-id': r.id, value: String(r.price), inputmode: 'decimal', onchange: function (ev) { var v = num(ev.target.value); if (v != null) PRICES[r.id] = v; runOpt(); } })]));
+    return el('div', { cls: 'card' }, kids);
   }
 
   /* ---------------- wire up ---------------- */
@@ -428,7 +453,7 @@
         .catch(function (e) { alertBox(e.message || String(e)); }).then(function () { ev.target.value = ''; });
     });
     $('#dexport').addEventListener('click', exportCSV);
-    $('#pbal').addEventListener('change', runOpt); $('#psize').addEventListener('change', runOpt);
+    $('#pbal').addEventListener('change', runOpt); $('#psize').addEventListener('change', runOpt); $('#ffirm').addEventListener('change', runOpt);
     window.addEventListener('resize', function () { chart($('#dchart'), stats(VIEW).dayList); });
   }
   window.Diary = { Store: Store, stats: stats, group: group, insights: insights, byDay: byDay, net: net, money: money, pct: pct, chart: chart, el: el, importRows: importRows, importFile: importFile, importLog: importLog, parseCSV: parseCSV, autoPnl: autoPnl };

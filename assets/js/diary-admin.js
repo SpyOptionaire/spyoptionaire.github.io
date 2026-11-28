@@ -14,7 +14,7 @@
     var ul = el('ul', { cls: 'dins' }); D.insights(trades).forEach(function (x) { ul.appendChild(el('li', { text: x })); }); wrap.appendChild(el('div', { cls: 'card' }, [ul]));
     var days = D.byDay(trades).map(function (d) { return { date: d.date, trades: d.trades }; });
     if (days.length >= 10) {
-      var res = window.DiaryFirms.optimize(days, {}); var t = el('table', { cls: 'dtab' });
+      var res = window.DiaryFirms.optimize(days, { noRolling: true }).slice(0, 10); var t = el('table', { cls: 'dtab' });
       res.forEach(function (r) { t.appendChild(el('tr', null, [el('td', { text: r.name }), el('td', { cls: r.net >= 0 ? 'up' : 'dn', text: money(r.net) })])); });
       wrap.appendChild(el('div', { cls: 'card' }, [el('div', { cls: 'dk', text: 'Best account for this trader' }), t]));
     }
