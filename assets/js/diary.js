@@ -42,6 +42,7 @@
         if (s) { self.user = s.user; self.mode = 'cloud'; return self.sb.from('diary_admins').select('user_id').eq('user_id', s.user.id).then(function (a) { self.admin = !!(a.data && a.data.length); }); }
       });
     },
+    signInDiscord: function () { return this.sb.auth.signInWithOAuth({ provider: 'discord', options: { redirectTo: location.href.split('#')[0].split('?')[0] } }); },
     signIn: function (email) { return this.sb.auth.signInWithOtp({ email: email, options: { emailRedirectTo: location.href.split('#')[0] } }); },
     signOut: function () { return this.sb.auth.signOut().then(function () { location.reload(); }); },
     local: function () { try { return JSON.parse(localStorage.getItem(LS_KEY) || '[]'); } catch (e) { return []; } },
@@ -382,7 +383,7 @@
     var A = $('#dauth'); A.textContent = '';
     if (!Store.sb) { A.appendChild(el('p', { cls: 'dnote', text: 'Saved in this browser only, on this device. Cloud accounts (sign in from any device) are coming. Use Export to keep a backup.' })); return; }
     if (Store.user) {
-      A.appendChild(el('p', { cls: 'dnote' }, ['Signed in as ', el('b', { text: Store.user.email || '' }), '. Your trades load on any device where you sign in with this email. Only you can see them; the site admin can view them for support. ',
+      A.appendChild(el('p', { cls: 'dnote' }, ['Signed in as ', el('b', { text: Store.user.email || '' }), '. Your trades load on any device where you sign in the same way. Only you can see them; the site admin can view them for support. ',
         el('button', { cls: 'lnk', text: 'Sign out', onclick: function () { Store.signOut(); } }), Store.admin ? el('a', { href: (window.DIARY_BASE || '') + '/diary/admin/', text: '  Admin view' }) : null, Store.admin ? el('a', { href: (window.DIARY_BASE || '') + '/admin/', text: '  Site stats + feedback' }) : null]));
       var loc = Store.local();
       if (loc.length) A.appendChild(el('p', { cls: 'dnote' }, [loc.length + ' trades are saved on this device from before you signed in. ',
@@ -391,11 +392,14 @@
     }
     var inp = el('input', { type: 'email', placeholder: 'you@email.com', autocomplete: 'email' });
     var send = function () { if (!inp.value) return; Store.signIn(inp.value.trim()).then(function (r) { if (r.error) throw r.error; alertBox('Check your email for the sign-in link (and the spam folder). Open it on this device.', true); })
-      .catch(function (e) { var m = String(e.message || e); alertBox(/not authorized|rate limit|too many/i.test(m) ? 'Sign-in emails are busy right now (beta). Your trades are still saved in this browser; try again in a little while.' : m); }); };
+      .catch(function (e) { var m = String(e.message || e); alertBox(/not authorized|rate limit|too many/i.test(m) ? 'Email sign-in is not open yet in the beta. Use Sign in with Discord, or keep using the diary in this browser.' : m); }); };
+    var disc = function () { Store.signInDiscord().then(function (r) { if (r && r.error) throw r.error; })
+      .catch(function (e) { var m = String(e.message || e); alertBox(/not enabled|unsupported provider/i.test(m) ? 'Discord sign-in is being switched on. Your trades are saved in this browser for now.' : m); }); };
     inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') send(); });
     A.appendChild(el('div', { cls: 'card dsign' }, [el('b', { text: 'Sign in, or come back to your diary' }),
-      el('p', { cls: 'dnote', text: 'New or returning, it works the same: type your email and we send you a sign-in link, no password. Your trades load on any phone or computer where you sign in with that email, and this browser keeps you signed in until you sign out. Only you can see your trades; the site admin can view them for support. Before you sign in, trades are saved in this browser only.' }),
-      el('div', { cls: 'drow' }, [inp, el('button', { cls: 'btn', text: 'Email me a link', onclick: send })])]));
+      el('p', { cls: 'dnote', text: 'New or returning, it works the same: sign in with Discord and your trades load on any phone or computer where you sign in. This browser keeps you signed in until you sign out. Only you can see your trades; the site admin can view them for support. Before you sign in, trades are saved in this browser only.' }),
+      el('div', { cls: 'drow' }, [el('button', { cls: 'btn bdisc', text: 'Sign in with Discord', onclick: disc })]),
+      el('details', { cls: 'demail' }, [el('summary', { text: 'No Discord? Use email instead' }), el('div', { cls: 'drow' }, [inp, el('button', { cls: 'btn', text: 'Email me a link', onclick: send })])])]));
   }
   function wire() {
     $$('.dtabs button').forEach(function (b) { b.addEventListener('click', function () { tab(b.dataset.t); }); });

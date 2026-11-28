@@ -43,3 +43,5 @@ details summary { cursor:pointer; color:var(--accent); font-size:14px; margin-to
 .sfb p { margin:4px 0; white-space:pre-wrap; } .sfb.done { opacity:.5; }
 .sfbh { font-size:13px; color:var(--muted); } .sfbh b { color:var(--sup); }
 #sadm .card { margin:12px 0; }
+.btn.bdisc { background:#5865F2; color:#fff; }
+.demail { margin-top:8px; } .demail summary { font-size:13px; }
