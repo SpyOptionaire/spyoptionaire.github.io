@@ -75,7 +75,7 @@ permalink: /swings/
 </div>
 
 {% for ty in TYPES %}{% assign kv = ty | split: "|" %}{% assign k = kv[0] %}{% assign R = T.record.types[k] %}
-{% if k == "trend" %}{% capture what %}A stock or ETF whose short-term trend just turned up. Checked every trading day near the close.{% endcapture %}{% capture caveat %}It worked through the 2023-26 up market. In a falling market expect it to show up less and work worse.{% endcapture %}{% elsif k == "breakout" %}{% capture what %}A stock or ETF closing the week above its recent range while its trend is up. Checked on the last trading day of each week.{% endcapture %}{% capture caveat %}Weekly setups are rarer and come in bunches. 2026 has been the weak year so far.{% endcapture %}{% else %}{% capture what %}SPY, QQQ or IWM deeply washed out after a sharp short-term drop. Index ETFs only: on single stocks it had no edge.{% endcapture %}{% capture caveat %}Many of these land on the same days as the Fear Swing. When both fire on the same ETF it is one play, not two.{% endcapture %}{% endif %}
+{% if k == "trend" %}{% capture what %}A stock or ETF whose short-term trend just turned up. Checked every trading day near the close.{% endcapture %}{% capture caveat %}Flat in 2023, positive in 2024-26 (an up market). In a falling market expect it to show up less and work worse.{% endcapture %}{% elsif k == "breakout" %}{% capture what %}A stock or ETF closing the week above its recent range while its trend is up. Checked on the last trading day of each week.{% endcapture %}{% capture caveat %}Weekly setups are rarer and come in bunches. 2026 has been the weak year so far.{% endcapture %}{% else %}{% capture what %}SPY, QQQ or IWM deeply washed out after a sharp short-term drop. Index ETFs only: on single stocks it had no edge.{% endcapture %}{% capture caveat %}Many of these land on the same days as the Fear Swing. When both fire on the same ETF it is one play, not two.{% endcapture %}{% endif %}
 <div class="card" data-s="{{ k }}">
   <div class="sh"><span class="k">{{ kv[1] }} Swing &middot; {% if T.today.label %}{{ T.today.label }}{% else %}{{ S.today.label }}{% endif %}</span>{% if R %}<span class="wr">{{ R.win }}% winners</span>{% endif %}</div>
   {% assign plays = T.today.plays | where: "type", k %}
@@ -109,7 +109,7 @@ permalink: /swings/
       {% for y in R.years %}<tr><td>{{ y.y }}</td><td class="{% if y.v >= 0 %}up{% else %}dn{% endif %}">{% if y.v >= 0 %}+{% endif %}{{ y.v }}%</td></tr>{% endfor %}
     </tbody>
   </table>
-  <p class="asof">{{ what }} Tested on real option prices: at the money, the nearest expiry, bought near the close. Lumpy: fewer than half the trades win and a handful of big days carry the average. {{ caveat }} Based on {{ T.record.sample }}.</p>
+  <p class="asof">{{ what }} Tested on real option prices: at the money, the nearest expiry, bought near the close. Lumpy: {% if R.win < 50 %}fewer than half the trades win and {% endif %}a handful of big days carry the average (without the best 5 days it is {% if R.wo_best5 >= 0 %}+{% endif %}{{ R.wo_best5 }}% a trade). {{ caveat }} Based on {{ T.record.sample }}.</p>
   {% endif %}
 </div>
 

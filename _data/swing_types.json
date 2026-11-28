@@ -2,20 +2,48 @@
  "built": "2026-11-28",
  "record": {
   "period": "Apr 2023 - Nov 2026",
-  "sample": "about 60% of the option data so far (a fair random sample); final numbers when the download finishes",
+  "sample": "about 81% of the signal days (a fair random sample; the download stopped at its cost cap)",
   "types": {
    "trend": {
-    "trades": 404,
-    "days": 292,
-    "avg": 14,
-    "med": -11,
-    "win": 41,
+    "trades": 633,
+    "days": 395,
+    "avg": 8,
+    "med": -19,
+    "win": 37,
     "worst": 100,
-    "wo_best5": 5.9,
+    "wo_best5": 2.4,
     "years": [
      {
       "y": "2023",
-      "v": 2
+      "v": -1
+     },
+     {
+      "y": "2024",
+      "v": 5
+     },
+     {
+      "y": "2025",
+      "v": 13
+     },
+     {
+      "y": "2026",
+      "v": 12
+     }
+    ],
+    "names": 36
+   },
+   "breakout": {
+    "trades": 540,
+    "days": 146,
+    "avg": 11,
+    "med": -4,
+    "win": 46,
+    "worst": 99,
+    "wo_best5": 3.3,
+    "years": [
+     {
+      "y": "2023",
+      "v": 10
      },
      {
       "y": "2024",
@@ -23,51 +51,23 @@
      },
      {
       "y": "2025",
-      "v": 22
+      "v": 30
      },
      {
       "y": "2026",
-      "v": 9
+      "v": -12
      }
     ],
-    "names": 36
-   },
-   "breakout": {
-    "trades": 348,
-    "days": 126,
-    "avg": 15,
-    "med": -4,
-    "win": 47,
-    "worst": 99,
-    "wo_best5": 4.5,
-    "years": [
-     {
-      "y": "2023",
-      "v": 9
-     },
-     {
-      "y": "2024",
-      "v": 18
-     },
-     {
-      "y": "2025",
-      "v": 40
-     },
-     {
-      "y": "2026",
-      "v": -9
-     }
-    ],
-    "names": 33
+    "names": 35
    },
    "dip": {
-    "trades": 72,
-    "days": 56,
-    "avg": 22,
-    "med": 1,
-    "win": 51,
+    "trades": 112,
+    "days": 74,
+    "avg": 28,
+    "med": 5,
+    "win": 53,
     "worst": 99,
-    "wo_best5": -3.5,
+    "wo_best5": 8.4,
     "years": [
      {
       "y": "2023",
@@ -83,7 +83,7 @@
      },
      {
       "y": "2026",
-      "v": 63
+      "v": 85
      }
     ],
     "names": 3
