@@ -20,6 +20,7 @@
   function num(v) { var n = parseFloat(String(v == null ? '' : v).replace(/[$,\s]/g, '').replace(/^\((.*)\)$/, '-$1')); return isNaN(n) ? null : n; }
   function uid() { return 'l' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
   function net(t) { return (t.pnl || 0) - (t.fees || 0); }
+  function isPrac(t) { var a = String(t.account || ''); return / \(practice\)$/.test(a) || /(^|[^a-z])(sim|demo|paper|playback|practice)([^a-z]|$)/i.test(a); }
   function root(sym) { var s = String(sym || '').toUpperCase().trim().split(/[\s.]/)[0]; s = s.replace(/[FGHJKMNQUVXZ]\d{1,2}$/, ''); return s; }
   function autoPnl(t) {
     if (t.entry == null || t.exit == null || !t.qty) return null;
@@ -127,6 +128,8 @@
     var grades = group(trades, function (t) { return t.grade; });
     var gA = grades.filter(function (g) { return g.key === 'A'; })[0], gC = grades.filter(function (g) { return g.key === 'C'; })[0];
     if (gA && gC && gA.n >= 3 && gC.n >= 3) out.push('A setups average ' + money(gA.avg) + ' a trade; C setups average ' + money(gC.avg) + '.' + (gC.avg < 0 ? ' Skipping C setups would have added ' + money(-gC.net) + '.' : ''));
+    var pr = trades.filter(isPrac), rl = trades.filter(function (t) { return !isPrac(t); });
+    if (pr.length >= 5 && rl.length >= 5) { var sp = stats(pr), sr = stats(rl); out.push('Practice / sim: ' + pr.length + ' trades, ' + pct(sp.wr) + ' winners, ' + money(sp.net / pr.length) + ' a trade. Real: ' + rl.length + ' trades, ' + pct(sr.wr) + ' winners, ' + money(sr.net / rl.length) + ' a trade.' + (sp.net / pr.length > 0 && sr.net / rl.length < sp.net / pr.length * 0.5 ? ' Real money is costing you an edge you have in practice: size down until real matches practice.' : '')); }
     var busy = s.dayList.filter(function (d) { return d.list.length > Math.max(3, Math.round(s.perDay * 1.5)); });
     if (busy.length >= 3) { var bp = busy.reduce(function (a, d) { return a + d.pnl; }, 0); out.push('Your ' + busy.length + ' busiest days (more than ' + Math.max(3, Math.round(s.perDay * 1.5)) + ' trades) made ' + money(bp) + ' in total.' + (bp < 0 ? ' Overtrading is costing you.' : '')); }
     if (s.bestShare != null && s.bestShare > 0.4) out.push('Your best day is ' + pct(s.bestShare) + ' of your total profit. Prop firms with a 40% consistency rule would make you keep trading until it drops under 40%.');
@@ -258,8 +261,9 @@
   function alertBox(msg, ok) { var b = $('#dmsg'); if (!b) return; b.textContent = msg; b.className = 'dmsg ' + (ok ? 'ok' : 'err'); b.hidden = false; setTimeout(function () { b.hidden = true; }, 6000); }
   function load() { return Store.list(false).then(function (a) { ALL = a; filter(); }).catch(function (e) { alertBox('Could not load trades: ' + (e.message || e)); }); }
   function filter() {
-    var f = $('#ffrom').value, t = $('#fto').value, ac = $('#facct').value;
-    VIEW = ALL.filter(function (x) { return (!f || x.date >= f) && (!t || x.date <= t) && (!ac || x.account === ac); });
+    var f = $('#ffrom').value, t = $('#fto').value, ac = $('#facct').value, pm = $('#fprac').value;
+    try { localStorage.setItem('diary_prac', pm); } catch (e) {}
+    VIEW = ALL.filter(function (x) { return (!f || x.date >= f) && (!t || x.date <= t) && (!ac || x.account === ac) && (pm === 'all' || (pm === 'prac') === isPrac(x)); });
     render();
   }
   function fillAccounts() {
@@ -317,18 +321,18 @@
   /* ---------------- optimizer view ---------------- */
   function runOpt() {
     var O = $('#dopt'); O.textContent = '';
-    // one trader = one stream of trades: with "All accounts", leave practice trades out (unless there is nothing else) and count a trade
-    // copied onto several accounts (same time, side, symbol and entry) once. Picking one account above tests just that account.
+    // one trader = one stream of trades: with "All accounts", a trade copied onto several accounts (same time, side, symbol and entry)
+    // counts once. Practice / sim trades are included unless the Real / practice switch above says otherwise.
     var src = VIEW, note = '';
     if (!$('#facct').value) {
-      var real = VIEW.filter(function (x) { return !/ \(practice\)$/.test(x.account || ''); }), pr = VIEW.length - real.length;
-      var base = real.length ? real : VIEW, seen = {}, copies = 0;
-      src = base.filter(function (x) { var k = [x.date, x.tin || x.tout || '', x.side, String(x.symbol || '').toUpperCase(), Math.round((+x.entry || 0) * 100)].join('|');
+      var seen = {}, copies = 0;
+      src = VIEW.filter(function (x) { var k = [x.date, x.tin || x.tout || '', x.side, String(x.symbol || '').toUpperCase(), Math.round((+x.entry || 0) * 100)].join('|');
         if (x.entry == null || !(x.tin || x.tout)) k += '|' + Math.random(); if (seen[k]) { copies++; return false; } seen[k] = 1; return true; });
-      var accts = {}; src.forEach(function (x) { accts[x.account || '-'] = 1; });
+      var accts = {}, pr = 0; src.forEach(function (x) { accts[x.account || '-'] = 1; if (isPrac(x)) pr++; });
       note = 'Using ' + src.length + ' trades' + (Object.keys(accts).length > 1 ? ' from ' + Object.keys(accts).length + ' accounts' : '') + '.' +
-        (real.length && pr ? ' ' + pr + ' practice trades left out.' : (!real.length && pr ? ' These are all practice trades.' : '')) +
-        (copies ? ' ' + copies + ' copies of the same trade on other accounts counted once.' : '') + ' Pick one account above to test just that account.';
+        (pr && pr < src.length ? ' ' + pr + ' of them are practice / sim trades.' : (pr ? ' All practice / sim trades.' : '')) +
+        (copies ? ' ' + copies + ' copies of the same trade on other accounts counted once.' : '') +
+        ' Pick one account above to test just that account' + (pr && pr < src.length ? ', or switch to real trades only.' : '.');
     }
     var days = byDay(src).map(function (d) { return { date: d.date, trades: d.trades }; });
     if (note) O.appendChild(el('p', { cls: 'dnote', text: note }));
@@ -378,21 +382,24 @@
     var A = $('#dauth'); A.textContent = '';
     if (!Store.sb) { A.appendChild(el('p', { cls: 'dnote', text: 'Saved in this browser only, on this device. Cloud accounts (sign in from any device) are coming. Use Export to keep a backup.' })); return; }
     if (Store.user) {
-      A.appendChild(el('p', { cls: 'dnote' }, ['Signed in as ', el('b', { text: Store.user.email || '' }), '. Only you can see your trades; the site admin can view them for support. Other traders never see them. ',
-        el('button', { cls: 'lnk', text: 'Sign out', onclick: function () { Store.signOut(); } }), Store.admin ? el('a', { href: (window.DIARY_BASE || '') + '/diary/admin/', text: '  Admin view' }) : null]));
+      A.appendChild(el('p', { cls: 'dnote' }, ['Signed in as ', el('b', { text: Store.user.email || '' }), '. Your trades load on any device where you sign in with this email. Only you can see them; the site admin can view them for support. ',
+        el('button', { cls: 'lnk', text: 'Sign out', onclick: function () { Store.signOut(); } }), Store.admin ? el('a', { href: (window.DIARY_BASE || '') + '/diary/admin/', text: '  Admin view' }) : null, Store.admin ? el('a', { href: (window.DIARY_BASE || '') + '/admin/', text: '  Site stats + feedback' }) : null]));
       var loc = Store.local();
       if (loc.length) A.appendChild(el('p', { cls: 'dnote' }, [loc.length + ' trades are saved on this device from before you signed in. ',
         el('button', { cls: 'btn', text: 'Move them to my account', onclick: function () { Store.add(loc).then(function () { Store.saveLocal([]); alertBox('Moved ' + loc.length + ' trades.', true); load(); authUI(); }).catch(function (e) { alertBox(e.message || String(e)); }); } })]));
       return;
     }
     var inp = el('input', { type: 'email', placeholder: 'you@email.com', autocomplete: 'email' });
-    A.appendChild(el('div', { cls: 'card dsign' }, [el('b', { text: 'Sign in to save your diary on any device' }),
-      el('p', { cls: 'dnote', text: 'We email you a sign-in link, no password. Only you can see your trades; the site admin can view them for support. Other traders never see them. Until you sign in, trades stay in this browser.' }),
-      el('div', { cls: 'drow' }, [inp, el('button', { cls: 'btn', text: 'Email me a link', onclick: function () { if (!inp.value) return; Store.signIn(inp.value.trim()).then(function (r) { if (r.error) throw r.error; alertBox('Check your email for the sign-in link.', true); }).catch(function (e) { alertBox(e.message || String(e)); }); } })])]));
+    var send = function () { if (!inp.value) return; Store.signIn(inp.value.trim()).then(function (r) { if (r.error) throw r.error; alertBox('Check your email for the sign-in link (and the spam folder). Open it on this device.', true); })
+      .catch(function (e) { var m = String(e.message || e); alertBox(/not authorized|rate limit|too many/i.test(m) ? 'Sign-in emails are busy right now (beta). Your trades are still saved in this browser; try again in a little while.' : m); }); };
+    inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') send(); });
+    A.appendChild(el('div', { cls: 'card dsign' }, [el('b', { text: 'Sign in, or come back to your diary' }),
+      el('p', { cls: 'dnote', text: 'New or returning, it works the same: type your email and we send you a sign-in link, no password. Your trades load on any phone or computer where you sign in with that email, and this browser keeps you signed in until you sign out. Only you can see your trades; the site admin can view them for support. Before you sign in, trades are saved in this browser only.' }),
+      el('div', { cls: 'drow' }, [inp, el('button', { cls: 'btn', text: 'Email me a link', onclick: send })])]));
   }
   function wire() {
     $$('.dtabs button').forEach(function (b) { b.addEventListener('click', function () { tab(b.dataset.t); }); });
-    ['ffrom', 'fto', 'facct'].forEach(function (id) { $('#' + id).addEventListener('change', filter); });
+    ['ffrom', 'fto', 'facct', 'fprac'].forEach(function (id) { $('#' + id).addEventListener('change', filter); });
     var f = $('#dform');
     f.addEventListener('input', function () { var t = formTrade(); $('#dpnlhint').textContent = (num(f.elements.pnl.value) == null && t.pnl != null) ? 'P&L will be ' + money(t.pnl, 2) + ' (before fees)' : ''; });
     f.addEventListener('submit', function (ev) {
@@ -423,6 +430,7 @@
   window.Diary = { Store: Store, stats: stats, group: group, insights: insights, byDay: byDay, net: net, money: money, pct: pct, chart: chart, el: el, importRows: importRows, importFile: importFile, importLog: importLog, parseCSV: parseCSV, autoPnl: autoPnl };
   if (document.getElementById('diary-app')) {
     document.addEventListener('DOMContentLoaded', function () {
+      try { var pm = localStorage.getItem('diary_prac'); if (pm) $('#fprac').value = pm; } catch (e) {}
       wire(); resetForm();
       Store.init().catch(function () {}).then(function () { authUI(); return load(); });
     });

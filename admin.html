@@ -1,0 +1,95 @@
+---
+layout: default
+title: Site stats
+permalink: /admin/
+sitemap: false
+---
+{% assign DC = site.data.diary %}
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="{{ '/assets/css/diary.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<section class="hero"><h1>Site stats + feedback</h1><p>Who visits, when, from where, and whether they come back, plus everything sent through the Feedback button. Admins only: the database refuses everyone else.</p></section>
+<div id="dmsg" class="dmsg" hidden></div>
+<div id="sadm"><p class="dnote">Loading...</p></div>
+<script>window.DIARY_CFG = {{ DC | jsonify }};</script>
+{% if DC.supabase_url != "" and DC.anon_key != "" %}<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>{% endif %}
+<script>
+(function () {
+  var CFG = window.DIARY_CFG || {}, R = document.getElementById('sadm');
+  function el(t, a, k) { var e = document.createElement(t); a = a || {}; for (var x in a) { if (x === 'cls') e.className = a[x]; else if (x === 'text') e.textContent = a[x]; else if (x.slice(0, 2) === 'on') e.addEventListener(x.slice(2), a[x]); else e.setAttribute(x, a[x]); } (k || []).forEach(function (c) { if (c != null) e.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); }); return e; }
+  function say(t) { R.textContent = ''; R.appendChild(el('p', { cls: 'dnote' }, t)); }
+  if (!window.supabase || !CFG.supabase_url) return say(['Not set up yet.']);
+  var sb = window.supabase.createClient(CFG.supabase_url, CFG.anon_key);
+  var ET = function (d, o) { return new Intl.DateTimeFormat('en-US', Object.assign({ timeZone: 'America/New_York' }, o)).format(d); };
+  var dayKey = function (d) { return ET(d, { year: 'numeric', month: '2-digit', day: '2-digit' }); };
+  function all(q) { var out = [], from = 0, step = 1000; function page() { return q().range(from, from + step - 1).then(function (r) { if (r.error) throw r.error; out = out.concat(r.data); if (r.data.length === step) { from += step; return page(); } return out; }); } return page(); }
+  function tiles(list) { var d = el('dl', { cls: 'dtiles' }); list.forEach(function (x) { d.appendChild(el('div', { cls: 'dt' }, [el('dt', { text: x[0] }), el('dd', { text: String(x[1]) })])); }); return d; }
+  function bars(title, rows, note) {
+    var mx = Math.max.apply(null, rows.map(function (r) { return r[1]; }).concat([1]));
+    var c = el('div', { cls: 'card' }, [el('div', { cls: 'dk', text: title })]), g = el('div', { cls: 'sbars' });
+    var every = rows.length > 24 ? 5 : 1;
+    rows.forEach(function (r, i) { g.appendChild(el('div', { cls: 'sb', title: r[0] + ': ' + r[1] }, [el('div', { cls: 'bw' }, [el('i', { style: 'height:' + Math.round(r[1] / mx * 100) + '%' })]), el('span', { text: (i % every === 0 || i === rows.length - 1) ? r[0] : '' })])); });
+    c.appendChild(g); if (note) c.appendChild(el('p', { cls: 'dnote', text: note })); return c;
+  }
+  function table(title, head, rows) {
+    var c = el('div', { cls: 'card' }, [el('div', { cls: 'dk', text: title })]), t = el('table', { cls: 'dtab' }), h = el('tr');
+    head.forEach(function (x) { h.appendChild(el('th', { text: x })); }); t.appendChild(el('thead', null, [h]));
+    var b = el('tbody'); rows.forEach(function (r) { var tr = el('tr'); r.forEach(function (x) { tr.appendChild(el('td', { text: String(x) })); }); b.appendChild(tr); });
+    if (!rows.length) b.appendChild(el('tr', null, [el('td', { colspan: head.length, text: 'Nothing yet.' })])); t.appendChild(b); c.appendChild(t); return c;
+  }
+  function count(arr, f) { var m = {}; arr.forEach(function (x) { var k = f(x); m[k] = (m[k] || 0) + 1; }); return Object.keys(m).map(function (k) { return [k, m[k]]; }).sort(function (a, b) { return b[1] - a[1]; }); }
+  function uniq(arr) { var m = {}; arr.forEach(function (v) { m[v.vid] = 1; }); return Object.keys(m).length; }
+
+  sb.auth.getSession().then(function (r) {
+    var s = r.data && r.data.session;
+    if (!s) return say(['Sign in on the ', el('a', { href: '{{ "/diary/" | relative_url }}', text: 'Trade Diary' }), ' first (same browser), then come back here.']);
+    var since = new Date(Date.now() - 30 * 864e5).toISOString();
+    return Promise.all([
+      all(function () { return sb.from('site_visits').select('ts,path,ref,vid,first_visit,new_session,device').gte('ts', since).order('ts'); }),
+      all(function () { return sb.from('site_feedback').select('id,created_at,kind,message,email,page,done').order('created_at', { ascending: false }); })
+    ]).then(function (res) { draw(res[0], res[1]); });
+  }).catch(function (e) {
+    var m = String(e.message || e);
+    say([/does not exist|schema cache/i.test(m) ? 'The stats tables are not set up yet: run site_feedback_and_visits.sql in Supabase (SQL Editor).' : 'Could not load: ' + m]);
+  });
+
+  function draw(V, F) {
+    R.textContent = '';
+    V.forEach(function (v) { v.d = new Date(v.ts); v.day = dayKey(v.d); });
+    var now = Date.now(), today = dayKey(new Date()), in7 = V.filter(function (v) { return now - v.d < 7 * 864e5; });
+    var ret7 = uniq(in7.filter(function (v) { return v.new_session && !v.first_visit; }));
+    var new7 = uniq(in7.filter(function (v) { return v.first_visit; }));
+    var nf = F.filter(function (f) { return !f.done; }).length;
+    R.appendChild(tiles([['Visitors today', uniq(V.filter(function (v) { return v.day === today; }))], ['Visitors 7 days', uniq(in7)], ['Visitors 30 days', uniq(V)],
+      ['Page views 7 days', in7.length], ['New visitors 7 days', new7], ['Came back (7 days)', ret7], ['New feedback', nf]]));
+    R.appendChild(el('p', { cls: 'dnote', text: 'A visitor = one browser. "Came back" = started a new visit (30+ minutes after their last page) after their first-ever one. Your own visits are counted unless you turn that off below.' }));
+
+    var daily = [], d0 = new Date(now - 29 * 864e5); for (var i = 0; i < 30; i++) { var dd = new Date(d0.getTime() + i * 864e5), k = dayKey(dd); daily.push([ET(dd, { month: 'numeric', day: 'numeric' }), uniq(V.filter(function (v) { return v.day === k; }))]); }
+    R.appendChild(bars('Visitors a day, last 30 days', daily));
+    var hrs = []; for (var h = 0; h < 24; h++) hrs.push([String(h), 0]); V.forEach(function (v) { hrs[+ET(v.d, { hour: 'numeric', hourCycle: 'h23' }) % 24][1]++; });
+    R.appendChild(bars('When they visit: page views by hour (ET), last 30 days', hrs.map(function (x) { return [x[0] === '0' ? '12a' : (+x[0] < 12 ? x[0] + 'a' : (x[0] === '12' ? '12p' : (x[0] - 12) + 'p')), x[1]]; })));
+    var WD = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], wd = WD.map(function (w) { return [w, 0]; }); V.forEach(function (v) { var w = WD.indexOf(ET(v.d, { weekday: 'short' })); if (w >= 0) wd[w][1]++; });
+    R.appendChild(bars('Page views by weekday, last 30 days', wd));
+
+    var g = el('div', { cls: 'dbreak' });
+    g.appendChild(table('Top pages (7 days)', ['Page', 'Views'], count(in7, function (v) { return v.path; }).slice(0, 15)));
+    g.appendChild(table('Where they come from (30 days)', ['Site', 'Visits'], count(V.filter(function (v) { return v.new_session; }), function (v) { return v.ref || 'Direct / app / bookmark'; }).slice(0, 15)));
+    g.appendChild(table('Device (30 days, visitors)', ['Device', 'Visitors'], (function () { var m = {}; V.forEach(function (v) { m[v.vid] = v.device || '-'; }); return count(Object.keys(m), function (k) { return m[k]; }); })()));
+    R.appendChild(g);
+
+    var fc = el('div', { cls: 'card' }, [el('div', { cls: 'dk', text: 'Feedback (' + F.length + ', ' + nf + ' new)' })]);
+    if (!F.length) fc.appendChild(el('p', { cls: 'dnote', text: 'Nothing yet. The Feedback button is on every page.' }));
+    F.forEach(function (f) {
+      var row = el('div', { cls: 'sfb' + (f.done ? ' done' : '') }, [
+        el('div', { cls: 'sfbh' }, [el('b', { text: f.kind.toUpperCase() }), ' ' + ET(new Date(f.created_at), { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + ' ET · ' + (f.page || ''), f.email ? ' · ' : null, f.email ? el('a', { href: 'mailto:' + f.email, text: f.email }) : null]),
+        el('p', { text: f.message }),
+        el('button', { cls: 'lnk', text: f.done ? 'Mark as new' : 'Mark done', onclick: function () { sb.from('site_feedback').update({ done: !f.done }).eq('id', f.id).then(function (r) { if (r.error) return alert(r.error.message); f.done = !f.done; draw(V, F); }); } })]);
+      fc.appendChild(row);
+    });
+    R.appendChild(fc);
+
+    var off = localStorage.getItem('so_nocount') === '1';
+    R.appendChild(el('p', { cls: 'dnote' }, [off ? 'Your visits on this device are NOT counted. ' : 'Your visits on this device are counted. ',
+      el('button', { cls: 'lnk', text: off ? 'Count them again' : "Don't count my visits on this device", onclick: function () { if (off) localStorage.removeItem('so_nocount'); else localStorage.setItem('so_nocount', '1'); draw(V, F); } })]));
+  }
+})();
+</script>

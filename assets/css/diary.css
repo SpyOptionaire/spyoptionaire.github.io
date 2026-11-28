@@ -31,3 +31,15 @@
 details summary { cursor:pointer; color:var(--accent); font-size:14px; margin-top:6px; }
 .dusers tr { cursor:pointer; } .dusers tr:hover td { background:#11161c; }
 @media (max-width:520px) { .dgrid { grid-template-columns:1fr 1fr; } .dtiles dd { font-size:18px; } }
+#fprac { background:#0b0d10; color:var(--text); border:1px solid var(--line); border-radius:6px; padding:6px 8px; font:inherit; font-size:15px; }
+.dpracnote { font-size:13px; margin-top:-4px; }
+/* site stats admin */
+.sbars { display:flex; align-items:flex-end; gap:3px; height:150px; padding-top:6px; }
+.sbars .sb { flex:1 1 0; min-width:0; height:100%; display:flex; flex-direction:column; align-items:stretch; gap:4px; }
+.sbars .bw { flex:1 1 auto; display:flex; align-items:flex-end; min-height:0; }
+.sbars .sb i { display:block; width:100%; background:var(--accent); opacity:.75; border-radius:3px 3px 0 0; min-height:1px; }
+.sbars .sb span { font-size:10px; line-height:12px; height:12px; color:var(--muted); white-space:nowrap; overflow:visible; text-align:center; }
+.sfb { border-top:1px solid var(--line); padding:10px 0; } .sfb:first-of-type { border-top:0; }
+.sfb p { margin:4px 0; white-space:pre-wrap; } .sfb.done { opacity:.5; }
+.sfbh { font-size:13px; color:var(--muted); } .sfbh b { color:var(--sup); }
+#sadm .card { margin:12px 0; }

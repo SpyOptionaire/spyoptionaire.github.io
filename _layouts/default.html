@@ -5,17 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   {% seo %}
   {% feed_meta %}
+  <link rel="icon" type="image/png" href="{{ '/assets/img/icon-32.png' | relative_url }}">
+  <link rel="apple-touch-icon" href="{{ '/assets/img/icon-180.png' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 </head>
 <body>
   {% capture u %}{{ page.url }}{% endcapture %}
   <header class="mtop">
-    <a class="brand" href="{{ '/' | relative_url }}">Spy<span>Optionaire</span></a>
+    <a class="brand mlogo" href="{{ '/' | relative_url }}" aria-label="SpyOptionaire home"><img src="{{ '/assets/img/logo-96.png' | relative_url }}" alt="SpyOptionaire" width="50" height="48"></a>
     <button class="menu-btn" type="button" aria-controls="side" aria-expanded="false">Menu</button>
   </header>
   <div class="shell">
     <aside class="side" id="side">
-      <a class="brand" href="{{ '/' | relative_url }}">Spy<span>Optionaire</span></a>
+      <a class="brand slogo" href="{{ '/' | relative_url }}" aria-label="SpyOptionaire home"><img src="{{ '/assets/img/logo-320.png' | relative_url }}" alt="SpyOptionaire" width="128" height="125"></a>
       <nav aria-label="Site">
         {% assign G = "Markets:Today|/,Analysis|/posts/,Levels|/levels/,Options|/options/;Plays:Swings|/swings/,Earnings|/earnings/,Scorecard|/scorecard/;You:Trade Diary|/diary/,Learn|/education/,Prop discounts|/discounts/" | split: ";" %}
         {% for grp in G %}{% assign gp = grp | split: ":" %}
@@ -27,7 +29,11 @@
           <a href="{{ kv[1] | relative_url }}"{% if on %} class="on" aria-current="page"{% endif %}>{{ kv[0] }}</a>{% endfor %}
         </div>{% endfor %}
       </nav>
-      <div class="side-foot"><a href="https://discord.gg/qTXQgpNChu">Discord</a> &middot; <a href="https://daddydersch.substack.com">Substack</a> &middot; <a href="https://www.youtube.com/channel/UCTQaeY_KbbanQl0sE9xTPMQ">YouTube</a></div>
+      <div class="side-foot">
+        <span class="g">Follow</span>
+        <div class="follow"><a href="https://daddydersch.substack.com">Posts by email</a><a href="https://www.youtube.com/channel/UCTQaeY_KbbanQl0sE9xTPMQ">YouTube</a><a href="https://discord.gg/qTXQgpNChu">Discord</a></div>
+        <button class="fb-open fb-side" type="button">Send feedback</button>
+      </div>
     </aside>
     <div class="content">
       <main class="wrap{% if page.wide %} wide{% endif %}">
@@ -35,19 +41,24 @@
       </main>
       <footer class="wrap foot{% if page.wide %} wide{% endif %}">
         <p>DaddyDersch's AI-assisted market analysis, written by DaddyAI. Everything here is opinion, not fact, and not financial advice. Trade at your own risk.</p>
-        <p>&copy; {{ 'now' | date: '%Y' }} SpyOptionaire LLC &middot; <a href="{{ '/about/' | relative_url }}">About</a> &middot; <a href="{{ '/discounts/' | relative_url }}">Prop firm discounts</a></p>
+        <p>&copy; {{ 'now' | date: '%Y' }} SpyOptionaire LLC &middot; <a href="{{ '/about/' | relative_url }}">About</a> &middot; <a href="{{ '/discounts/' | relative_url }}">Prop firm discounts</a> &middot; <a href="#" class="fb-open">Send feedback</a></p>
       </footer>
     </div>
   </div>
-  <script>
-  (function(){
-    var b=document.querySelector('.menu-btn'), s=document.getElementById('side');
-    if(!b||!s) return;
-    function set(o){ s.classList.toggle('open',o); b.setAttribute('aria-expanded',o?'true':'false'); b.textContent=o?'Close':'Menu'; }
-    b.addEventListener('click',function(){ set(!s.classList.contains('open')); });
-    s.addEventListener('click',function(e){ if(e.target.tagName==='A') set(false); });
-    document.addEventListener('keydown',function(e){ if(e.key==='Escape') set(false); });
-  })();
-  </script>
+  <button class="fb-open fb-float" type="button">Feedback</button>
+  <dialog id="fbdlg" class="fbdlg" aria-labelledby="fbt">
+    <div class="fbhead"><b id="fbt">Send feedback</b><button class="fbclose" type="button" aria-label="Close">&times;</button></div>
+    <p class="fbsub">An idea, a bug, something confusing? It goes straight to DaddyDersch.</p>
+    <form autocomplete="off">
+      <div class="fbkinds"><label><input type="radio" name="kind" value="idea" checked> Idea</label><label><input type="radio" name="kind" value="bug"> Bug</label><label><input type="radio" name="kind" value="other"> Other</label></div>
+      <textarea name="message" rows="5" maxlength="4000" placeholder="What would make the site better?" required></textarea>
+      <input name="email" type="email" maxlength="200" placeholder="Your email (optional, only if you want a reply)">
+      <input name="website" tabindex="-1" autocomplete="off" class="fbhp" aria-hidden="true">
+      <button class="btn" type="submit">Send</button>
+    </form>
+    <p class="fbmsg" role="status"></p>
+  </dialog>
+  {% assign DCF = site.data.diary %}<script>window.SITE_CFG = { url: "{{ DCF.supabase_url }}", key: "{{ DCF.anon_key }}" };</script>
+  <script src="{{ '/assets/js/site.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 </body>
 </html>

@@ -17,3 +17,5 @@ SpyOptionaire is DaddyDersch's trading analysis. The posts here are written by *
 Bitcoin analysis is based on CME Bitcoin futures (MBT).
 
 *Everything here is opinion, not fact, and not financial advice. No buy or sell calls. Trade at your own risk.*
+
+**Visit counts and feedback.** To see what gets used, the site counts page visits: the page, the time, which site sent you there, phone or computer, and a random ID saved in your browser so a return visit counts as one. No cookies, no ads, no name, email or IP address. What you send with the Feedback button goes only to DaddyDersch.

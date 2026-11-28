@@ -23,7 +23,9 @@ permalink: /diary/
     <label>From <input type="date" id="ffrom"></label>
     <label>To <input type="date" id="fto"></label>
     <select id="facct"><option value="">All accounts</option></select>
+    <select id="fprac" aria-label="Real or practice trades"><option value="all">Real + practice</option><option value="real">Real trades only</option><option value="prac">Practice / sim only</option></select>
   </div>
+  <p class="dnote dpracnote">Practice counts: imported shadow / paper trades, and any account named Sim, Demo, Paper or Playback (Sim101, DEMO123...). Practicing first is how you get good, so it is all included unless you switch it off here.</p>
 
   <section class="dpane" id="pane-log">
     <form id="dform" class="card dform" autocomplete="off">
@@ -39,7 +41,7 @@ permalink: /diary/
         <label>Exit<input name="exit" inputmode="decimal"></label>
         <label>P&amp;L ($)<input name="pnl" inputmode="decimal" placeholder="auto"></label>
         <label>Fees ($)<input name="fees" inputmode="decimal" placeholder="0"></label>
-        <label>Account<input name="account" list="acctlist" placeholder="FNF eval 1"></label>
+        <label>Account<input name="account" list="acctlist" placeholder="FNF 1, Sim101"></label>
         <label>Setup<input name="setup" list="setuplist" placeholder="ORB, level bounce..."></label>
         <label>Grade<select name="grade"><option value="">-</option><option>A</option><option>B</option><option>C</option></select></label>
       </div>
@@ -51,7 +53,7 @@ permalink: /diary/
     <datalist id="acctlist"></datalist><datalist id="setuplist"></datalist>
     <div class="card dimp">
       <b>Import trades</b>
-      <p class="dnote">CSV from NinjaTrader (Trades tab, right-click, Export), Tradovate (Performance report), a DDAlgo log or trades file, a Live Hub log, or any sheet with date, symbol and P&amp;L columns (or entry, exit and quantity). Practice (shadow / paper) trades come in too, under their own account name with "(practice)", so you can look at them on their own or with your real trades.</p>
+      <p class="dnote">CSV from NinjaTrader (Trades tab, right-click, Export), Tradovate (Performance report), a DDAlgo log or trades file, a Live Hub log, or any sheet with date, symbol and P&amp;L columns (or entry, exit and quantity). Practice (shadow / paper / sim) trades come in too, under their own account name with "(practice)", so you can look at them on their own or with your real trades.</p>
       <div class="drow"><input type="file" id="dfile" accept=".csv,.txt,.log,.json,text/csv,text/plain"><button class="lnk" id="dexport" type="button">Export my trades (CSV)</button></div>
     </div>
   </section>

@@ -37,8 +37,8 @@
       </a>
       <a class="tile" href="{{ '/earnings/' | relative_url }}">
         <span class="k">This week</span>
-        {% if E.week.size > 0 %}<b>Earnings: {% for u in E.week %}{{ u.sym }}{% unless forloop.last %}, {% endunless %}{% endfor %}</b>{% else %}<b>No earnings from our stocks</b>{% endif %}
-        <span>{% for u in E.week %}{{ u.sym }} {{ u.date }} {{ u.time }} (usual move &plusmn;{{ u.usual }}). {% endfor %}Full calendar in the weekly post.</span>
+        {% if E.week.size > 3 %}<b>Earnings: {{ E.week.size }} reports</b>{% elsif E.week.size > 0 %}<b>Earnings: {% for u in E.week %}{{ u.sym }}{% unless forloop.last %}, {% endunless %}{% endfor %}</b>{% else %}<b>No earnings from our stocks</b>{% endif %}
+        <span>{% if E.week.size > 3 %}{% for u in E.week limit: 8 %}{{ u.sym }} {{ u.date | split: ' ' | first }}{% unless forloop.last %}, {% endunless %}{% endfor %}{% if E.week.size > 8 %} +{{ E.week.size | minus: 8 }} more{% endif %}. {% else %}{% for u in E.week %}{{ u.sym }} {{ u.date }} {{ u.time }} (usual move &plusmn;{{ u.usual }}). {% endfor %}{% endif %}Full list on the Earnings page.</span>
       </a>
     </div>
     {% if latest %}<a class="tile dlatest" href="{{ latest.url | relative_url }}">

@@ -14,15 +14,18 @@ permalink: /earnings/
 
 <div class="board one">
 <div class="card">
-  <span class="k">Reporting in the next 7 days</span>
+  <div class="sh"><span class="k">Reporting in the next 7 days</span>{% if E.week.size > 0 %}<span class="wr">{{ E.week.size }} report{% if E.week.size != 1 %}s{% endif %}</span>{% endif %}</div>
   {% if E.week.size > 0 %}
-  {% for u in E.week %}{% assign T = nil %}{% for x in E.tickers %}{% if x.sym == u.sym %}{% assign T = x %}{% endif %}{% endfor %}
-  <div class="swi">
-    <div class="ch"><span class="sym">{{ u.sym }}</span><span class="nm">{{ u.name }}</span><span class="px">{{ u.date }}</span></div>
-    <p>Reports {{ u.time }} (estimated: same week as last year). Usual earnings move: <b>&plusmn;{{ u.usual }}</b> (last 3 years){% if T %}; up after {{ T.up8 }} of its last reports{% endif %}.</p>
-    <p class="muted">If it sets up, the Earnings Swing posts here on the reaction day.</p>
-  </div>
-  {% endfor %}
+  <table class="lad swt ewk">
+    <thead><tr><th>Stock</th><th>When</th><th>Usual move</th><th>Up after</th></tr></thead>
+    <tbody>
+    {% assign prev = "" %}{% for u in E.week %}{% assign T = nil %}{% for x in E.tickers %}{% if x.sym == u.sym %}{% assign T = x %}{% endif %}{% endfor %}
+    {% if u.date != prev %}{% assign n = 0 %}{% for v in E.week %}{% if v.date == u.date %}{% assign n = n | plus: 1 %}{% endif %}{% endfor %}<tr class="eday"><td colspan="4">{{ u.date }}{% if n > 1 %} <span class="muted">&middot; {{ n }} reports</span>{% endif %}</td></tr>{% assign prev = u.date %}{% endif %}
+    <tr><td><a class="epick" href="#{{ u.sym }}" data-s="{{ u.sym }}"><b>{{ u.sym }}</b></a> <span class="enm">{{ u.name }}</span></td><td>{% if u.time contains "after" %}After close{% elsif u.time contains "before" %}Before open{% else %}{{ u.time }}{% endif %}</td><td>&plusmn;{{ u.usual }}</td><td>{% if T %}{{ T.up8 }}{% else %}-{% endif %}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  <p class="asof">Tap a stock for its full earnings history. Dates are estimated from the same week last year until the company confirms. If one sets up, the Earnings Swing posts here on its reaction day. Up after = how many of its last reports the stock closed up on.</p>
   {% else %}<p class="empty">None of our stocks reports in the next 7 days.</p>{% endif %}
 </div>
 
@@ -93,6 +96,7 @@ permalink: /earnings/
   var bs=document.querySelectorAll('.picker button'), cs=document.querySelectorAll('.ehist[data-s]');
   function show(s){ bs.forEach(function(b){b.classList.toggle('on',b.dataset.s===s)}); cs.forEach(function(c){c.hidden=c.dataset.s!==s}); }
   bs.forEach(function(b){ b.addEventListener('click',function(){ show(b.dataset.s); history.replaceState(null,'','#'+b.dataset.s); }); });
+  document.querySelectorAll('.epick').forEach(function(a){ a.addEventListener('click',function(e){ e.preventDefault(); show(a.dataset.s); history.replaceState(null,'','#'+a.dataset.s); var c=document.querySelector('.ehist[data-s="'+a.dataset.s+'"]'); if(c) c.parentNode.scrollIntoView({behavior:'smooth',block:'start'}); }); });
   var h=(location.hash||'').slice(1).toUpperCase(), first='{% if E.week.size > 0 %}{{ E.week[0].sym }}{% elsif E.upcoming.size > 0 %}{{ E.upcoming[0].sym }}{% else %}NVDA{% endif %}';
   show([].some.call(bs,function(b){return b.dataset.s===h})?h:first);
 })();
