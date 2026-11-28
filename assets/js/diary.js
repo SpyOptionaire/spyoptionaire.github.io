@@ -153,12 +153,12 @@
     var d = new Date(s); return isNaN(d) ? null : d.toISOString().slice(0, 10);
   }
   function toTime(s) { var m = String(s || '').match(/(\d{1,2}):(\d{2})(?::\d{2})?\s*([AaPp][Mm])?/); if (!m) return ''; var h = +m[1]; if (m[3]) { var pm = /p/i.test(m[3]); if (pm && h < 12) h += 12; if (!pm && h === 12) h = 0; } return ('0' + h).slice(-2) + ':' + m[2]; }
-  function importRows(rows) {
+  function importRows(rows, fname) {
     var H = rows[0].map(function (h) { return String(h).trim().toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); });
     var find = function (names) { for (var i = 0; i < names.length; i++) { var j = H.indexOf(names[i]); if (j >= 0) return j; } return -1; };
     var c = {
       date: find(['date', 'trade date', 'entry time', 'boughttimestamp', 'bought timestamp', 'open time', 'opened', 'time']),
-      tin: find(['entry time', 'boughttimestamp', 'bought timestamp', 'open time', 'time in', 'opened']),
+      tin: find(['entry time', 'boughttimestamp', 'bought timestamp', 'open time', 'time in', 'opened', 'time']),
       tout: find(['exit time', 'soldtimestamp', 'sold timestamp', 'close time', 'time out', 'closed']),
       sym: find(['instrument', 'symbol', 'contract', 'ticker', 'product']),
       side: find(['market pos', 'side', 'direction', 'action', 'type', 'position']),
@@ -168,14 +168,18 @@
       pnl: find(['profit', 'pnl', 'p l', 'net p l', 'realized p l', 'gross p l', 'realized pnl', 'net pnl', 'p&l']),
       fees: find(['commission', 'commissions', 'fees', 'fee']),
       acct: find(['account', 'account name']),
-      setup: find(['strategy', 'setup', 'tag', 'entry name']), notes: find(['notes', 'note', 'comment'])
+      setup: find(['strategy', 'setup', 'tag', 'entry name']), notes: find(['notes', 'note', 'comment']),
+      shadow: find(['shadowed', 'shadow']), result: find(['result'])
     };
-    if (c.sym < 0 || (c.pnl < 0 && (c.entry < 0 || c.exit < 0))) throw new Error('Could not find the symbol and P&L (or entry and exit price) columns.');
+    var fsym = (String(fname || '').match(/DDAlgo_(MNQ|MES|NQ|ES|YM|RTY|CL|GC)_/i) || [])[1];
+    if (c.sym < 0 && fsym && c.pnl >= 0) c.sym = -2;
+    if (c.sym === -1 || (c.pnl < 0 && (c.entry < 0 || c.exit < 0))) throw new Error(BADFILE);
     if (c.date < 0) throw new Error('Could not find a date column.');
     var out = [];
     rows.slice(1).forEach(function (r) {
-      var g = function (k) { return c[k] >= 0 ? r[c[k]] : ''; };
+      var g = function (k) { return c[k] >= 0 ? r[c[k]] : (k === 'sym' && c.sym === -2 ? fsym.toUpperCase() : ''); };
       var date = toDate(g('date')); if (!date) return;
+      if (/^true$/i.test(String(g('shadow')).trim()) || /^SH_/i.test(String(g('result')).trim())) return;   // practice (shadow) trades are not real trades
       var sd = String(g('side')).toLowerCase(), side = /short|sell|^s$/.test(sd) ? 'short' : 'long';
       if (c.side < 0 && c.tin >= 0 && c.tout >= 0 && H[c.tin].indexOf('bought') >= 0) side = new Date(g('tin')) <= new Date(g('tout')) ? 'long' : 'short';
       var t = { date: date, tin: toTime(g('tin')), tout: toTime(g('tout')), symbol: String(g('sym')).trim(), kind: 'futures', side: side, qty: Math.abs(num(g('qty')) || 1),
@@ -187,6 +191,45 @@
       out.push(t);
     });
     return out;
+  }
+
+  var BADFILE = 'That file is not a trade list we can read. Use a NinjaTrader Trades export, a Tradovate Performance report, a DDAlgo log or trades file, a Live Hub log, or any CSV with date, symbol and P&L columns.';
+  function importLog(text) {
+    var lines = text.split(/\r?\n/), out = [], open = {}, qty = {}, sym = null;
+    var head = /^(\d{4}-\d{2}-\d{2})[ T](\d{2}:\d{2})(?::\d{2})?\s+\[([^\]]+)\]\s+(.*)$/;
+    lines.forEach(function (ln) {
+      ln = ln.trim(); if (!ln) return;
+      if (ln.charAt(0) === '{') {   // Live Hub log: one JSON event per line
+        try { var j = JSON.parse(ln); } catch (e) { return; }
+        if (j.event !== 'TRADE_CLOSED' || j.pnl == null) return;
+        var tm = String(j.time_et || ''), ins = String(j.instrument || '').split(' ')[0];
+        out.push({ date: tm.slice(0, 10), tin: '', tout: tm.slice(11, 16), symbol: ins || 'NQ', kind: 'futures', side: /short/i.test(j.side) ? 'short' : 'long',
+                   qty: Math.abs(+j.qty || 1), entry: j.entry == null ? null : +j.entry, exit: j.exit == null ? null : +j.exit, pnl: +j.pnl, fees: 0,
+                   account: String(j.account || j.nt_account || ''), setup: 'Live Hub', grade: '', notes: j.reason ? 'Exit: ' + j.reason : '' });
+        return;
+      }
+      var m = ln.match(head); if (!m) return;
+      var d = m[1], t = m[2], acct = m[3], body = m[4];
+      var sm = body.match(/DDAlgo\s+(MNQ|MES|NQ|ES|YM|RTY|CL|GC)\s+v/); if (sm) sym = sm[1];
+      var q = body.match(/\|\s*(\d+)\s+contracts?\s*\|/); if (q) qty[acct] = +q[1];
+      if (/SHADOW/.test(body)) return;   // practice entries, not real trades
+      var e = body.match(/:\s+(LONG|SHORT)\s+\[[^\]]*\]\s+@\s+([\d.]+)\s+TP:([\d.]+)\S*\s+SL:([\d.]+)/);
+      if (e) { open[acct] = { date: d, tin: t, side: e[1].toLowerCase(), entry: +e[2], tp: +e[3], sl: +e[4] }; return; }
+      var r = body.match(/TRADE RESULT\s*\|[^|]*\|\s*Exit:(\w+)\s*\|\s*PnL:\$?([+-]?[\d,.]+)/);
+      if (r && open[acct]) {
+        var o = open[acct]; delete open[acct];
+        out.push({ date: o.date, tin: o.tin, tout: t, symbol: sym || 'NQ', kind: 'futures', side: o.side, qty: qty[acct] || 1, entry: o.entry,
+                   exit: r[1] === 'TP' ? o.tp : (r[1] === 'SL' ? o.sl : null), pnl: +r[2].replace(/,/g, ''), fees: 0, account: acct, setup: 'DDAlgo', grade: '', notes: 'Exit: ' + r[1] });
+      }
+    });
+    return out;
+  }
+  function importFile(text, fname) {
+    var first = text.replace(/^\uFEFF/, '').trim().split(/\r?\n/)[0] || '';
+    if (first.charAt(0) === '{' || /^\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}(:\d{2})?\s+\[/.test(first)) {
+      var lg = importLog(text); if (!lg.length) throw new Error('No finished real trades in that log (practice / shadow trades are skipped).'); return lg;
+    }
+    return importRows(parseCSV(text.replace(/^\uFEFF/, '')), fname);
   }
 
   /* ---------------- charts ---------------- */
@@ -254,7 +297,7 @@
   }
   function formTrade() {
     var f = $('#dform'), g = function (n) { return f.elements[n].value; };
-    var t = { date: g('date'), tin: g('tin'), tout: g('tout'), symbol: g('symbol').trim().toUpperCase(), kind: g('kind'), side: g('side'), qty: num(g('qty')),
+    var t = { date: g('date'), tin: g('tin'), tout: g('tout'), symbol: g('symbol').trim().toUpperCase(), kind: g('kind'), side: g('side'), qty: num(g('qty')) || 1,
               entry: num(g('entry')), exit: num(g('exit')), pnl: num(g('pnl')), fees: num(g('fees')) || 0, account: g('account').trim(), setup: g('setup').trim(), grade: g('grade'), notes: g('notes').trim() };
     if (t.pnl == null) t.pnl = autoPnl(t);
     return t;
@@ -339,14 +382,14 @@
     $('#dcancel').addEventListener('click', resetForm);
     $('#dfile').addEventListener('change', function (ev) {
       var file = ev.target.files[0]; if (!file) return;
-      file.text().then(function (txt) { var tr = importRows(parseCSV(txt)); if (!tr.length) throw new Error('No trades found in that file.'); return Store.add(tr).then(function () { alertBox('Imported ' + tr.length + ' trades.', true); return load(); }); })
+      file.text().then(function (txt) { var tr = importFile(txt, file.name); if (!tr.length) throw new Error('No trades found in that file.'); return Store.add(tr).then(function () { alertBox('Imported ' + tr.length + ' trades.', true); return load(); }); })
         .catch(function (e) { alertBox(e.message || String(e)); }).then(function () { ev.target.value = ''; });
     });
     $('#dexport').addEventListener('click', exportCSV);
     $('#pbal').addEventListener('change', runOpt); $('#psize').addEventListener('change', runOpt);
     window.addEventListener('resize', function () { chart($('#dchart'), stats(VIEW).dayList); });
   }
-  window.Diary = { Store: Store, stats: stats, group: group, insights: insights, byDay: byDay, net: net, money: money, pct: pct, chart: chart, el: el, importRows: importRows, parseCSV: parseCSV, autoPnl: autoPnl };
+  window.Diary = { Store: Store, stats: stats, group: group, insights: insights, byDay: byDay, net: net, money: money, pct: pct, chart: chart, el: el, importRows: importRows, importFile: importFile, importLog: importLog, parseCSV: parseCSV, autoPnl: autoPnl };
   if (document.getElementById('diary-app')) {
     document.addEventListener('DOMContentLoaded', function () {
       wire(); resetForm();
