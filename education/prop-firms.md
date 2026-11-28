@@ -69,4 +69,6 @@ A bad month in a prop might cost a few hundred dollars to get back to green. A b
 
 <div class="try" markdown="1">
 **Try it:** log your trades in the [Trade Diary]({{ '/diary/' | relative_url }}) and open **Best account**. It replays your own trades through several firms' rules and a personal account to show which one fits how you trade. Firm rules and prices change often; always check the firm's current rules.
+
+DaddyDersch's discount codes for Lucid, FundedNext and Tradeify are on the [Discounts]({{ '/discounts/' | relative_url }}) page.
 </div>

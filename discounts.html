@@ -1,0 +1,36 @@
+---
+layout: default
+title: Prop firm discounts
+description: DaddyDersch's discount codes for Lucid Trading, FundedNext Futures and Tradeify. Check each firm's current rules before you buy.
+permalink: /discounts/
+---
+<section class="hero">
+  <h1>Prop firm discounts</h1>
+  <p>The firms DaddyDersch trades with, and his codes for them. Use the code at checkout; the discount depends on each firm's current promotion.</p>
+</section>
+
+<div class="board">
+{% for f in site.data.discounts.firms %}
+  <div class="card promo">
+    <div class="ch"><span class="sym">{{ f.name }}</span><span class="nm">{{ f.what }}</span></div>
+    <div class="pcode"><span>Code</span><b>{{ f.code }}</b><button type="button" class="pcopy" data-code="{{ f.code }}">Copy</button></div>
+    <p class="plink"><a href="{{ f.url }}" target="_blank" rel="sponsored noopener">Go to {{ f.name }} &rarr;</a></p>
+  </div>
+{% endfor %}
+</div>
+
+<div class="note">
+  <p><b>Disclosure:</b> these are DaddyDersch's affiliate codes and links. SpyOptionaire may earn a commission when you use them, at no extra cost to you. We don't rank firms by who pays us.</p>
+  <p><b>Before you buy:</b> rules, prices and payout terms change often. Read the firm's current rules. The <a href="{{ '/education/prop-firms/' | relative_url }}">prop firm lesson</a> explains drawdown and consistency rules, and the <a href="{{ '/diary/' | relative_url }}">Trade Diary</a>'s Best account tab shows which kind of account fits your own trades.</p>
+  <p>Education only, not financial advice.</p>
+</div>
+<script>
+document.querySelectorAll('.pcopy').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var c = b.getAttribute('data-code');
+    function ok() { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1500); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(c).then(ok, function () { b.textContent = c; });
+    else b.textContent = c;
+  });
+});
+</script>
