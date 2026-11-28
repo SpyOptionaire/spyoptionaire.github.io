@@ -8,21 +8,46 @@
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 </head>
 <body>
-  <header class="top">
-    <div class="wrap wide bar">
-      <a class="brand" href="{{ '/' | relative_url }}">Spy<span>Optionaire</span></a>
-      <nav>
-        {% assign N = "Today|/today/,Analysis|/posts/,Levels|/levels/,Options|/options/,Swings|/swings/,Earnings|/earnings/,Scorecard|/scorecard/,Diary|/diary/,Learn|/education/,Discounts|/discounts/" | split: "," %}
-        {% for it in N %}{% assign kv = it | split: "|" %}<a href="{{ kv[1] | relative_url }}"{% if page.url contains kv[1] %} class="on"{% endif %}>{{ kv[0] }}</a>{% endfor %}
-      </nav>
-    </div>
+  {% capture u %}{{ page.url }}{% endcapture %}
+  <header class="mtop">
+    <a class="brand" href="{{ '/' | relative_url }}">Spy<span>Optionaire</span></a>
+    <button class="menu-btn" type="button" aria-controls="side" aria-expanded="false">Menu</button>
   </header>
-  <main class="wrap">
-    {{ content }}
-  </main>
-  <footer class="wrap foot">
-    <p>DaddyDersch's AI-assisted market analysis, written by DaddyAI. Everything here is opinion, not fact, and not financial advice. Trade at your own risk.</p>
-    <p>&copy; {{ 'now' | date: '%Y' }} SpyOptionaire LLC &middot; <a href="{{ '/about/' | relative_url }}">About</a> &middot; <a href="{{ '/discounts/' | relative_url }}">Prop firm discounts</a></p>
-  </footer>
+  <div class="shell">
+    <aside class="side" id="side">
+      <a class="brand" href="{{ '/' | relative_url }}">Spy<span>Optionaire</span></a>
+      <nav aria-label="Site">
+        {% assign G = "Markets:Today|/,Analysis|/posts/,Levels|/levels/,Options|/options/;Plays:Swings|/swings/,Earnings|/earnings/,Scorecard|/scorecard/;You:Trade Diary|/diary/,Learn|/education/,Prop discounts|/discounts/" | split: ";" %}
+        {% for grp in G %}{% assign gp = grp | split: ":" %}
+        <div class="grp"><span class="g">{{ gp[0] }}</span>
+          {% assign items = gp[1] | split: "," %}{% for it in items %}{% assign kv = it | split: "|" %}
+          {% assign on = false %}{% if kv[1] == "/" %}{% if u == "/" or u == "/today/" %}{% assign on = true %}{% endif %}{% elsif u contains kv[1] %}{% assign on = true %}{% endif %}
+          {% if kv[1] == "/posts/" and page.layout == "post" %}{% assign on = true %}{% endif %}
+          {% if kv[1] == "/levels/" and page.layout == "ticker" %}{% assign on = true %}{% endif %}
+          <a href="{{ kv[1] | relative_url }}"{% if on %} class="on" aria-current="page"{% endif %}>{{ kv[0] }}</a>{% endfor %}
+        </div>{% endfor %}
+      </nav>
+      <div class="side-foot"><a href="https://discord.gg/qTXQgpNChu">Discord</a> &middot; <a href="https://daddydersch.substack.com">Substack</a> &middot; <a href="https://www.youtube.com/channel/UCTQaeY_KbbanQl0sE9xTPMQ">YouTube</a></div>
+    </aside>
+    <div class="content">
+      <main class="wrap{% if page.wide %} wide{% endif %}">
+        {{ content }}
+      </main>
+      <footer class="wrap foot{% if page.wide %} wide{% endif %}">
+        <p>DaddyDersch's AI-assisted market analysis, written by DaddyAI. Everything here is opinion, not fact, and not financial advice. Trade at your own risk.</p>
+        <p>&copy; {{ 'now' | date: '%Y' }} SpyOptionaire LLC &middot; <a href="{{ '/about/' | relative_url }}">About</a> &middot; <a href="{{ '/discounts/' | relative_url }}">Prop firm discounts</a></p>
+      </footer>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var b=document.querySelector('.menu-btn'), s=document.getElementById('side');
+    if(!b||!s) return;
+    function set(o){ s.classList.toggle('open',o); b.setAttribute('aria-expanded',o?'true':'false'); b.textContent=o?'Close':'Menu'; }
+    b.addEventListener('click',function(){ set(!s.classList.contains('open')); });
+    s.addEventListener('click',function(e){ if(e.target.tagName==='A') set(false); });
+    document.addEventListener('keydown',function(e){ if(e.key==='Escape') set(false); });
+  })();
+  </script>
 </body>
 </html>

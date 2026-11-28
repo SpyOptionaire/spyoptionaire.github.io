@@ -1,0 +1,66 @@
+{% assign L = site.data.levels %}{% assign O = site.data.options %}{% assign S = site.data.swings %}{% assign E = site.data.earnings %}{% assign SO = site.data.swing_options %}{% assign SC = site.data.scorecard %}
+{% assign spyo = O.tickers | where: "sym", "SPY" | first %}{% assign vix = L.tickers | where: "sym", "VIX" | first %}
+{% assign latest = site.posts | first %}{% assign spy = L.tickers | where: "sym", "SPY" | first %}
+<div class="dhead">
+  <h1>Today</h1>
+  <span class="muted">Levels from the {{ spy.asof | date: '%a %b %-d' }} close &middot; updated {{ L.built_et }} ET</span>
+</div>
+
+<div class="dtick">
+{% assign six = "SPY,QQQ,ES,NQ,VIX,BTC" | split: "," %}
+{% for s in six %}{% assign t = L.tickers | where: "sym", s | first %}
+{% if t %}{% assign up1 = t.supply | first %}{% assign dn1 = t.demand | first %}
+  {% if s == "SPY" or s == "QQQ" or s == "ES" or s == "NQ" %}{% capture href %}{{ '/ticker/' | append: s | downcase | append: '/' | relative_url }}{% endcapture %}{% else %}{% capture href %}{{ '/levels/' | relative_url }}#{{ s }}{% endcapture %}{% endif %}
+  <a class="dt" href="{{ href }}">
+    <span class="h"><b>{{ s }}</b><span class="{% if t.chg_pct >= 0 %}up{% else %}dn{% endif %}">{% if t.chg_pct >= 0 %}+{% endif %}{{ t.chg_pct }}%</span></span>
+    <span class="px">{{ t.close }}</span>
+    {% if up1 %}<span class="lv">Above <b class="s">{{ up1.price }}</b> &middot; {{ up1.p1 }}</span>{% endif %}
+    {% if dn1 %}<span class="lv">Below <b class="m">{{ dn1.price }}</b> &middot; {{ dn1.p1 }}</span>{% endif %}
+  </a>
+{% endif %}{% endfor %}
+</div>
+<p class="pre">Above / below = the next supply and demand level. The % is how often price reached it by the next close in our history. Tap a ticker for its full ladder.</p>
+
+<div class="dgrid">
+  <div class="dmain">
+    <a class="tile today-mood" href="{{ '/options/' | relative_url }}">
+      <span class="k">Market mood</span>
+      <span class="chips">{% if spyo %}<span class="chip {% if spyo.zone == 'FAST' %}fast{% else %}calm{% endif %}">{% if spyo.zone == 'FAST' %}FAST DAY{% else %}CALM DAY{% endif %}</span>{% endif %}{% if vix %}<span class="chip">VIX {{ vix.close }} <span class="{% if vix.chg_pct >= 0 %}dn{% else %}up{% endif %}">{% if vix.chg_pct >= 0 %}+{% endif %}{{ vix.chg_pct }}%</span></span>{% endif %}{% if spy %}<span class="chip">SPY trend {{ spy.trend }}</span>{% endif %}</span>
+      <span>{% if spyo %}{% if spyo.zone == 'FAST' %}SPY is under its volatility line ({{ spyo.line }}): fast days have run about {{ spyo.zone_avg_below }}% wide vs {{ spyo.zone_avg_above }}% on calm days. Give levels more room or size down.{% else %}SPY is over its volatility line ({{ spyo.line }}): calm days have run about {{ spyo.zone_avg_above }}% wide. Levels tend to hold better and ranges stay smaller.{% endif %} Options detail &rarr;{% else %}Options detail &rarr;{% endif %}</span>
+    </a>
+    <div class="tiles two">
+      <a class="tile" href="{{ '/swings/' | relative_url }}">
+        <span class="k">Tonight's swings</span>
+        {% if S.today.swings.size > 0 %}<b>Fear Swing: {% for x in S.today.swings %}{{ x.ticker }}{% unless forloop.last %}, {% endunless %}{% endfor %}</b>{% else %}<b>No Fear Swing tonight</b>{% endif %}
+        <span>Checked every day at 3:45 PM. Fear Swing record on real option prices: {{ SO.fear.winrate }} winners.</span>
+      </a>
+      <a class="tile" href="{{ '/earnings/' | relative_url }}">
+        <span class="k">This week</span>
+        {% if E.week.size > 0 %}<b>Earnings: {% for u in E.week %}{{ u.sym }}{% unless forloop.last %}, {% endunless %}{% endfor %}</b>{% else %}<b>No earnings from our stocks</b>{% endif %}
+        <span>{% for u in E.week %}{{ u.sym }} {{ u.date }} {{ u.time }} (usual move &plusmn;{{ u.usual }}). {% endfor %}Full calendar in the weekly post.</span>
+      </a>
+    </div>
+    {% if latest %}<a class="tile dlatest" href="{{ latest.url | relative_url }}">
+      <span class="k">Latest analysis &middot; {{ latest.kind }} &middot; {{ latest.date | date: '%b %-d' }}</span>
+      <b>{{ latest.title | split: '…' | first | split: '...' | first }}</b>
+      <span>{{ latest.description | truncate: 220 }}</span>
+    </a>{% endif %}
+  </div>
+  <aside class="daside">
+    <div class="tile">
+      <span class="k">Next earnings</span>
+      <ul class="elist">{% for u in E.upcoming limit: 4 %}<li><span><b>{{ u.sym }}</b> <i>{{ u.date }}</i></span><span class="muted">moves ~{{ u.usual }}</span></li>{% endfor %}</ul>
+    </div>
+    {% assign b60 = SC.odds.one | where: "bucket", "60-80%" | first %}
+    <a class="tile" href="{{ '/scorecard/' | relative_url }}">
+      <span class="k">Scorecard</span>
+      {% if b60 %}<span>When our odds said 60-80%, price got there {{ b60.happened }}% of the time. Every call is checked, good or bad.</span>{% else %}<span>Every call we make is checked against the market, good or bad.</span>{% endif %}
+    </a>
+    <nav class="qlinks" aria-label="Quick links">
+      <a href="{{ '/diary/' | relative_url }}">Trade Diary</a>
+      <a href="{{ '/education/' | relative_url }}">Learn</a>
+      <a href="{{ '/levels/' | relative_url }}">All levels</a>
+      <a href="{{ '/discounts/' | relative_url }}">Prop discounts</a>
+    </nav>
+  </aside>
+</div>
