@@ -30,9 +30,10 @@
     </a>
     <div class="tiles two">
       <a class="tile" href="{{ '/swings/' | relative_url }}">
-        <span class="k">Tonight's swings</span>
-        {% if S.today.swings.size > 0 %}<b>Fear Swing: {% for x in S.today.swings %}{{ x.ticker }}{% unless forloop.last %}, {% endunless %}{% endfor %}</b>{% else %}<b>No Fear Swing tonight</b>{% endif %}
-        <span>Checked every day at 3:45 PM. Fear Swing record on real option prices: {{ SO.fear.winrate }} winners.</span>
+        <span class="k">Swings &middot; {{ S.today.label }}</span>
+        {% assign TT = site.data.swing_types.today %}{% assign nsw = S.today.swings.size | plus: TT.plays.size %}
+        {% if nsw > 0 %}<b>{% if S.today.swings.size > 0 %}Fear: {% for x in S.today.swings %}{{ x.ticker }}{% unless forloop.last %}, {% endunless %}{% endfor %}. {% endif %}{% assign tp = TT.plays | where: "type", "trend" %}{% if tp.size > 0 %}Trend Cross: {% for x in tp %}{{ x.ticker }}{% unless forloop.last %}, {% endunless %}{% endfor %}. {% endif %}{% assign bp = TT.plays | where: "type", "breakout" %}{% if bp.size > 0 %}Breakout: {% for x in bp %}{{ x.ticker }}{% unless forloop.last %}, {% endunless %}{% endfor %}. {% endif %}{% assign dp = TT.plays | where: "type", "dip" %}{% if dp.size > 0 %}Dip: {% for x in dp %}{{ x.ticker }}{% unless forloop.last %}, {% endunless %}{% endfor %}.{% endif %}</b>{% else %}<b>No swing setups</b>{% endif %}
+        <span>Fear, Trend Cross, Breakout and Dip, checked every trading day at about 3:45 PM. Each one's record on real option prices is on the Swings page.</span>
       </a>
       <a class="tile" href="{{ '/earnings/' | relative_url }}">
         <span class="k">This week</span>

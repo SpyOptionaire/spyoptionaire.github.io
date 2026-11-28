@@ -1,0 +1,128 @@
+{
+ "built": "2026-11-28",
+ "record": {
+  "period": "Apr 2023 - Nov 2026",
+  "sample": "about 60% of the option data so far (a fair random sample); final numbers when the download finishes",
+  "types": {
+   "trend": {
+    "trades": 404,
+    "days": 292,
+    "avg": 14,
+    "med": -11,
+    "win": 41,
+    "worst": 100,
+    "wo_best5": 5.9,
+    "years": [
+     {
+      "y": "2023",
+      "v": 2
+     },
+     {
+      "y": "2024",
+      "v": 15
+     },
+     {
+      "y": "2025",
+      "v": 22
+     },
+     {
+      "y": "2026",
+      "v": 9
+     }
+    ],
+    "names": 36
+   },
+   "breakout": {
+    "trades": 348,
+    "days": 126,
+    "avg": 15,
+    "med": -4,
+    "win": 47,
+    "worst": 99,
+    "wo_best5": 4.5,
+    "years": [
+     {
+      "y": "2023",
+      "v": 9
+     },
+     {
+      "y": "2024",
+      "v": 18
+     },
+     {
+      "y": "2025",
+      "v": 40
+     },
+     {
+      "y": "2026",
+      "v": -9
+     }
+    ],
+    "names": 33
+   },
+   "dip": {
+    "trades": 72,
+    "days": 56,
+    "avg": 22,
+    "med": 1,
+    "win": 51,
+    "worst": 99,
+    "wo_best5": -3.5,
+    "years": [
+     {
+      "y": "2023",
+      "v": 6
+     },
+     {
+      "y": "2024",
+      "v": 5
+     },
+     {
+      "y": "2025",
+      "v": 15
+     },
+     {
+      "y": "2026",
+      "v": 63
+     }
+    ],
+    "names": 3
+   }
+  }
+ },
+ "today": {
+  "date": "2026-11-27",
+  "label": "Nov 27 close",
+  "week_end": true,
+  "counts": {
+   "trend": 1,
+   "breakout": 1,
+   "dip": 0
+  },
+  "plays": [
+   {
+    "type": "breakout",
+    "ticker": "WMT",
+    "price": 133.13,
+    "reason": "WMT: it closed the week breaking out above its recent range while in an uptrend.",
+    "contract": "Call at the money (about $133), the nearest expiry (within a week).",
+    "etf": false,
+    "why": "It closed the week breaking out above its recent range while in an uptrend."
+   },
+   {
+    "type": "trend",
+    "ticker": "TSLA",
+    "price": 400.0,
+    "reason": "TSLA: its short-term trend just turned up today.",
+    "contract": "Call at the money (about $400), the nearest expiry (within a week).",
+    "etf": false,
+    "why": "Its short-term trend just turned up today."
+   }
+  ]
+ },
+ "recent": {
+  "trend": [],
+  "breakout": [],
+  "dip": []
+ }
+}
