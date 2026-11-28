@@ -1,0 +1,17 @@
+---
+layout: default
+---
+{% assign M = site.data.education.modules %}{% assign cur = M | where: "slug", page.slug | first %}
+{% assign pi = cur.n | minus: 2 %}{% assign ni = cur.n %}
+<link rel="stylesheet" href="{{ '/assets/css/education.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<article class="lesson">
+  <p class="crumb"><a href="{{ '/education/' | relative_url }}">&larr; Education</a> &middot; Module {{ cur.n }} of {{ M | size }}</p>
+  <h1>{{ cur.title }}</h1>
+  <p class="lead">{{ cur.blurb }}</p>
+  {{ content }}
+  <nav class="lnav">
+    {% if cur.n > 1 %}{% assign p = M[pi] %}<a class="prev" href="{{ '/education/' | append: p.slug | append: '/' | relative_url }}"><span>&larr; Module {{ p.n }}</span>{{ p.title }}</a>{% else %}<span></span>{% endif %}
+    {% if cur.n < M.size %}{% assign q = M[ni] %}<a class="next" href="{{ '/education/' | append: q.slug | append: '/' | relative_url }}"><span>Module {{ q.n }} &rarr;</span>{{ q.title }}</a>{% endif %}
+  </nav>
+  <p class="note">Education only, not financial advice. Firm rules, margins and fees change often; check the current rules before you trade.</p>
+</article>
