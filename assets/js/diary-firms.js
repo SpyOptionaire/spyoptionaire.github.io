@@ -1,7 +1,7 @@
 /* SpyOptionaire trade diary: prop firm optimizer.
    Replays a trader's own closed trades (net $ per trade, in order, grouped by trading day) through every major futures prop firm's 50K plan
    and a personal account. Runs in the browser on the trader's own data; nothing is sent anywhere.
-   Rules as researched Nov 19-28, 2026 from firm help centers and rule aggregators (firms change them often). Where a firm does not publish a
+   Rules as researched Nov 19-28, 2026 (Blue Guardian Zero, Topstep no-activation, FuturesElite and OneUp added Nov 28) from firm help centers and rule aggregators (firms change them often). Where a firm does not publish a
    number, the plan is marked "some rules assumed". Prices are typical prices with common discount codes in Nov 2026 and can be edited.
    Limits: checked at trade closes only (no swings inside a trade); contract limits, news rules and firm reviews are not modelled. */
 (function (root) {
@@ -76,6 +76,12 @@
   P('topstep_cons', 'Topstep', 'Topstep 50K (XFA Consistency)', E(3000, 2000, { cons: 0.55, mind: 2 }),
     F('gen', { lockat: 0, tmin: 3, cons: 0.4, cmin: 0.01, cmin_first: 0, frac: 0.5, caps: [3000], amin: 125 }), 49, 'month', 149, OK,
     'Combine as Standard. XFA Consistency path: 3 days traded, best day 40% of the cycle, 50% of the balance up to $3,000 a request, 90%.');
+  P('topstep_naf_std', 'Topstep', 'Topstep 50K No Activation Fee + daily limit (XFA Standard)', E(3000, 2000, { dll: 1000, cons: 0.55, mind: 2 }),
+    F('gen', { lockat: 0, dll: 1000, qd: 5, qmin: 150, cmin: 0.01, cmin_first: 0, frac: 0.5, caps: [4000], amin: 125 }), 85, 'month', 0, AS,
+    'Combine: $85/month with the $1,000 daily limit added at checkout, no activation fee. XFA: 5 winning days of $150+, 50% of the balance up to $4,000 (caps doubled by the daily-limit offer since June 2026, limited time), 90%.');
+  P('topstep_naf_cons', 'Topstep', 'Topstep 50K No Activation Fee + daily limit (XFA Consistency)', E(3000, 2000, { dll: 1000, cons: 0.55, mind: 2 }),
+    F('gen', { lockat: 0, dll: 1000, tmin: 3, cons: 0.4, cmin: 0.01, cmin_first: 0, frac: 0.5, caps: [6000], amin: 125 }), 85, 'month', 0, AS,
+    'As above, XFA Consistency path: 3 days, best day 40%, 50% of the balance up to $6,000 (doubled cap, limited-time offer), 90%.');
   // MyFundedFutures
   P('mffu_rapid', 'MyFundedFutures', 'MyFundedFutures Rapid 50K', E(3000, 2000, { cons: 0.5, mind: 2 }),
     F('gen', { trail: 'intraday', B: 2100, amin: 500 }), 125.4, 'one', 0, OK,
@@ -138,9 +144,12 @@
   P('bg_express', 'Blue Guardian', 'Blue Guardian Express 50K', E(3000, 2000, { cons: 0.4, mind: 3 }),
     F('gen', { B: 2100, caps: [1100], amin: 500, split: 0.873 }), 89.5, 'one', 0, AS,
     'Eval: 40% consistency, 3 days. Funded: daily payouts above $2,100, up to $1,100 a day, 90% less a 3% fee.');
-  P('bg_reserve', 'Blue Guardian', 'Blue Guardian Reserve 50K', E(3000, 2000, { cons: 0.5, mind: 2 }),
-    F('gen', { qd: 5, qmin: 150, frac: 0.5, caps: [1200, 2000], maxpays: 5, split: 0.873 }), 65, 'one', 0, AS,
-    'Eval: 50% consistency, 2 days. Funded: 5 days of $150+, first $1,200 then 50% of profit up to $2,000, 5 payouts, 90% less a 3% fee.');
+  P('bg_reserve', 'Blue Guardian', 'Blue Guardian Reserve 50K', E(3000, 2000, { dll: 1200, cons: 0.4, mind: 3 }),
+    F('gen', { dll: 1200, qd: 5, qmin: 150, cmin: 750, cmin_first: 0, frac: 0.5, caps: [2000], maxpays: 5, split: 0.873 }), 87.73, 'one', 0, AS,
+    'Eval: $3,000 / $2,000 end-of-day, $1,200 daily limit option, 40% consistency (50% also sold). Funded: starts at 2 minis, 5 days of $150+, $750 made since the last payout, 50% of profit up to $2,000, 90% less a 3% fee. 5 payouts assumed.');
+  P('bg_zero', 'Blue Guardian', 'Blue Guardian Zero 50K', E(3000, 2000, { dll: 1200, cons: 0.4, mind: 3 }),
+    F('gen', { trail: 'intraday', dll: 1200, B: 2100, amin: 500, split: 0.873 }), 75.2, 'one', 0, OK,
+    'Eval: $3,000 / $2,000 end-of-day (intraday also sold), $1,200 daily limit option, 30/40/50% consistency (40% shown). Funded: starts at 2 minis, trails intraday to +$100, daily payouts above $52,100, $500 minimum, no cap, no consistency, 90% less a 3% fee. A $8,000 day closes the account.');
   P('bg_standard', 'Blue Guardian', 'Blue Guardian Standard 50K', E(3000, 2000, {}),
     F('gen', { B: 2100, cons: 0.4, gap: 3, caps: [2500, 3000], amin: 500, split: 0.873 }), 135.85, 'one', 0, AS,
     'Eval: no consistency. Funded: best day 40%, $2,100 buffer, every 3 days, $2,500 then $3,000, 90% less a 3% fee.');
@@ -179,7 +188,7 @@
     'Funded: $2,000 buffer, best day 35%, 3 then 5 profitable days, 80%, closes after 5 payouts. Caps after the first assumed.');
   // Legends Trading
   P('legends_elite', 'Legends Trading', 'Legends Elite 50K', E(2700, 2200, { cons: 0.4, mind: 3 }),
-    F('gen', { mll: 2200, dll: 1200, B: 1500, cons: 0.4, gap: 5, caps: [2000], amin: 500 }), 60.4, 'one', 0, OK,
+    F('gen', { mll: 2200, dll: 1200, B: 1500, cons: 0.4, gap: 5, caps: [2000], amin: 500 }), 98, 'one', 0, OK,
     '$2,700 / $2,200 end-of-day, 40% consistency. Master: $1,500 buffer (+$500), $1,200 daily limit, 40%, weekly, up to $2,000.');
   P('legends_apprentice', 'Legends Trading', 'Legends Apprentice 50K', E(3000, 2000, {}),
     F('gen', { dll: 1200, B: 1500, cons: 0.35, gap: 5, caps: [2000], amin: 500 }), 24, 'month', 99, AS,
@@ -205,8 +214,23 @@
     F('gen', { dll: 1100, hardDll: true, qd: 8, qmin: 100, B: 2100, cons: 0.23, amin: 250, split: 1.0, splitTo: [12500, 0.9] }), 295, 'month', 0, AS,
     'Monthly. $3,000 / $2,000 end-of-day, a hard $1,100 daily limit, 5 days. Funded: 8 active days and the safety net, 23% consistency, 100% of the first $12,500. Funded details assumed.');
 
-  var NOT_MODELLED = 'Not modelled yet (rules not published clearly or plan just changed): Funded Futures Network, Tick Tick Trader, FundingTicks, Goat Funded Futures, BluSky, EmergeProfit, BrightFunded, '
-    + 'LucidDirect, Take Profit Trader PRO+ (invite only), Topstep Labs static plans, Purdia Instant / Pro, FXIFY Expert, Elite Trader Funding 1-Step / Static / DTF, Top One instant plans.';
+  // FuturesElite
+  P('fe_elite', 'FuturesElite', 'FuturesElite Elite 50K', E(3000, 2000, { cons: 0.4, mind: 3 }),
+    F('gen', { tmin: 6, gap: 1, frac: 0.5, caps: [2000], amin: 250 }), 78.4, 'one', 0, AS,
+    'Eval: $3,000 / $2,000 end-of-day, 40% (or 50%) consistency, 3 days. Funded: end-of-day, no consistency, no buffer, 6 days, a day between requests, up to $2,000, 90%. Share of profit per request assumed 50%. Price with a 30% code.');
+  P('fe_prime', 'FuturesElite', 'FuturesElite Prime 50K', E(3000, 2000, { dll: 1200 }),
+    F('gen', { dll: 1200, B: 2100, cons: 0.4, tmin: 3, gap: 1, caps: [2000], amin: 250 }), 75.4, 'one', 0, AS,
+    'Eval: $3,000 / $2,000 end-of-day, $1,200 daily limit, no consistency, 1 day. Funded: $2,100 buffer, 40% consistency, 3 days, a day between requests, up to $2,000, 90%. Price with a 35% code.');
+  P('fe_nitro', 'FuturesElite', 'FuturesElite Nitro 50K', E(3000, 2000, { cons: 0.4, mind: 3 }),
+    F('gen', { trail: 'intraday', B: 2100, caps: [2000], amin: 250 }), 79.3, 'one', 0, AS,
+    'Eval: $3,000 / $2,000 end-of-day, 40% (or 50%) consistency, 3 days. Funded: trails intraday, $2,100 buffer, daily payouts up to $2,000, no tier-1 news, 3 accounts max, 90%. Price with a 35% code.');
+  // OneUp Trader
+  P('oneup_std', 'OneUp Trader', 'OneUp Trader 50K', E(3000, 2500, { trail: 'intraday', mind: 10 }),
+    F('gen', { mll: 2500, trail: 'intraday', lockat: 0, B: 2500, amin: 1000, split: 1.0, splitTo: [10000, 0.9] }), 75, 'month', 75, AS,
+    '$75/month + one month on passing. Eval: $3,000 / $2,500 trailing (real time), 10 days, best-day rule. Funded: starts at 2 contracts, floor stops at the start at $52,500, withdraw above $52,500, $1,000 minimum, 100% of the first $10K then 90%.');
+
+  var NOT_MODELLED = 'Not modelled yet (rules not published clearly or plan just changed): Funded Futures Network, Zenit Funding, 10FOUR, MilTraders, FunderPro Futures, Swiss Firmup, LifeUpTrading, Finotive Futures, '
+    + 'Leeloo Trading and Tick Tick Trader (monthly fees, payout rules not clear), Goat Funded Futures, BluSky, EmergeProfit, BrightFunded, LucidDirect, Take Profit Trader PRO+ (invite only), Topstep Labs static plans, Purdia Instant / Pro, FXIFY Expert, Elite Trader Funding 1-Step / Static / DTF, Top One instant plans.';
 
   /* ---------- one day through an account ----------
      day.trades: net $ per trade in order. Returns {pnl, breached, hitDll}. o: {bal, floorAt(peak) for intraday, floor, dll, hard, intraday, onPeak} */
