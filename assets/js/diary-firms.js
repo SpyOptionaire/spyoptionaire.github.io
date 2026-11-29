@@ -59,7 +59,7 @@
     F('gen', { dll: 1200, B: 2100, amin: 500 }), 81.6, 'one', 0, AS,
     'Eval as LucidFlex. Funded: daily payouts above a $2,100 buffer, no cap, no consistency. Funded daily limit assumed.');
   P('lucid_maxx', 'Lucid Trading', 'LucidMaxx 50K (invite only)', E(3000, 2000, { cons: 0.4, mind: 5, next: E(2000, 2000, {}) }),
-    F('gen', { static: true, amin: 500, maxpays: 5 }), 69, 'one', 0, AS,
+    F('gen', { static: true, amin: 500, maxpays: 5 }), 180, 'one', 0, AS,
     'Invite only. Two steps: $3,000 / $2,000 at 40% (5 days), then $2,000 / $2,000. Live: static $2,000 drawdown, daily payouts, no cap. Live drawdown and price assumed.');
   // Apex Trader Funding (4.0)
   var APEX_SCALE = [[1500, 1000], [3000, 1000], [6000, 2000], [INF, 3000]];
@@ -76,6 +76,12 @@
   P('topstep_cons', 'Topstep', 'Topstep 50K (XFA Consistency)', E(3000, 2000, { cons: 0.55, mind: 2 }),
     F('gen', { lockat: 0, tmin: 3, cons: 0.4, cmin: 0.01, cmin_first: 0, frac: 0.5, caps: [3000], amin: 125 }), 49, 'month', 149, OK,
     'Combine as Standard. XFA Consistency path: 3 days traded, best day 40% of the cycle, 50% of the balance up to $3,000 a request, 90%.');
+  P('topstep_naf95_std', 'Topstep', 'Topstep 50K No Activation Fee (XFA Standard)', E(3000, 2000, { cons: 0.55, mind: 2 }),
+    F('gen', { lockat: 0, qd: 5, qmin: 150, cmin: 0.01, cmin_first: 0, frac: 0.5, caps: [2000], amin: 125 }), 95, 'month', 0, OK,
+    'Combine: $95/month, no activation fee. XFA: 5 winning days of $150+, 50% of the balance up to $2,000 a request, 90%.');
+  P('topstep_naf95_cons', 'Topstep', 'Topstep 50K No Activation Fee (XFA Consistency)', E(3000, 2000, { cons: 0.55, mind: 2 }),
+    F('gen', { lockat: 0, tmin: 3, cons: 0.4, cmin: 0.01, cmin_first: 0, frac: 0.5, caps: [3000], amin: 125 }), 95, 'month', 0, OK,
+    'Combine: $95/month, no activation fee. XFA Consistency path: 3 days, best day 40% of the cycle, 50% of the balance up to $3,000 a request, 90%.');
   P('topstep_naf_std', 'Topstep', 'Topstep 50K No Activation Fee + daily limit (XFA Standard)', E(3000, 2000, { dll: 1000, cons: 0.55, mind: 2 }),
     F('gen', { lockat: 0, dll: 1000, qd: 5, qmin: 150, cmin: 0.01, cmin_first: 0, frac: 0.5, caps: [4000], amin: 125 }), 85, 'month', 0, AS,
     'Combine: $85/month with the $1,000 daily limit added at checkout, no activation fee. XFA: 5 winning days of $150+, 50% of the balance up to $4,000 (caps doubled by the daily-limit offer since June 2026, limited time), 90%.');
@@ -216,8 +222,8 @@
 
   // FuturesElite
   P('fe_elite', 'FuturesElite', 'FuturesElite Elite 50K', E(3000, 2000, { cons: 0.4, mind: 3 }),
-    F('gen', { tmin: 6, gap: 1, frac: 0.5, caps: [2000], amin: 250 }), 78.4, 'one', 0, AS,
-    'Eval: $3,000 / $2,000 end-of-day, 40% (or 50%) consistency, 3 days. Funded: end-of-day, no consistency, no buffer, 6 days, a day between requests, up to $2,000, 90%. Share of profit per request assumed 50%. Price with a 30% code.');
+    F('gen', { qd: 6, qmin: 150, frac: 0.5, caps: [2000], amin: 500 }), 96, 'one', 0, OK,
+    'Eval: $3,000 / $2,000 end-of-day, no daily limit, 40% (or 50%) consistency, 3 days, no activation fee. Funded: end-of-day, no consistency, no buffer, 6 profitable days of $150+ per payout, 50% of the profit up to $2,000 ($500 minimum), 90%.');
   P('fe_prime', 'FuturesElite', 'FuturesElite Prime 50K', E(3000, 2000, { dll: 1200 }),
     F('gen', { dll: 1200, B: 2100, cons: 0.4, tmin: 3, gap: 1, caps: [2000], amin: 250 }), 75.4, 'one', 0, AS,
     'Eval: $3,000 / $2,000 end-of-day, $1,200 daily limit, no consistency, 1 day. Funded: $2,100 buffer, 40% consistency, 3 days, a day between requests, up to $2,000, 90%. Price with a 35% code.');
