@@ -3,6 +3,7 @@ layout: post
 title: "Bulls Take Back Half The Drop… 11-27-26 SPY/ ES, QQQ/ NQ, VIX and Bitcoin Weekly Market Analysis"
 kind: Weekly TA
 description: "Weekly: SPY and QQQ won back more than half of last week's selloff but closed right under old support that is now resistance. Bitcoin sits on its June weekly demand. Next week's calendar (jobs report Friday), weekly charts and levels for SPY, ES, QQQ, NQ, VIX and Bitcoin."
+image: /assets/og/2026-11-27-weekly-bulls-take-back-half-the-drop.png
 ---
 
 Last week the bears took SPY down more than 8%. This week the bulls took over half of it back guys, and QQQ did even better with a 7% week. But both closed right under old support that flipped to resistance. So next week comes down to one question: does that resistance break, or does it hold?

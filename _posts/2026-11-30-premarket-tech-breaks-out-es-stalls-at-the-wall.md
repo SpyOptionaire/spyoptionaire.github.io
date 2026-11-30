@@ -3,6 +3,7 @@ layout: post
 title: "Tech Breaks Out, ES Stalls At The Wall… 11-30-26 SPY/ ES, QQQ/ NQ, VIX and Bitcoin Pre-Market Analysis"
 kind: Pre-market TA
 description: "ES/NQ are green overnight but split: ES got rejected just under its 20ema/ 200ema wall, while NQ pushed through its 26888 supply and is holding over it. Tech leads into the open. Levels for SPY, ES, QQQ, NQ, VIX and Bitcoin."
+image: /assets/og/2026-11-30-premarket-tech-breaks-out-es-stalls-at-the-wall.png
 ---
 
 New week guys, and ES/NQ are both green overnight after Friday's half-day rally. But they're telling two different stories. ES pushed into its wall and got rejected. NQ pushed through its supply and is holding over it. That split is the story for the open.

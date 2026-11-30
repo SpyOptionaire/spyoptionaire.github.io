@@ -3,6 +3,7 @@ layout: post
 title: "Half Day Rally Stops At The Wall… 11-27-26 SPY/ ES, QQQ/ NQ, VIX and Bitcoin Daily Market Analysis"
 kind: Daily TA
 description: "Half-day rally: SPY, ES, QQQ and NQ all closed back over the daily 8ema for the first time in over a week, then stalled right under old support that flipped to resistance. VIX got crushed. Supply/ demand levels for SPY, ES, QQQ, NQ and VIX."
+image: /assets/og/2026-11-27-half-day-rally-stops-at-the-wall.png
 ---
 
 The Thanksgiving gap held guys. SPY, ES, QQQ and NQ all closed back over the daily 8ema for the first time in over a week, with tech leading. But every one of them stopped right under the same kind of wall: old support that flipped to resistance. That wall is the story into next week.

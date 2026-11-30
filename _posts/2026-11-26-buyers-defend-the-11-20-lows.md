@@ -3,6 +3,7 @@ layout: post
 title: "Buyers Defend The 11/20 Lows… 11-25-26 SPY/ ES, QQQ/ NQ, VIX and Bitcoin Daily Market Analysis"
 kind: Daily TA
 description: "Buyers defend the 11/20 lows, but the bears still control the daily: delta sellers, 8ema under the 20ema, extreme bear momentum. Supply/ demand levels for SPY, ES, QQQ and NQ."
+image: /assets/og/2026-11-26-buyers-defend-the-11-20-lows.png
 ---
 
 Happy Thanksgiving guys! Quick schedule note so nobody gets caught. The stock market is closed today, Thursday. ES/NQ futures closed at 1:00 PM ET today and reopen at 6:00 PM ET tonight for Friday's session.

@@ -3,6 +3,7 @@ layout: post
 title: "Gap Up Into The Wall… 11-27-26 SPY/ ES, QQQ/ NQ, VIX and Bitcoin Pre-Market Analysis"
 kind: Pre-market TA
 description: "Half day. ES/NQ gap up 1.6-2.4% overnight but stalled right under resistance: ES under the 7359-7404 wall (old demand, 20ema, 200ema), NQ under the 26888 supply. Levels for the open."
+image: /assets/og/2026-11-27-premarket-gap-up-into-the-wall.png
 ---
 
 Half day today guys: stocks close at 1:00 PM ET and ES/NQ at 1:15 PM ET, so expect thin volume. The weekly post comes out tonight.
