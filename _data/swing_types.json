@@ -102,8 +102,299 @@
   "plays": []
  },
  "recent": {
-  "trend": [],
-  "breakout": [],
-  "dip": []
+  "trend": [
+   {
+    "date": "2026-11-27",
+    "ticker": "TSLA",
+    "entry_price": 400.0,
+    "next_day_move_pct": 3.43,
+    "best_move_pct": 4.25,
+    "result": "up"
+   },
+   {
+    "date": "2026-11-23",
+    "ticker": "TLT",
+    "entry_price": 81.69,
+    "next_day_move_pct": -0.24,
+    "best_move_pct": 0.4,
+    "result": "down"
+   },
+   {
+    "date": "2026-11-12",
+    "ticker": "AVGO",
+    "entry_price": 364.36,
+    "next_day_move_pct": -4.76,
+    "best_move_pct": -1.62,
+    "result": "down"
+   },
+   {
+    "date": "2026-11-11",
+    "ticker": "TSLA",
+    "entry_price": 390.84,
+    "next_day_move_pct": 1.69,
+    "best_move_pct": 2.66,
+    "result": "up"
+   },
+   {
+    "date": "2026-11-10",
+    "ticker": "DIA",
+    "entry_price": 521.73,
+    "next_day_move_pct": 0.52,
+    "best_move_pct": 0.56,
+    "result": "up"
+   },
+   {
+    "date": "2026-11-10",
+    "ticker": "IWM",
+    "entry_price": 280.58,
+    "next_day_move_pct": 0.89,
+    "best_move_pct": 1.12,
+    "result": "up"
+   },
+   {
+    "date": "2026-11-09",
+    "ticker": "UBER",
+    "entry_price": 71.17,
+    "next_day_move_pct": -1.57,
+    "best_move_pct": -0.18,
+    "result": "down"
+   },
+   {
+    "date": "2026-11-05",
+    "ticker": "AMZN",
+    "entry_price": 260.21,
+    "next_day_move_pct": -0.35,
+    "best_move_pct": 1.53,
+    "result": "down"
+   },
+   {
+    "date": "2026-11-04",
+    "ticker": "MSFT",
+    "entry_price": 555.8,
+    "next_day_move_pct": -3.58,
+    "best_move_pct": 0.33,
+    "result": "down"
+   },
+   {
+    "date": "2026-10-29",
+    "ticker": "IWM",
+    "entry_price": 284.01,
+    "next_day_move_pct": -1.65,
+    "best_move_pct": -0.46,
+    "result": "down"
+   },
+   {
+    "date": "2026-10-29",
+    "ticker": "JPM",
+    "entry_price": 343.58,
+    "next_day_move_pct": -1.9,
+    "best_move_pct": 0.5,
+    "result": "down"
+   },
+   {
+    "date": "2026-10-21",
+    "ticker": "SPY",
+    "entry_price": 773.09,
+    "next_day_move_pct": -1.18,
+    "best_move_pct": -0.7,
+    "result": "down"
+   }
+  ],
+  "breakout": [
+   {
+    "date": "2026-11-27",
+    "ticker": "WMT",
+    "entry_price": 133.13,
+    "next_day_move_pct": -2.33,
+    "best_move_pct": -0.1,
+    "result": "down"
+   },
+   {
+    "date": "2026-11-20",
+    "ticker": "COST",
+    "entry_price": 1102.15,
+    "next_day_move_pct": -0.38,
+    "best_move_pct": -0.06,
+    "result": "down"
+   },
+   {
+    "date": "2026-11-13",
+    "ticker": "COST",
+    "entry_price": 1106.21,
+    "next_day_move_pct": 0.68,
+    "best_move_pct": 0.98,
+    "result": "up"
+   },
+   {
+    "date": "2026-11-13",
+    "ticker": "LLY",
+    "entry_price": 1443.5,
+    "next_day_move_pct": -0.82,
+    "best_move_pct": 2.2,
+    "result": "down"
+   },
+   {
+    "date": "2026-11-13",
+    "ticker": "WMT",
+    "entry_price": 128.09,
+    "next_day_move_pct": 0.25,
+    "best_move_pct": 1.37,
+    "result": "up"
+   },
+   {
+    "date": "2026-11-06",
+    "ticker": "COST",
+    "entry_price": 1053.56,
+    "next_day_move_pct": 1.2,
+    "best_move_pct": 1.32,
+    "result": "up"
+   },
+   {
+    "date": "2026-11-06",
+    "ticker": "WMT",
+    "entry_price": 125.52,
+    "next_day_move_pct": 0.11,
+    "best_move_pct": 0.37,
+    "result": "up"
+   },
+   {
+    "date": "2026-10-30",
+    "ticker": "COST",
+    "entry_price": 1012.28,
+    "next_day_move_pct": 2.79,
+    "best_move_pct": 2.99,
+    "result": "up"
+   },
+   {
+    "date": "2026-10-30",
+    "ticker": "LLY",
+    "entry_price": 1417.54,
+    "next_day_move_pct": -0.46,
+    "best_move_pct": 0.31,
+    "result": "down"
+   },
+   {
+    "date": "2026-10-30",
+    "ticker": "WMT",
+    "entry_price": 123.51,
+    "next_day_move_pct": 3.38,
+    "best_move_pct": 3.59,
+    "result": "up"
+   },
+   {
+    "date": "2026-10-23",
+    "ticker": "LLY",
+    "entry_price": 1273.46,
+    "next_day_move_pct": 0.45,
+    "best_move_pct": 1.84,
+    "result": "up"
+   },
+   {
+    "date": "2026-10-23",
+    "ticker": "XOM",
+    "entry_price": 183.21,
+    "next_day_move_pct": 0.73,
+    "best_move_pct": 0.75,
+    "result": "up"
+   }
+  ],
+  "dip": [
+   {
+    "date": "2026-11-20",
+    "ticker": "IWM",
+    "entry_price": 256.61,
+    "next_day_move_pct": 3.56,
+    "best_move_pct": 3.69,
+    "result": "up"
+   },
+   {
+    "date": "2026-11-20",
+    "ticker": "QQQ",
+    "entry_price": 608.45,
+    "next_day_move_pct": 7.0,
+    "best_move_pct": 8.07,
+    "result": "up"
+   },
+   {
+    "date": "2026-11-20",
+    "ticker": "SPY",
+    "entry_price": 689.81,
+    "next_day_move_pct": 4.71,
+    "best_move_pct": 5.53,
+    "result": "up"
+   },
+   {
+    "date": "2026-11-19",
+    "ticker": "SPY",
+    "entry_price": 715.87,
+    "next_day_move_pct": -3.64,
+    "best_move_pct": 0.34,
+    "result": "down"
+   },
+   {
+    "date": "2026-11-18",
+    "ticker": "SPY",
+    "entry_price": 730.2,
+    "next_day_move_pct": -1.96,
+    "best_move_pct": 1.33,
+    "result": "down"
+   },
+   {
+    "date": "2026-11-17",
+    "ticker": "IWM",
+    "entry_price": 269.05,
+    "next_day_move_pct": 0.4,
+    "best_move_pct": 1.23,
+    "result": "up"
+   },
+   {
+    "date": "2026-10-16",
+    "ticker": "QQQ",
+    "entry_price": 709.8,
+    "next_day_move_pct": 1.21,
+    "best_move_pct": 2.08,
+    "result": "up"
+   },
+   {
+    "date": "2026-10-15",
+    "ticker": "QQQ",
+    "entry_price": 728.0,
+    "next_day_move_pct": -2.5,
+    "best_move_pct": -0.28,
+    "result": "down"
+   },
+   {
+    "date": "2026-10-14",
+    "ticker": "IWM",
+    "entry_price": 271.37,
+    "next_day_move_pct": 1.37,
+    "best_move_pct": 1.41,
+    "result": "up"
+   },
+   {
+    "date": "2026-10-14",
+    "ticker": "QQQ",
+    "entry_price": 728.95,
+    "next_day_move_pct": -0.13,
+    "best_move_pct": 0.07,
+    "result": "down"
+   },
+   {
+    "date": "2026-09-30",
+    "ticker": "IWM",
+    "entry_price": 277.89,
+    "next_day_move_pct": 0.41,
+    "best_move_pct": 0.98,
+    "result": "up"
+   },
+   {
+    "date": "2026-09-16",
+    "ticker": "IWM",
+    "entry_price": 283.92,
+    "next_day_move_pct": 0.53,
+    "best_move_pct": 1.54,
+    "result": "up"
+   }
+  ]
  }
 }

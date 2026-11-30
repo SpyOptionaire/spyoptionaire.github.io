@@ -175,11 +175,11 @@
      "p5": "10%"
     },
     {
-     "price": "6,824.66",
+     "price": "6,816.89",
      "tag": "demand",
-     "away": "-520.07 pts",
-     "pct": "-7.08%",
-     "atr": 3.21,
+     "away": "-527.84 pts",
+     "pct": "-7.19%",
+     "atr": 3.25,
      "p1": "1%",
      "p5": "9%"
     }
@@ -332,15 +332,6 @@
    ],
    "demand": [
     {
-     "price": "651.42",
-     "tag": "demand",
-     "away": "-$6.73",
-     "pct": "-1.02%",
-     "atr": 0.3,
-     "p1": "52%",
-     "p5": "75%"
-    },
-    {
      "price": "649.25",
      "tag": "8ema",
      "away": "-$8.90",
@@ -366,6 +357,15 @@
      "atr": 2.47,
      "p1": "1%",
      "p5": "15%"
+    },
+    {
+     "price": "599.75",
+     "tag": "demand",
+     "away": "-$58.40",
+     "pct": "-8.87%",
+     "atr": 2.63,
+     "p1": "1%",
+     "p5": "13%"
     }
    ]
   },
@@ -377,8 +377,8 @@
    "atr": "985.04",
    "unit": "pts",
    "chg_pct": 1.23,
-   "state": "IMBALANCED over the latest supply",
-   "imbalanced": true,
+   "state": "balanced",
+   "imbalanced": false,
    "trend": "bearish",
    "ema": "bearish (8 under 20)",
    "momentum": "bearish",
@@ -425,7 +425,7 @@
    "demand": [
     {
      "price": "26,888.00",
-     "tag": "broken supply",
+     "tag": "demand",
      "away": "-197.25 pts",
      "pct": "-0.73%",
      "atr": 0.2,
@@ -505,13 +505,13 @@
      "p5": "27%"
     },
     {
-     "price": "284.01",
+     "price": "284.17",
      "tag": "supply",
-     "away": "+$10.41",
-     "pct": "+3.80%",
-     "atr": 1.8,
+     "away": "+$10.57",
+     "pct": "+3.86%",
+     "atr": 1.83,
      "p1": "1%",
-     "p5": "23%"
+     "p5": "22%"
     }
    ],
    "demand": [
@@ -561,8 +561,8 @@
    "atr": "30.69",
    "unit": "$",
    "chg_pct": 2.08,
-   "state": "IMBALANCED over the latest supply",
-   "imbalanced": true,
+   "state": "balanced",
+   "imbalanced": false,
    "trend": "bearish",
    "ema": "bearish (8 under 20)",
    "momentum": "bearish",
@@ -618,7 +618,7 @@
     },
     {
      "price": "441.00",
-     "tag": "broken supply",
+     "tag": "demand",
      "away": "-$8.22",
      "pct": "-1.83%",
      "atr": 0.27,
@@ -671,24 +671,6 @@
      "p5": "81%"
     },
     {
-     "price": "335.42",
-     "tag": "supply",
-     "away": "+$3.27",
-     "pct": "+0.98%",
-     "atr": 0.38,
-     "p1": "52%",
-     "p5": "79%"
-    },
-    {
-     "price": "335.62",
-     "tag": "supply",
-     "away": "+$3.47",
-     "pct": "+1.04%",
-     "atr": 0.4,
-     "p1": "51%",
-     "p5": "78%"
-    },
-    {
      "price": "345.83",
      "tag": "supply",
      "away": "+$13.68",
@@ -696,6 +678,24 @@
      "atr": 1.57,
      "p1": "6%",
      "p5": "38%"
+    },
+    {
+     "price": "346.88",
+     "tag": "20ema",
+     "away": "+$14.73",
+     "pct": "+4.43%",
+     "atr": 1.7,
+     "p1": "4%",
+     "p5": "35%"
+    },
+    {
+     "price": "348.23",
+     "tag": "supply",
+     "away": "+$16.08",
+     "pct": "+4.84%",
+     "atr": 1.85,
+     "p1": "3%",
+     "p5": "31%"
     }
    ],
    "demand": [
@@ -727,13 +727,13 @@
      "p5": "8%"
     },
     {
-     "price": "303.58",
+     "price": "300.96",
      "tag": "demand",
-     "away": "-$28.57",
-     "pct": "-8.60%",
-     "atr": 3.29,
+     "away": "-$31.19",
+     "pct": "-9.39%",
+     "atr": 3.59,
      "p1": "0%",
-     "p5": "6%"
+     "p5": "5%"
     }
    ]
   },
@@ -801,8 +801,8 @@
    "atr": "3,309",
    "unit": "$",
    "chg_pct": -1.54,
-   "state": "IMBALANCED under the latest demand",
-   "imbalanced": true,
+   "state": "balanced",
+   "imbalanced": false,
    "trend": "bearish",
    "ema": "bearish (8 under 20)",
    "momentum": "bearish",
@@ -829,7 +829,7 @@
     },
     {
      "price": "62,140",
-     "tag": "broken demand",
+     "tag": "supply",
      "away": "+$3,105",
      "pct": "+5.26%",
      "atr": 0.94,
@@ -911,24 +911,6 @@
      "p5": "93%"
     },
     {
-     "price": "164.07",
-     "tag": "supply",
-     "away": "+$11.52",
-     "pct": "+7.55%",
-     "atr": 0.79,
-     "p1": "25%",
-     "p5": "64%"
-    },
-    {
-     "price": "165.17",
-     "tag": "supply",
-     "away": "+$12.62",
-     "pct": "+8.27%",
-     "atr": 0.86,
-     "p1": "21%",
-     "p5": "61%"
-    },
-    {
      "price": "166.37",
      "tag": "20ema",
      "away": "+$13.82",
@@ -936,6 +918,24 @@
      "atr": 0.94,
      "p1": "18%",
      "p5": "58%"
+    },
+    {
+     "price": "169.91",
+     "tag": "supply",
+     "away": "+$17.36",
+     "pct": "+11.38%",
+     "atr": 1.18,
+     "p1": "10%",
+     "p5": "49%"
+    },
+    {
+     "price": "188.34",
+     "tag": "50ema",
+     "away": "+$35.79",
+     "pct": "+23.46%",
+     "atr": 2.44,
+     "p1": "1%",
+     "p5": "16%"
     }
    ],
    "demand": [
@@ -984,15 +984,6 @@
    "delta": "stronger sellers",
    "group": "stocks",
    "supply": [
-    {
-     "price": "357.81",
-     "tag": "supply",
-     "away": "+$3.81",
-     "pct": "+1.08%",
-     "atr": 0.5,
-     "p1": "42%",
-     "p5": "76%"
-    },
     {
      "price": "358.54",
      "tag": "supply",
@@ -1077,15 +1068,6 @@
      "p5": "64%"
     },
     {
-     "price": "507.12",
-     "tag": "supply",
-     "away": "+$19.92",
-     "pct": "+4.09%",
-     "atr": 1.22,
-     "p1": "10%",
-     "p5": "46%"
-    },
-    {
      "price": "507.40",
      "tag": "20ema",
      "away": "+$20.20",
@@ -1093,6 +1075,15 @@
      "atr": 1.24,
      "p1": "9%",
      "p5": "45%"
+    },
+    {
+     "price": "508.29",
+     "tag": "supply",
+     "away": "+$21.09",
+     "pct": "+4.33%",
+     "atr": 1.29,
+     "p1": "8%",
+     "p5": "43%"
     }
    ],
    "demand": [
@@ -1142,8 +1133,8 @@
    "atr": "12.40",
    "unit": "$",
    "chg_pct": 7.35,
-   "state": "IMBALANCED over the latest supply",
-   "imbalanced": true,
+   "state": "balanced",
+   "imbalanced": false,
    "trend": "bearish",
    "ema": "bearish (8 under 20)",
    "momentum": "bearish",
@@ -1169,15 +1160,6 @@
      "p5": "55%"
     },
     {
-     "price": "308.70",
-     "tag": "supply",
-     "away": "+$13.54",
-     "pct": "+4.59%",
-     "atr": 1.09,
-     "p1": "12%",
-     "p5": "50%"
-    },
-    {
      "price": "310.92",
      "tag": "supply",
      "away": "+$15.76",
@@ -1185,6 +1167,15 @@
      "atr": 1.27,
      "p1": "8%",
      "p5": "43%"
+    },
+    {
+     "price": "311.76",
+     "tag": "supply",
+     "away": "+$16.60",
+     "pct": "+5.62%",
+     "atr": 1.34,
+     "p1": "7%",
+     "p5": "41%"
     }
    ],
    "demand": [
@@ -1199,7 +1190,7 @@
     },
     {
      "price": "281.60",
-     "tag": "broken supply",
+     "tag": "8ema",
      "away": "-$13.56",
      "pct": "-4.59%",
      "atr": 1.09,
@@ -1409,8 +1400,8 @@
    "atr": "19.61",
    "unit": "$",
    "chg_pct": 3.43,
-   "state": "IMBALANCED over the latest supply",
-   "imbalanced": true,
+   "state": "balanced",
+   "imbalanced": false,
    "trend": "bullish",
    "ema": "bullish (8 over 20)",
    "momentum": "bullish",
@@ -1475,7 +1466,7 @@
     },
     {
      "price": "397.45",
-     "tag": "broken supply",
+     "tag": "demand",
      "away": "-$16.28",
      "pct": "-3.93%",
      "atr": 0.83,
@@ -1548,13 +1539,13 @@
    ],
    "demand": [
     {
-     "price": "404.40",
-     "tag": "demand",
-     "away": "-$23.38",
-     "pct": "-5.47%",
-     "atr": 0.5,
-     "p1": "38%",
-     "p5": "68%"
+     "price": "424.10",
+     "tag": "weekly demand",
+     "away": "-$3.68",
+     "pct": "-0.86%",
+     "atr": 0.08,
+     "p1": "75%",
+     "p5": "88%"
     },
     {
      "price": "382.89",
@@ -1732,32 +1723,14 @@
    "atr": "3.26",
    "unit": "$",
    "chg_pct": 1.06,
-   "state": "IMBALANCED over the latest supply",
-   "imbalanced": true,
+   "state": "balanced",
+   "imbalanced": false,
    "trend": "bullish",
    "ema": "bullish (8 over 20)",
    "momentum": "extreme bull",
    "delta": "aggressive buyers",
    "group": "stocks",
    "supply": [
-    {
-     "price": "129.03",
-     "tag": "supply",
-     "away": "+$0.44",
-     "pct": "+0.34%",
-     "atr": 0.13,
-     "p1": "74%",
-     "p5": "88%"
-    },
-    {
-     "price": "130.04",
-     "tag": "supply",
-     "away": "+$1.45",
-     "pct": "+1.13%",
-     "atr": 0.44,
-     "p1": "44%",
-     "p5": "74%"
-    },
     {
      "price": "131.90",
      "tag": "supply",
@@ -1775,6 +1748,24 @@
      "atr": 1.15,
      "p1": "10%",
      "p5": "43%"
+    },
+    {
+     "price": "138.58",
+     "tag": "supply",
+     "away": "+$9.99",
+     "pct": "+7.77%",
+     "atr": 3.06,
+     "p1": "1%",
+     "p5": "8%"
+    },
+    {
+     "price": "141.31",
+     "tag": "supply",
+     "away": "+$12.72",
+     "pct": "+9.89%",
+     "atr": 3.9,
+     "p1": "0%",
+     "p5": "4%"
     }
    ],
    "demand": [
@@ -1871,15 +1862,6 @@
    ],
    "demand": [
     {
-     "price": "129.83",
-     "tag": "demand",
-     "away": "-$0.20",
-     "pct": "-0.15%",
-     "atr": 0.07,
-     "p1": "78%",
-     "p5": "89%"
-    },
-    {
      "price": "127.36",
      "tag": "20ema",
      "away": "-$2.67",
@@ -1905,6 +1887,15 @@
      "atr": 2.35,
      "p1": "1%",
      "p5": "11%"
+    },
+    {
+     "price": "121.66",
+     "tag": "50ema",
+     "away": "-$8.37",
+     "pct": "-6.44%",
+     "atr": 3.08,
+     "p1": "1%",
+     "p5": "5%"
     }
    ]
   },
@@ -1924,15 +1915,6 @@
    "delta": "weaker buyers",
    "group": "stocks",
    "supply": [
-    {
-     "price": "1,086.81",
-     "tag": "supply",
-     "away": "+$7.08",
-     "pct": "+0.66%",
-     "atr": 0.4,
-     "p1": "53%",
-     "p5": "82%"
-    },
     {
      "price": "1,090.46",
      "tag": "8ema",
@@ -2017,15 +1999,6 @@
    "group": "stocks",
    "supply": [
     {
-     "price": "1,440.00",
-     "tag": "supply",
-     "away": "+$45.68",
-     "pct": "+3.28%",
-     "atr": 1.26,
-     "p1": "8%",
-     "p5": "44%"
-    },
-    {
      "price": "1,443.50",
      "tag": "supply",
      "away": "+$49.18",
@@ -2055,15 +2028,6 @@
      "p5": "68%"
     },
     {
-     "price": "1,350.45",
-     "tag": "demand",
-     "away": "-$43.87",
-     "pct": "-3.15%",
-     "atr": 1.21,
-     "p1": "8%",
-     "p5": "34%"
-    },
-    {
      "price": "1,347.11",
      "tag": "demand",
      "away": "-$47.21",
@@ -2071,6 +2035,15 @@
      "atr": 1.3,
      "p1": "6%",
      "p5": "31%"
+    },
+    {
+     "price": "1,316.42",
+     "tag": "50ema",
+     "away": "-$77.90",
+     "pct": "-5.59%",
+     "atr": 2.15,
+     "p1": "2%",
+     "p5": "14%"
     }
    ]
   }
