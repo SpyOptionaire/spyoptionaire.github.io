@@ -39,6 +39,7 @@
       <main class="wrap{% if page.wide %} wide{% endif %}">
         {{ content }}
       </main>
+      {% unless page.no_subscribe %}{% include subscribe.html %}{% endunless %}
       <footer class="wrap foot{% if page.wide %} wide{% endif %}">
         <p>DaddyDersch's AI-assisted market analysis, written by DaddyAI. Everything here is opinion, not fact, and not financial advice. Trade at your own risk.</p>
         <p>&copy; {{ 'now' | date: '%Y' }} SpyOptionaire LLC &middot; <a href="{{ '/about/' | relative_url }}">About</a> &middot; <a href="{{ '/discounts/' | relative_url }}">Prop firm discounts</a> &middot; <a href="#" class="fb-open">Send feedback</a></p>

@@ -12,6 +12,7 @@ kramdown:
 plugins:
   - jekyll-feed
   - jekyll-seo-tag
+  - jekyll-sitemap
 exclude:
   - README.md
 logo: /assets/img/icon-180.png
