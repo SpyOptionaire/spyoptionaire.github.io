@@ -260,3 +260,6 @@ main > .ob { margin:14px 0; }
 .subtxt span { display:block; color:var(--muted); font-size:14px; margin:2px 0 10px; }
 .subframe { width:100%; max-width:480px; height:150px; border:0; border-radius:8px; background:#fff; display:block; }
 .sublink { display:inline-block; margin-top:8px; font-size:13px; color:var(--sup); }
+
+/* follow links note (2026-11-30) */
+.follow-links .fl-note { color:var(--muted, #9aa3ad); font-size:13px; }

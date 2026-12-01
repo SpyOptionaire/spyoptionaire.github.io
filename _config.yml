@@ -16,6 +16,29 @@ plugins:
 exclude:
   - README.md
 logo: /assets/img/icon-180.png
+# Where to follow (sidebar + home page). Change a handle here once and it updates everywhere.
+follow_links:
+  - name: Discord
+    url: https://discord.gg/qTXQgpNChu
+  - name: YouTube
+    url: https://www.youtube.com/channel/UCTQaeY_KbbanQl0sE9xTPMQ
+  - name: X
+    url: https://x.com/SpyOptionaire
+  - name: Instagram
+    url: https://www.instagram.com/daddydersch/
+  - name: TikTok
+    url: https://www.tiktok.com/@thespyoptionaire
+  - name: Posts by email
+    url: https://daddydersch.substack.com
+social:
+  name: SpyOptionaire
+  links:
+    - https://x.com/SpyOptionaire
+    - https://www.youtube.com/channel/UCTQaeY_KbbanQl0sE9xTPMQ
+    - https://www.instagram.com/daddydersch/
+    - https://www.tiktok.com/@thespyoptionaire
+    - https://daddydersch.substack.com
+    - https://whop.com/spyoptionaire/
 defaults:
   - scope:
       path: ""

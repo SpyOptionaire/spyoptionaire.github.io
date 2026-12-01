@@ -31,7 +31,7 @@
       </nav>
       <div class="side-foot">
         <span class="g">Follow</span>
-        <div class="follow"><a href="https://daddydersch.substack.com">Posts by email</a><a href="https://www.youtube.com/channel/UCTQaeY_KbbanQl0sE9xTPMQ">YouTube</a><a href="https://discord.gg/qTXQgpNChu">Discord</a></div>
+        <div class="follow">{% for f in site.follow_links %}<a href="{{ f.url }}" rel="noopener">{{ f.name }}</a>{% endfor %}</div>
         <button class="fb-open fb-side" type="button">Send feedback</button>
       </div>
     </aside>

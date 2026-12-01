@@ -7,5 +7,5 @@ wide: true
 
 <section class="about-strip">
   <p><b>The levels to watch, every trading day.</b> Free daily levels and market breakdowns for SPY/ ES, QQQ/ NQ, VIX and Bitcoin, by DaddyDersch and built with DaddyAI. We map the levels and explain why they matter; the trades are yours to make. Education only, not financial advice.</p>
-  <p class="follow-links">Get every post: <a href="https://discord.gg/qTXQgpNChu">Discord</a> &middot; <a href="https://daddydersch.substack.com">Substack</a> &middot; <a href="https://www.youtube.com/channel/UCTQaeY_KbbanQl0sE9xTPMQ">YouTube</a></p>
+  <p class="follow-links">Follow along: {% for f in site.follow_links %}<a href="{{ f.url }}" rel="noopener">{% if f.name == "Posts by email" %}Substack{% else %}{{ f.name }}{% endif %}</a>{% unless forloop.last %} &middot; {% endunless %}{% endfor %}<br><span class="fl-note">New: quick Shorts with the levels every morning and evening on YouTube, Instagram, TikTok and X.</span></p>
 </section>
