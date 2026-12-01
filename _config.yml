@@ -44,3 +44,6 @@ defaults:
       path: ""
     values:
       image: /assets/img/og.png
+# Google Search Console (added 11-30 by Claude for Brandon; jekyll-seo-tag prints the meta tag)
+webmaster_verifications:
+  google: _aJ4ogAZvKdOfM6MN0P_uS8JPfHJU9zBdTPzyxUUhrA
