@@ -36,6 +36,15 @@ permalink: /scorecard/
     {% endfor %}
     </tbody>
   </table>
+  {% if C.board.live %}<p><b>Live</b> since {{ C.board.live.since }}: {{ C.board.live.levels }} levels over {{ C.board.live.days }} day{% if C.board.live.days != 1 %}s{% endif %}, checked once each expiry has closed.</p>
+  <table class="lad">
+    <thead><tr><th>Odds said</th><th>Finishes past: happened</th><th>Gets there: happened</th></tr></thead>
+    <tbody>
+    {% for r in C.board.live.finish %}{% assign t = nil %}{% for x in C.board.live.touch %}{% if x.b == r.b %}{% assign t = x %}{% endif %}{% endfor %}
+      <tr><td><b>{{ r.b }}</b></td><td><span class="odd" style="--w:{{ r.happened }}%">{{ r.happened }}%</span> <i>said {{ r.said }}%, {{ r.n }}</i></td><td>{% if t %}<span class="odd" style="--w:{{ t.happened }}%">{{ t.happened }}%</span> <i>said {{ t.said }}%, {{ t.n }}</i>{% else %}-{% endif %}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>{% endif %}
   <p class="asof">The "finishes past" odds came true about as often as they said. The first version of the "gets there" odds ran too high near price (said 87%, happened 61%), so the board now uses a corrected version (shown here). The correction was fitted on this same sample, so the live scorecard will be its real test. Short sample: one wild autumn.</p>
 </div>
 
@@ -46,6 +55,7 @@ permalink: /scorecard/
     <tbody>
     {% assign syms = "SPY,QQQ" | split: "," %}{% for s in syms %}{% assign B = C.box[s] %}
       <tr class="now"><td colspan="3">{{ s }}</td></tr>
+      {% if B.live %}<tr><td><b>Live</b> <i>since {{ B.live.since }}, {{ B.live.n }} day{% if B.live.n != 1 %}s{% endif %}</i></td><td>{{ B.live.inside }}%</td><td>{{ B.live.close_inside }}%</td></tr>{% endif %}
       <tr><td>Last 20 sessions</td><td>{{ B.last20.inside }}%</td><td>{{ B.last20.close_inside }}%</td></tr>
       <tr><td>2026</td><td>{{ B.y2026.inside }}%</td><td>{{ B.y2026.close_inside }}%</td></tr>
       <tr><td>2023 - 2026</td><td>{{ B.all.inside }}%</td><td>{{ B.all.close_inside }}%</td></tr>
@@ -70,5 +80,5 @@ permalink: /scorecard/
 </div>
 </div>
 <div class="note">
-  <p>Built {{ C.built }} from backtests. Daily live tracking starts with the live data feed and the 3:45 PM swing scan; backtest rows stay marked as backtests.</p>
+  <p>Backtest numbers built {{ C.built }}. Live rows come from the live options feed every trading day (from Dec 3){% if C.live_built %}, last updated {{ C.live_built }}{% endif %}; backtest rows stay marked as backtests. Every call is counted, good or bad.</p>
 </div>
