@@ -122,7 +122,7 @@ permalink: /swings/
     <thead><tr><th>Play</th><th>10:30</th><th>Noon</th><th>2 PM</th><th>3:55</th><th>Stock</th></tr></thead>
     <tbody>{% for r in rec %}{% assign key = k | append: "|" | append: r.date | append: "|" | append: r.ticker %}{% assign op = TO.plays[key] %}
       <tr><td><b>{{ r.ticker }}{% if op %} {{ op.contract }}{% endif %}</b><i>{{ r.date | date: "%b %-d" }}{% if op %} &middot; bought at ${{ op.bought }}{% else %} &middot; stock at {{ r.entry_price }}{% endif %}</i></td>
-        {% if op %}{% for v in op.cells %}<td class="{% if v >= 0 %}up{% else %}dn{% endif %}">{% if v >= 0 %}+{% endif %}{{ v }}%</td>{% endfor %}{% else %}<td class="muted" colspan="4">option prices not in yet</td>{% endif %}
+        {% if op %}{% for v in op.cells %}{% if v == nil %}<td class="muted">n/a</td>{% else %}<td class="{% if v >= 0 %}up{% else %}dn{% endif %}">{% if v >= 0 %}+{% endif %}{{ v }}%</td>{% endif %}{% endfor %}{% else %}<td class="muted" colspan="4">option prices not in yet</td>{% endif %}
         <td class="{% if r.next_day_move_pct >= 0 %}up{% else %}dn{% endif %}">{% if r.next_day_move_pct >= 0 %}+{% endif %}{{ r.next_day_move_pct }}%</td></tr>{% endfor %}</tbody>
   </table>
   <p class="asof">Option: at the money, nearest expiry, bought at the 3:45 PM ask on the day it showed up. Each time is what it would have sold for at the bid the next day, after $0.65 a side (real past option prices, through {{ TO.through | date: "%b %-d" }}). Stock = the stock's move to the next day's close. Newer plays get their option prices once the next option download or the live option feed is in.</p>
