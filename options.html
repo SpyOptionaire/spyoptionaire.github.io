@@ -72,7 +72,7 @@ permalink: /options/
     </div>
     {% if t.ovn %}<div class="ob">
       <span class="k">Overnight positioning: new bets left open</span>
-      <p>Since the day before, traders added {{ t.ovn.calls }} call contracts and {{ t.ovn.puts }} put contracts that stayed open overnight: {{ t.ovn.lean }}.</p>
+      <p>Since the day before, open contracts changed by {{ t.ovn.calls }} calls and {{ t.ovn.puts }} puts (next 30 days, near price): {{ t.ovn.lean }}.</p>
       <table class="lad">
         <tbody>
           {% for x in t.ovn.cb %}<tr class="rs"><td><b>{{ x.k }}</b><i>calls added</i></td><td>{{ x.n }}</td></tr>{% endfor %}
