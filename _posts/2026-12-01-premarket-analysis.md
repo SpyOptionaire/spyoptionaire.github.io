@@ -70,6 +70,10 @@ Bears want NQ back under 26888. That puts it back in the range, with the 8ema at
 
 VIX keeps backing the bounce. It dropped almost 8% yesterday to 21.96 and closed under its 20ema. Now it's heading for the 50ema at 20.75, and that's the line that matters. VIX sitting on its 50ema is where it likes to bounce, and a VIX bounce is bad for stocks. A VIX CLOSE under the 50ema would be the early sign the downtrend in stocks is really flipping.
 
+<div class="charts one" markdown="1">
+![VIX daily chart with EMAs and supply/ demand levels](/assets/charts/2026-12-01/VIX_1d.png)
+</div>
+
 <div class="levels" markdown="1">
 **VIX LEVELS**
 
@@ -83,6 +87,10 @@ VIX keeps backing the bounce. It dropped almost 8% yesterday to 21.96 and closed
 *Bitcoin levels are based on CME Bitcoin futures (MBT).*
 
 Bitcoin finally joined in. It put in a new demand at 58,995 yesterday and has ripped almost 4% since, back over the 60,270 supply and the 8ema to 61,305. The supply/ demand indicator flipped bullish this morning too. Bulls want a CLOSE over 60,270 to make it stick, then 62,140 and the 20ema near 64,394. Bears want it back under 60,270, then the 59,085 weekly demand and 58,995.
+
+<div class="charts one" markdown="1">
+![Bitcoin (MBT) daily chart with EMAs and supply/ demand levels](/assets/charts/2026-12-01/BTC_1d.png)
+</div>
 
 <div class="levels" markdown="1">
 **BITCOIN (MBT) LEVELS**
