@@ -9,13 +9,15 @@ permalink: /options/
   <h1>Options</h1>
   <p>What the options market is pricing for the day: how big a range to expect, whether the market is in a calm or a fast zone, and where the biggest positions sit. Only readings that held up in our tests get odds.</p>
 </section>
-{% if O.preview %}<p class="pre"><span class="tag warn">PREVIEW</span> {{ O.note }}</p>{% endif %}
+{% assign ldate = site.data.levels.built_et | slice: 0, 10 %}{% if O.session < ldate %}{% assign ostale = true %}{% endif %}
+{% if ostale %}<p class="pre"><span class="tag warn">OLD READ</span> These readings are from the {{ O.tickers[0].asof | date: '%b %-d' }} close, not today. The daily options read now comes from the live Schwab feed and refreshes every morning before the open.</p>
+{% elsif O.preview %}<p class="pre"><span class="tag warn">PREVIEW</span> {{ O.note }}</p>{% endif %}
 <div class="ledger">
 {% for g in O.ledger %}
   <div class="lg"><span class="lgn">{{ g.name }}</span><div class="picker">{% for x in g.tickers %}<button data-s="{{ x.sym }}"{% unless x.has %} class="soon"{% endunless %}>{{ x.sym }}</button>{% endfor %}</div></div>
 {% endfor %}
 </div>
-<div class="board one">
+<div class="board one{% if ostale %} stale{% endif %}">
 {% for g in O.ledger %}{% for x in g.tickers %}{% unless x.has %}
   <div class="card" data-s="{{ x.sym }}" hidden>
     <div class="ch"><span class="sym">{{ x.sym }}</span><span class="nm">{{ x.name }}</span></div>

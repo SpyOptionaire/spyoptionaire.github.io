@@ -1,5 +1,5 @@
 {% assign L = site.data.levels %}{% assign O = site.data.options %}{% assign S = site.data.swings %}{% assign E = site.data.earnings %}{% assign SO = site.data.swing_options %}{% assign SC = site.data.scorecard %}
-{% assign spyo = O.tickers | where: "sym", "SPY" | first %}{% assign vix = L.tickers | where: "sym", "VIX" | first %}
+{% assign spyo = O.tickers | where: "sym", "SPY" | first %}{% assign ldate = L.built_et | slice: 0, 10 %}{% if O.session < ldate %}{% assign spyo = nil %}{% endif %}{% assign vix = L.tickers | where: "sym", "VIX" | first %}
 {% assign latest = site.posts | first %}{% assign spy = L.tickers | where: "sym", "SPY" | first %}
 <div class="dhead">
   <h1>Today</h1>
@@ -26,7 +26,7 @@
     <a class="tile today-mood" href="{{ '/options/' | relative_url }}">
       <span class="k">Market mood</span>
       <span class="chips">{% if spyo %}<span class="chip {% if spyo.zone == 'FAST' %}fast{% else %}calm{% endif %}">{% if spyo.zone == 'FAST' %}FAST DAY{% else %}CALM DAY{% endif %}</span>{% endif %}{% if vix %}<span class="chip">VIX {{ vix.close }} <span class="{% if vix.chg_pct >= 0 %}dn{% else %}up{% endif %}">{% if vix.chg_pct >= 0 %}+{% endif %}{{ vix.chg_pct }}%</span></span>{% endif %}{% if spy %}<span class="chip">SPY trend {{ spy.trend }}</span>{% endif %}</span>
-      <span>{% if spyo %}{% if spyo.zone == 'FAST' %}SPY is under its volatility line ({{ spyo.line }}): fast days have run about {{ spyo.zone_avg_below }}% wide vs {{ spyo.zone_avg_above }}% on calm days. Give levels more room or size down.{% else %}SPY is over its volatility line ({{ spyo.line }}): calm days have run about {{ spyo.zone_avg_above }}% wide. Levels tend to hold better and ranges stay smaller.{% endif %} Options detail &rarr;{% else %}Options detail &rarr;{% endif %}</span>
+      <span>{% if spyo %}{% if spyo.zone == 'FAST' %}SPY is under its volatility line ({{ spyo.line }}): fast days have run about {{ spyo.zone_avg_below }}% wide vs {{ spyo.zone_avg_above }}% on calm days. Give levels more room or size down.{% else %}SPY is over its volatility line ({{ spyo.line }}): calm days have run about {{ spyo.zone_avg_above }}% wide. Levels tend to hold better and ranges stay smaller.{% endif %} Options detail &rarr;{% else %}Today's options read (range, calm or fast, walls) refreshes every morning before the open. Options detail &rarr;{% endif %}</span>
     </a>
     <div class="tiles two">
       <a class="tile" href="{{ '/swings/' | relative_url }}">
