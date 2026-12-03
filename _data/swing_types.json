@@ -1,5 +1,5 @@
 {
- "built": "2026-12-02",
+ "built": "2026-12-03",
  "record": {
   "period": "Apr 2023 - Nov 2026",
   "sample": "about 81% of the signal days (a fair random sample; the download stopped at its cost cap)",
@@ -91,48 +91,30 @@
   }
  },
  "today": {
-  "date": "2026-12-02",
-  "label": "Dec 2, 3:40 PM check",
+  "date": "2026-12-03",
+  "label": "Dec 3, 3:40 PM check",
   "week_end": false,
   "counts": {
-   "trend": 4,
+   "trend": 2,
    "breakout": 0,
    "dip": 0
   },
   "plays": [
    {
     "type": "trend",
-    "ticker": "XLF",
-    "price": 57.31,
-    "reason": "XLF: its short-term trend just turned up today.",
-    "contract": "Call at the money (about $57), the nearest expiry (within a week).",
+    "ticker": "IWM",
+    "price": 276.62,
+    "reason": "IWM: its short-term trend just turned up today.",
+    "contract": "Call at the money (about $277), the nearest expiry (within a week).",
     "etf": true,
     "why": "Its short-term trend just turned up today."
    },
    {
     "type": "trend",
-    "ticker": "AMZN",
-    "price": 261.49,
-    "reason": "AMZN: its short-term trend just turned up today.",
-    "contract": "Call at the money (about $262.5), the nearest expiry (within a week).",
-    "etf": false,
-    "why": "Its short-term trend just turned up today."
-   },
-   {
-    "type": "trend",
-    "ticker": "META",
-    "price": 646.24,
-    "reason": "META: its short-term trend just turned up today.",
-    "contract": "Call at the money (about $645), the nearest expiry (within a week).",
-    "etf": false,
-    "why": "Its short-term trend just turned up today."
-   },
-   {
-    "type": "trend",
-    "ticker": "PLTR",
-    "price": 184.1,
-    "reason": "PLTR: its short-term trend just turned up today.",
-    "contract": "Call at the money (about $184), the nearest expiry (within a week).",
+    "ticker": "AVGO",
+    "price": 342.56,
+    "reason": "AVGO: its short-term trend just turned up today.",
+    "contract": "Call at the money (about $342.5), the nearest expiry (within a week).",
     "etf": false,
     "why": "Its short-term trend just turned up today."
    }
