@@ -90,6 +90,12 @@
    },
    "last": [
     {
+     "date": "Dec 3",
+     "box": "725.07 - 741.13",
+     "res": "inside all day",
+     "tag": ""
+    },
+    {
      "date": "Nov 25",
      "box": "692.79 - 713.51",
      "res": "closed outside",
@@ -112,14 +118,14 @@
      "box": "700.60 - 726.52",
      "res": "closed outside",
      "tag": "bottom"
-    },
-    {
-     "date": "Nov 19",
-     "box": "726.90 - 748.02",
-     "res": "closed outside",
-     "tag": "bottom"
     }
-   ]
+   ],
+   "live": {
+    "n": 1,
+    "inside": 100,
+    "close_inside": 100,
+    "since": "Dec 3"
+   }
   },
   "QQQ": {
    "last20": {
@@ -138,6 +144,12 @@
     "close_inside": 81
    },
    "last": [
+    {
+     "date": "Dec 3",
+     "box": "654.56 - 672.50",
+     "res": "closed inside",
+     "tag": "top"
+    },
     {
      "date": "Nov 25",
      "box": "602.45 - 631.75",
@@ -161,14 +173,14 @@
      "box": "620.52 - 657.16",
      "res": "closed outside",
      "tag": "bottom"
-    },
-    {
-     "date": "Nov 19",
-     "box": "655.65 - 686.65",
-     "res": "closed outside",
-     "tag": "bottom"
     }
-   ]
+   ],
+   "live": {
+    "n": 1,
+    "inside": 0,
+    "close_inside": 100,
+    "since": "Dec 3"
+   }
   }
  },
  "swings": {
@@ -331,6 +343,82 @@
     "said": 72,
     "happened": 75
    }
-  ]
- }
+  ],
+  "live": {
+   "days": 1,
+   "since": "Dec 3",
+   "levels": 12,
+   "finish": [
+    {
+     "b": "0-10%",
+     "n": 5,
+     "said": 6,
+     "happened": 0
+    },
+    {
+     "b": "10-20%",
+     "n": 2,
+     "said": 16,
+     "happened": 0
+    },
+    {
+     "b": "20-30%",
+     "n": 2,
+     "said": 23,
+     "happened": 50
+    },
+    {
+     "b": "30-40%",
+     "n": 1,
+     "said": 33,
+     "happened": 0
+    },
+    {
+     "b": "50-70%",
+     "n": 2,
+     "said": 54,
+     "happened": 0
+    }
+   ],
+   "touch": [
+    {
+     "b": "0-10%",
+     "n": 2,
+     "said": 6,
+     "happened": 0
+    },
+    {
+     "b": "10-20%",
+     "n": 3,
+     "said": 15,
+     "happened": 33
+    },
+    {
+     "b": "30-40%",
+     "n": 4,
+     "said": 35,
+     "happened": 50
+    },
+    {
+     "b": "40-50%",
+     "n": 1,
+     "said": 48,
+     "happened": 0
+    },
+    {
+     "b": "50-70%",
+     "n": 1,
+     "said": 69,
+     "happened": 100
+    },
+    {
+     "b": "70-100%",
+     "n": 1,
+     "said": 70,
+     "happened": 100
+    }
+   ]
+  }
+ },
+ "live_built": "2026-12-03"
 }

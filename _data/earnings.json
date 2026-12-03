@@ -1,6 +1,6 @@
 {
- "built": "2026-12-03 08:22",
- "asof": "Dec 02 2026",
+ "built": "2026-12-03 17:13",
+ "asof": "Dec 03 2026",
  "week": [
   {
    "sym": "ADBE",
@@ -286,6 +286,18 @@
  ],
  "recent": [
   {
+   "sym": "CRM",
+   "date": "Dec 03 2026",
+   "iso": "2026-12-03",
+   "timing": "after the close",
+   "move": "-4.9%",
+   "x": 1.2,
+   "up": false,
+   "n1": null,
+   "n5": null,
+   "cont": false
+  },
+  {
    "sym": "WMT",
    "date": "Nov 19 2026",
    "iso": "2026-11-19",
@@ -415,18 +427,6 @@
    "up": false,
    "n1": "-4.0%",
    "n5": "-6.1%",
-   "cont": false
-  },
-  {
-   "sym": "INTC",
-   "date": "Oct 30 2026",
-   "iso": "2026-10-30",
-   "timing": "after the close",
-   "move": "-28.6%",
-   "x": 5.2,
-   "up": false,
-   "n1": "-8.8%",
-   "n5": "-14.4%",
    "cont": false
   }
  ],
@@ -1251,10 +1251,21 @@
    "sym": "CRM",
    "name": "Salesforce",
    "usual": "4.0%",
-   "up8": "4 of 8",
+   "up8": "3 of 8",
    "best": "+26.0%",
    "worst": "-19.7%",
    "history": [
+    {
+     "date": "Dec 03 2026",
+     "iso": "2026-12-03",
+     "timing": "after the close",
+     "move": "-4.9%",
+     "x": 1.2,
+     "up": false,
+     "n1": null,
+     "n5": null,
+     "cont": false
+    },
     {
      "date": "Aug 27 2026",
      "iso": "2026-08-27",
@@ -1331,17 +1342,6 @@
      "n1": "+1.0%",
      "n5": "-3.0%",
      "cont": false
-    },
-    {
-     "date": "Dec 04 2024",
-     "iso": "2024-12-04",
-     "timing": "after the close",
-     "move": "+11.0%",
-     "x": 4.1,
-     "up": true,
-     "n1": "-1.8%",
-     "n5": "-3.5%",
-     "cont": true
     }
    ],
    "next": "Wed Feb 24",
