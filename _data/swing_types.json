@@ -427,5 +427,492 @@
     "result": "up"
    }
   ]
+ },
+ "longer_record": {
+  "period": "Apr 2023 - Nov 2026",
+  "earnings": {
+   "hold": {
+    "n": 70,
+    "avg": 52,
+    "med": 16,
+    "win": 54,
+    "worst": 100
+   },
+   "exit": {
+    "n": 70,
+    "avg": 36,
+    "med": 83,
+    "win": 61,
+    "worst": 100
+   },
+   "years": [
+    {
+     "y": "2023",
+     "v": 26,
+     "n": 23
+    },
+    {
+     "y": "2024",
+     "v": 79,
+     "n": 20
+    },
+    {
+     "y": "2025",
+     "v": 32,
+     "n": 7
+    },
+    {
+     "y": "2026",
+     "v": 7,
+     "n": 20
+    }
+   ]
+  },
+  "newhigh": {
+   "hold": {
+    "n": 349,
+    "avg": 40,
+    "med": -5,
+    "win": 48,
+    "worst": 100
+   },
+   "exit": {
+    "n": 349,
+    "avg": 27,
+    "med": -2,
+    "win": 50,
+    "worst": 100
+   },
+   "years": [
+    {
+     "y": "2023",
+     "v": 19,
+     "n": 94
+    },
+    {
+     "y": "2024",
+     "v": 33,
+     "n": 100
+    },
+    {
+     "y": "2025",
+     "v": 23,
+     "n": 101
+    },
+    {
+     "y": "2026",
+     "v": 40,
+     "n": 54
+    }
+   ]
+  },
+  "random": {
+   "hold": {
+    "n": 275,
+    "avg": 22,
+    "med": -14,
+    "win": 45,
+    "worst": 100
+   },
+   "exit": {
+    "n": 275,
+    "avg": 18,
+    "med": -7,
+    "win": 47,
+    "worst": 100
+   },
+   "years": [
+    {
+     "y": "2023",
+     "v": 16,
+     "n": 57
+    },
+    {
+     "y": "2024",
+     "v": 6,
+     "n": 87
+    },
+    {
+     "y": "2025",
+     "v": 35,
+     "n": 73
+    },
+    {
+     "y": "2026",
+     "v": 16,
+     "n": 58
+    }
+   ]
+  },
+  "recent": [
+   {
+    "kind": "earnings",
+    "date": "2026-10-29",
+    "ticker": "LLY",
+    "contract": "1380 call, exp 12/4",
+    "bought": "55.40",
+    "cells": [
+     -10,
+     34,
+     -44
+    ],
+    "exit": -44,
+    "src": "research",
+    "label": "Earnings beat"
+   },
+   {
+    "kind": "newhigh",
+    "date": "2026-10-20",
+    "ticker": "DIS",
+    "contract": "112 call, exp 11/20",
+    "bought": "4.40",
+    "cells": [
+     -24,
+     25,
+     10
+    ],
+    "exit": 10,
+    "src": "research",
+    "label": "New high"
+   },
+   {
+    "kind": "newhigh",
+    "date": "2026-10-20",
+    "ticker": "LLY",
+    "contract": "1285 call, exp 11/20",
+    "bought": "65.95",
+    "cells": [
+     -23,
+     91,
+     87
+    ],
+    "exit": 87,
+    "src": "research",
+    "label": "New high"
+   },
+   {
+    "kind": "newhigh",
+    "date": "2026-10-13",
+    "ticker": "MSFT",
+    "contract": "545 call, exp 11/13",
+    "bought": "21.20",
+    "cells": [
+     -45,
+     -44,
+     -90
+    ],
+    "exit": -90,
+    "src": "research",
+    "label": "New high"
+   },
+   {
+    "kind": "newhigh",
+    "date": "2026-10-12",
+    "ticker": "XOM",
+    "contract": "172.5 call, exp 11/13",
+    "bought": "5.80",
+    "cells": [
+     42,
+     107,
+     -94
+    ],
+    "exit": 107,
+    "src": "research",
+    "label": "New high"
+   },
+   {
+    "kind": "newhigh",
+    "date": "2026-10-09",
+    "ticker": "PLTR",
+    "contract": "210 call, exp 11/13",
+    "bought": "13.65",
+    "cells": [
+     -65,
+     -45,
+     -100
+    ],
+    "exit": -100,
+    "src": "research",
+    "label": "New high"
+   },
+   {
+    "kind": "newhigh",
+    "date": "2026-10-06",
+    "ticker": "SPY",
+    "contract": "779 call, exp 11/6",
+    "bought": "13.39",
+    "cells": [
+     -22,
+     -66,
+     -99
+    ],
+    "exit": -99,
+    "src": "research",
+    "label": "New high"
+   },
+   {
+    "kind": "newhigh",
+    "date": "2026-10-05",
+    "ticker": "SHOP",
+    "contract": "160 call, exp 11/6",
+    "bought": "13.70",
+    "cells": [
+     68,
+     35,
+     -38
+    ],
+    "exit": -38,
+    "src": "research",
+    "label": "New high"
+   },
+   {
+    "kind": "newhigh",
+    "date": "2026-10-05",
+    "ticker": "NVDA",
+    "contract": "240 call, exp 11/6",
+    "bought": "8.65",
+    "cells": [
+     -71,
+     -92,
+     -100
+    ],
+    "exit": -100,
+    "src": "research",
+    "label": "New high"
+   },
+   {
+    "kind": "newhigh",
+    "date": "2026-09-25",
+    "ticker": "MSFT",
+    "contract": "515 call, exp 10/30",
+    "bought": "23.25",
+    "cells": [
+     -18,
+     28,
+     -19
+    ],
+    "exit": -19,
+    "src": "research",
+    "label": "New high"
+   },
+   {
+    "kind": "newhigh",
+    "date": "2026-09-25",
+    "ticker": "AAPL",
+    "contract": "340 call, exp 10/30",
+    "bought": "11.75",
+    "cells": [
+     -43,
+     -51,
+     -23
+    ],
+    "exit": -23,
+    "src": "research",
+    "label": "New high"
+   },
+   {
+    "kind": "newhigh",
+    "date": "2026-09-24",
+    "ticker": "META",
+    "contract": "780 call, exp 10/30",
+    "bought": "49.65",
+    "cells": [
+     -63,
+     -75,
+     -100
+    ],
+    "exit": -100,
+    "src": "research",
+    "label": "New high"
+   }
+  ]
+ },
+ "longer": {
+  "date": "2026-12-03",
+  "label": "Dec 3, 3:40 PM check",
+  "plays": [],
+  "open": [],
+  "recent": [
+   {
+    "kind": "earnings",
+    "date": "2026-10-29",
+    "ticker": "LLY",
+    "contract": "1380 call, exp 12/4",
+    "bought": "55.40",
+    "cells": [
+     -10,
+     34,
+     -44
+    ],
+    "exit": -44,
+    "src": "research",
+    "label": "Earnings beat"
+   },
+   {
+    "kind": "newhigh",
+    "date": "2026-10-20",
+    "ticker": "DIS",
+    "contract": "112 call, exp 11/20",
+    "bought": "4.40",
+    "cells": [
+     -24,
+     25,
+     10
+    ],
+    "exit": 10,
+    "src": "research",
+    "label": "New high"
+   },
+   {
+    "kind": "newhigh",
+    "date": "2026-10-20",
+    "ticker": "LLY",
+    "contract": "1285 call, exp 11/20",
+    "bought": "65.95",
+    "cells": [
+     -23,
+     91,
+     87
+    ],
+    "exit": 87,
+    "src": "research",
+    "label": "New high"
+   },
+   {
+    "kind": "newhigh",
+    "date": "2026-10-13",
+    "ticker": "MSFT",
+    "contract": "545 call, exp 11/13",
+    "bought": "21.20",
+    "cells": [
+     -45,
+     -44,
+     -90
+    ],
+    "exit": -90,
+    "src": "research",
+    "label": "New high"
+   },
+   {
+    "kind": "newhigh",
+    "date": "2026-10-12",
+    "ticker": "XOM",
+    "contract": "172.5 call, exp 11/13",
+    "bought": "5.80",
+    "cells": [
+     42,
+     107,
+     -94
+    ],
+    "exit": 107,
+    "src": "research",
+    "label": "New high"
+   },
+   {
+    "kind": "newhigh",
+    "date": "2026-10-09",
+    "ticker": "PLTR",
+    "contract": "210 call, exp 11/13",
+    "bought": "13.65",
+    "cells": [
+     -65,
+     -45,
+     -100
+    ],
+    "exit": -100,
+    "src": "research",
+    "label": "New high"
+   },
+   {
+    "kind": "newhigh",
+    "date": "2026-10-06",
+    "ticker": "SPY",
+    "contract": "779 call, exp 11/6",
+    "bought": "13.39",
+    "cells": [
+     -22,
+     -66,
+     -99
+    ],
+    "exit": -99,
+    "src": "research",
+    "label": "New high"
+   },
+   {
+    "kind": "newhigh",
+    "date": "2026-10-05",
+    "ticker": "SHOP",
+    "contract": "160 call, exp 11/6",
+    "bought": "13.70",
+    "cells": [
+     68,
+     35,
+     -38
+    ],
+    "exit": -38,
+    "src": "research",
+    "label": "New high"
+   },
+   {
+    "kind": "newhigh",
+    "date": "2026-10-05",
+    "ticker": "NVDA",
+    "contract": "240 call, exp 11/6",
+    "bought": "8.65",
+    "cells": [
+     -71,
+     -92,
+     -100
+    ],
+    "exit": -100,
+    "src": "research",
+    "label": "New high"
+   },
+   {
+    "kind": "newhigh",
+    "date": "2026-09-25",
+    "ticker": "MSFT",
+    "contract": "515 call, exp 10/30",
+    "bought": "23.25",
+    "cells": [
+     -18,
+     28,
+     -19
+    ],
+    "exit": -19,
+    "src": "research",
+    "label": "New high"
+   },
+   {
+    "kind": "newhigh",
+    "date": "2026-09-25",
+    "ticker": "AAPL",
+    "contract": "340 call, exp 10/30",
+    "bought": "11.75",
+    "cells": [
+     -43,
+     -51,
+     -23
+    ],
+    "exit": -23,
+    "src": "research",
+    "label": "New high"
+   },
+   {
+    "kind": "newhigh",
+    "date": "2026-09-24",
+    "ticker": "META",
+    "contract": "780 call, exp 10/30",
+    "bought": "49.65",
+    "cells": [
+     -63,
+     -75,
+     -100
+    ],
+    "exit": -100,
+    "src": "research",
+    "label": "New high"
+   }
+  ]
  }
 }

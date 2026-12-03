@@ -17,7 +17,7 @@ permalink: /swings/
 {% assign fear_on = false %}{% if S.today.swings.size > 0 %}{% assign fear_on = true %}{% endif %}
 {% assign T = site.data.swing_types %}
 {% assign TYPES = "trend|Trend Cross;breakout|Breakout;dip|Dip" | split: ";" %}
-<div class="picker tabs"><button data-s="fear">Fear Swing{% if fear_on %}<span class="bang" title="Play tonight">!</span>{% endif %}</button>{% for ty in TYPES %}{% assign kv = ty | split: "|" %}<button data-s="{{ kv[0] }}">{{ kv[1] }}{% if T.today.counts[kv[0]] > 0 %}<span class="bang" title="Play tonight">!</span>{% endif %}</button>{% endfor %}</div>
+<div class="picker tabs"><button data-s="fear">Fear Swing{% if fear_on %}<span class="bang" title="Play tonight">!</span>{% endif %}</button>{% for ty in TYPES %}{% assign kv = ty | split: "|" %}<button data-s="{{ kv[0] }}">{{ kv[1] }}{% if T.today.counts[kv[0]] > 0 %}<span class="bang" title="Play tonight">!</span>{% endif %}</button>{% endfor %}{% assign LG = T.longer %}{% assign LR = T.longer_record %}<button data-s="longer">Longer Swing{% if LG.plays.size > 0 %}<span class="bang" title="New play today">!</span>{% endif %}</button></div>
 <p class="muted tabnote"><span class="bang">!</span> = that swing has a play tonight. Not every swing fires every day.</p>
 <p class="alerts-note"><b>Swing alerts are coming:</b> a ping on your phone or in Discord the moment a swing shows up at 3:45. Part of the premium plan after the free beta.</p>
 
@@ -131,6 +131,76 @@ permalink: /swings/
   {% endif %}
 </div>
 {% endfor %}
+
+<div class="card" data-s="longer">
+  <div class="sh"><span class="k">Longer Swing &middot; {% if LG.label %}{{ LG.label }}{% else %}{{ S.today.label }}{% endif %}</span>{% if LR %}<span class="wr">{{ LR.earnings.exit.win }}% winners on earnings</span>{% endif %}</div>
+  {% if LG.plays.size > 0 %}
+    {% for x in LG.plays %}
+    <div class="play">
+      <p class="pt"><b>{{ x.ticker }} call</b> <span class="tag best">{{ x.label }}</span> <span class="muted">possible call play, held up to about a month</span></p>
+      <table class="lad"><tbody>
+        <tr><td>Stock</td><td>{{ x.price }}</td></tr>
+        <tr><td>Why it showed up</td><td>{{ x.why }}</td></tr>
+        <tr><td>Option{% if x.option_contract %} <i>{{ x.ticker }} {{ x.option_contract }}</i>{% endif %}</td><td>{% if x.option %}<b>{{ x.option }}</b> <span class="muted">(${{ x.option_cost }} a contract, ask at {{ x.option_at }})</span>{% else %}Call at the money, about 30 days to expiry{% endif %}</td></tr>
+        <tr><td>Hold</td><td>Up to about a month. Its progress shows below every day.</td></tr>
+      </tbody></table>
+    </div>
+    {% endfor %}
+  {% else %}
+    <p class="big">No new Longer Swing today.</p>
+    <p class="muted">A stock that jumps on its earnings and closes strong, or breaks out to a new high while its trend is up. A call about a month out, held for weeks instead of one night. It shows up a few times a month.</p>
+  {% endif %}
+</div>
+
+<div class="card" data-s="longer">
+  <span class="k">Open Longer Swings</span>
+  {% if LG.open.size > 0 %}
+  <table class="lad swt">
+    <thead><tr><th>Play</th><th>Day</th><th>Now</th><th>Best so far</th></tr></thead>
+    <tbody>{% for r in LG.open %}
+      <tr><td><b>{{ r.ticker }} {{ r.contract }}</b><i>{{ r.label }} &middot; {{ r.date | date: "%b %-d" }} &middot; bought at ${{ r.bought }}</i></td>
+        <td>{{ r.day }} of ~20</td>
+        <td class="{% if r.now >= 0 %}up{% else %}dn{% endif %}">{% if r.now >= 0 %}+{% endif %}{{ r.now }}%</td>
+        <td class="{% if r.best >= 0 %}up{% else %}dn{% endif %}">{% if r.best >= 0 %}+{% endif %}{{ r.best }}%</td></tr>{% endfor %}</tbody>
+  </table>
+  <p class="asof">Marked every trading day at the 3:40 PM check, at the bid, after $0.65 a side.</p>
+  {% else %}
+  <p class="muted">None open right now. Each new play is tracked here every trading day until it is closed.</p>
+  {% endif %}
+</div>
+
+<div class="card" data-s="longer">
+  <span class="k">How Longer Swings have done</span>
+  {% if LR %}{% assign KS = "earnings,newhigh,random" | split: "," %}
+  <table class="lad">
+    <thead><tr><th>{{ LR.period }}</th><th>Earnings beat</th><th>New high</th><th>Any day</th></tr></thead>
+    <tbody>
+      <tr><td>Trades</td><td>{{ LR.earnings.exit.n }}</td><td>{{ LR.newhigh.exit.n }}</td><td>{{ LR.random.exit.n }}</td></tr>
+      <tr class="tot"><td><b>Avg a trade, our exit</b></td>{% for k in KS %}{% assign v = LR[k].exit.avg %}<td class="{% if v >= 0 %}up{% else %}dn{% endif %}">{% if v >= 0 %}+{% endif %}{{ v }}%</td>{% endfor %}</tr>
+      <tr><td>Avg a trade, held the full ~4 weeks</td>{% for k in KS %}{% assign v = LR[k].hold.avg %}<td class="{% if v >= 0 %}up{% else %}dn{% endif %}">{% if v >= 0 %}+{% endif %}{{ v }}%</td>{% endfor %}</tr>
+      <tr><td>Winners</td>{% for k in KS %}<td>{{ LR[k].exit.win }}%</td>{% endfor %}</tr>
+      <tr><td>Typical trade (median)</td>{% for k in KS %}{% assign v = LR[k].exit.med %}<td class="{% if v >= 0 %}up{% else %}dn{% endif %}">{% if v >= 0 %}+{% endif %}{{ v }}%</td>{% endfor %}</tr>
+      <tr><td>Worst trade</td>{% for k in KS %}<td class="dn">-{{ LR[k].exit.worst }}%</td>{% endfor %}</tr>
+      {% for i in (0..3) %}<tr><td>{{ LR.earnings.years[i].y }}</td>{% for k in KS %}{% assign v = LR[k].years[i].v %}<td class="{% if v >= 0 %}up{% else %}dn{% endif %}">{% if v >= 0 %}+{% endif %}{{ v }}%</td>{% endfor %}</tr>{% endfor %}
+    </tbody>
+  </table>
+  <p class="asof">Tested on real option prices: a call at the money about 30 days out, bought at the ask near the close, sold at the bid, $0.65 a side. "Any day" is the same call bought on 300 random days on the same stocks. 2023-26 was a strong market, so even random calls made money; a setup is only worth it by how much it beats that. Lumpy: the typical New high trade lost a little, and a few big winners carry the average. Earnings beats were strongest in 2023-24 and closer to random days in 2025-26. In a falling market expect all of these to do worse.</p>
+  {% endif %}
+</div>
+
+<div class="card" data-s="longer">
+  <span class="k">Recent Longer Swings</span>
+  {% if LG.recent.size > 0 %}
+  <table class="lad swt">
+    <thead><tr><th>Play</th><th>Week 1</th><th>Week 2</th><th>Week 4</th><th>Our exit</th></tr></thead>
+    <tbody>{% for r in LG.recent %}
+      <tr><td><b>{{ r.ticker }} {{ r.contract }}</b><i>{{ r.label }} &middot; {{ r.date | date: "%b %-d" }} &middot; bought at ${{ r.bought }}</i></td>
+        {% for v in r.cells %}{% if v == nil %}<td class="muted">&ndash;</td>{% else %}<td class="{% if v >= 0 %}up{% else %}dn{% endif %}">{% if v >= 0 %}+{% endif %}{{ v }}%</td>{% endif %}{% endfor %}
+        <td class="{% if r.exit >= 0 %}up{% else %}dn{% endif %}"><b>{% if r.exit >= 0 %}+{% endif %}{{ r.exit }}%</b></td></tr>{% endfor %}</tbody>
+  </table>
+  <p class="asof">What the call was worth at the bid after 1, 2 and 4 weeks, after $0.65 a side, and where our exit sold it. Real past option prices; new plays are added here as they close.</p>
+  {% endif %}
+</div>
 
 </div>
 
