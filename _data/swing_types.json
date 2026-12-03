@@ -107,6 +107,12 @@
     "reason": "IWM: its short-term trend just turned up today.",
     "contract": "Call at the money (about $277), the nearest expiry (within a week).",
     "etf": true,
+    "option": "$1.06",
+    "option_contract": "277 call, exp 12/4",
+    "option_cost": 106,
+    "option_bid": "$1.05",
+    "option_spread_pct": 0.9,
+    "option_at": "3:39 PM",
     "why": "Its short-term trend just turned up today."
    },
    {
@@ -116,6 +122,12 @@
     "reason": "AVGO: its short-term trend just turned up today.",
     "contract": "Call at the money (about $342.5), the nearest expiry (within a week).",
     "etf": false,
+    "option": "$5.25",
+    "option_contract": "342.5 call, exp 12/4",
+    "option_cost": 525,
+    "option_bid": "$5.05",
+    "option_spread_pct": 3.9,
+    "option_at": "3:39 PM",
     "why": "Its short-term trend just turned up today."
    }
   ]

@@ -32,7 +32,7 @@ permalink: /swings/
       <table class="lad">
         <tbody>
           <tr><td>Stock</td><td>{{ x.price }}</td></tr>
-          <tr><td>Option <i>{{ x.contract }}</i></td><td>{% if x.option %}{{ x.option }}{% else %}<span class="muted">at 3:45 PM</span>{% endif %}</td></tr>
+          <tr><td>Option <i>{% if x.option_contract %}{{ x.ticker }} {{ x.option_contract }}{% else %}{{ x.contract }}{% endif %}</i></td><td>{% if x.option %}<b>{{ x.option }}</b>{% if x.option_cost %} <span class="muted">(${{ x.option_cost }} a contract, ask at {{ x.option_at }})</span>{% endif %}{% else %}<span class="muted">at 3:45 PM</span>{% endif %}</td></tr>
           <tr><td>Calmer option <i>at the money, next week's expiry</i></td><td>{% if x.option_week %}{{ x.option_week }}{% else %}<span class="muted">at 3:45 PM</span>{% endif %}</td></tr>
           {% assign lev = O.fear.lev_map[x.ticker] %}<tr><td>Stock / ETF play</td><td>{{ x.ticker }} shares{% if lev %} (or {{ lev }}, the 3x ETF){% endif %}, in near the close, out the next day</td></tr>
           {% if x.max_option %}<tr><td>Skip it if</td><td>the option costs over ${{ x.max_option }}, or its spread is wider than {{ x.max_spread_pct | default: 5 }}%</td></tr>{% endif %}
@@ -87,7 +87,7 @@ permalink: /swings/
       <table class="lad"><tbody>
         <tr><td>Stock</td><td>{{ x.price }}</td></tr>
         <tr><td>Why it showed up</td><td>{{ x.why }}</td></tr>
-        <tr><td>Option</td><td>{{ x.contract }}</td></tr>
+        <tr><td>Option{% if x.option_contract %} <i>{{ x.ticker }} {{ x.option_contract }}</i>{% endif %}</td><td>{% if x.option %}<b>{{ x.option }}</b>{% if x.option_cost %} <span class="muted">(${{ x.option_cost }} a contract, ask at {{ x.option_at }})</span>{% endif %}{% else %}{{ x.contract }}{% endif %}</td></tr>
         {% assign lev = O.fear.lev_map[x.ticker] %}<tr><td>Stock / ETF play</td><td>{{ x.ticker }} shares{% if lev %} (or {{ lev }}, the 3x ETF){% endif %}, in near the close, out the next day</td></tr>
       </tbody></table>
     </div>
