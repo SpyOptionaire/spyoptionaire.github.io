@@ -1,1 +1,619 @@
-{"through": "2026-11-20", "plays": {"trend|2026-11-12|AVGO": {"contract": "365 call, exp 11/13", "bought": "3.55", "cells": [-99, -100, -100, -100]}, "trend|2026-11-11|TSLA": {"contract": "390 call, exp 11/13", "bought": "5.75", "cells": [-23, -11, -18, 54]}, "trend|2026-11-10|IWM": {"contract": "281 call, exp 11/11", "bought": "0.76", "cells": [62, 143, 218, 133]}, "trend|2026-11-09|UBER": {"contract": "71 call, exp 11/13", "bought": "1.32", "cells": [-52, -62, -73, -56]}, "trend|2026-11-05|AMZN": {"contract": "260 call, exp 11/6", "bought": "3.15", "cells": [0, 9, -16, -91]}, "trend|2026-11-04|MSFT": {"contract": "555 call, exp 11/6", "bought": "7.35", "cells": [-83, -79, -89, -94]}, "trend|2026-10-29|IWM": {"contract": "284 call, exp 10/30", "bought": "0.80", "cells": [-96, -99, -99, -99]}, "trend|2026-10-29|JPM": {"contract": "342.5 call, exp 10/30", "bought": "2.38", "cells": [-97, -99, -100, -100]}, "trend|2026-10-21|SPY": {"contract": "773 call, exp 10/22", "bought": "2.25", "cells": [-97, -98, -100, -100]}, "breakout|2026-11-20|COST": {"contract": "1100 call, exp 11/27", "bought": "18.95", "cells": [-67, -51, -47, -52]}, "breakout|2026-11-13|COST": {"contract": "1105 call, exp 11/20", "bought": "13.85", "cells": [21, 12, 3, 23]}, "breakout|2026-11-13|LLY": {"contract": "1440 call, exp 11/20", "bought": "25.50", "cells": [37, 0, -9, -28]}, "breakout|2026-11-13|WMT": {"contract": "128 call, exp 11/20", "bought": "4.05", "cells": [8, 0, 5, 0]}, "breakout|2026-11-06|COST": {"contract": "1052.5 call, exp 11/13", "bought": "19.30", "cells": [-51, -40, -21, 2]}, "breakout|2026-11-06|WMT": {"contract": "126 call, exp 11/13", "bought": "1.88", "cells": [-50, -51, -32, -24]}, "breakout|2026-10-30|COST": {"contract": "1010 call, exp 11/6", "bought": "17.00", "cells": [21, 39, 77, 83]}, "breakout|2026-10-30|LLY": {"contract": "1420 call, exp 11/6", "bought": "27.50", "cells": [-35, -29, -32, -10]}, "breakout|2026-10-30|WMT": {"contract": "124 call, exp 11/6", "bought": "1.73", "cells": [35, 75, 112, 144]}, "breakout|2026-10-23|LLY": {"contract": "1272.5 call, exp 10/30", "bought": "42.30", "cells": [5, -5, 0, -6]}, "breakout|2026-10-23|XOM": {"contract": "182.5 call, exp 10/30", "bought": "4.20", "cells": [-23, -15, -3, -10]}, "dip|2026-11-20|IWM": {"contract": "257.5 call, exp 11/23", "bought": "2.88", "cells": [167, 155, 146, 154]}, "dip|2026-11-20|QQQ": {"contract": "608 call, exp 11/23", "bought": "11.68", "cells": [303, 260, 249, 253]}, "dip|2026-11-20|SPY": {"contract": "690 call, exp 11/23", "bought": "8.66", "cells": [314, 286, 259, 268]}, "dip|2026-11-19|SPY": {"contract": "716 call, exp 11/20", "bought": "5.74", "cells": [-75, -95, -99, -100]}, "dip|2026-11-18|SPY": {"contract": "730 call, exp 11/19", "bought": "4.63", "cells": [-24, -80, -98, -100]}, "dip|2026-11-17|IWM": {"contract": "269 call, exp 11/18", "bought": "1.86", "cells": [27, -7, 24, -39]}, "dip|2026-10-16|QQQ": {"contract": "710 call, exp 10/19", "bought": "4.20", "cells": [164, 215, 128, 107]}, "dip|2026-10-15|QQQ": {"contract": "728 call, exp 10/16", "bought": "3.81", "cells": [-97, -98, -99, -100]}, "dip|2026-10-14|IWM": {"contract": "271 call, exp 10/15", "bought": "1.14", "cells": [58, 119, 138, 233]}, "dip|2026-10-14|QQQ": {"contract": "729 call, exp 10/15", "bought": "3.73", "cells": [-94, -89, -93, -92]}, "dip|2026-09-30|IWM": {"contract": "278 call, exp 10/1", "bought": "1.65", "cells": [-90, -78, -27, -39]}, "dip|2026-09-16|IWM": {"contract": "284 call, exp 9/17", "bought": "0.86", "cells": [264, 253, 194, 42]}}}
+{
+ "through": "2026-12-03",
+ "plays": {
+  "trend|2026-11-12|AVGO": {
+   "contract": "365 call, exp 11/13",
+   "bought": "3.55",
+   "cells": [
+    -99,
+    -100,
+    -100,
+    -100
+   ]
+  },
+  "trend|2026-11-11|TSLA": {
+   "contract": "390 call, exp 11/13",
+   "bought": "5.75",
+   "cells": [
+    -23,
+    -11,
+    -18,
+    54
+   ]
+  },
+  "trend|2026-11-10|IWM": {
+   "contract": "281 call, exp 11/11",
+   "bought": "0.76",
+   "cells": [
+    62,
+    143,
+    218,
+    133
+   ]
+  },
+  "trend|2026-11-09|UBER": {
+   "contract": "71 call, exp 11/13",
+   "bought": "1.32",
+   "cells": [
+    -52,
+    -62,
+    -73,
+    -56
+   ]
+  },
+  "trend|2026-11-05|AMZN": {
+   "contract": "260 call, exp 11/6",
+   "bought": "3.15",
+   "cells": [
+    0,
+    9,
+    -16,
+    -91
+   ]
+  },
+  "trend|2026-11-04|MSFT": {
+   "contract": "555 call, exp 11/6",
+   "bought": "7.35",
+   "cells": [
+    -83,
+    -79,
+    -89,
+    -94
+   ]
+  },
+  "trend|2026-10-29|IWM": {
+   "contract": "284 call, exp 10/30",
+   "bought": "0.80",
+   "cells": [
+    -96,
+    -99,
+    -99,
+    -99
+   ]
+  },
+  "trend|2026-10-29|JPM": {
+   "contract": "342.5 call, exp 10/30",
+   "bought": "2.38",
+   "cells": [
+    -97,
+    -99,
+    -100,
+    -100
+   ]
+  },
+  "trend|2026-10-21|SPY": {
+   "contract": "773 call, exp 10/22",
+   "bought": "2.25",
+   "cells": [
+    -97,
+    -98,
+    -100,
+    -100
+   ]
+  },
+  "breakout|2026-11-20|COST": {
+   "contract": "1100 call, exp 11/27",
+   "bought": "18.95",
+   "cells": [
+    -67,
+    -51,
+    -47,
+    -52
+   ]
+  },
+  "breakout|2026-11-13|COST": {
+   "contract": "1105 call, exp 11/20",
+   "bought": "13.85",
+   "cells": [
+    21,
+    12,
+    3,
+    23
+   ]
+  },
+  "breakout|2026-11-13|LLY": {
+   "contract": "1440 call, exp 11/20",
+   "bought": "25.50",
+   "cells": [
+    37,
+    0,
+    -9,
+    -28
+   ]
+  },
+  "breakout|2026-11-13|WMT": {
+   "contract": "128 call, exp 11/20",
+   "bought": "4.05",
+   "cells": [
+    8,
+    0,
+    5,
+    0
+   ]
+  },
+  "breakout|2026-11-06|COST": {
+   "contract": "1052.5 call, exp 11/13",
+   "bought": "19.30",
+   "cells": [
+    -51,
+    -40,
+    -21,
+    2
+   ]
+  },
+  "breakout|2026-11-06|WMT": {
+   "contract": "126 call, exp 11/13",
+   "bought": "1.88",
+   "cells": [
+    -50,
+    -51,
+    -32,
+    -24
+   ]
+  },
+  "breakout|2026-10-30|COST": {
+   "contract": "1010 call, exp 11/6",
+   "bought": "17.00",
+   "cells": [
+    21,
+    39,
+    77,
+    83
+   ]
+  },
+  "breakout|2026-10-30|LLY": {
+   "contract": "1420 call, exp 11/6",
+   "bought": "27.50",
+   "cells": [
+    -35,
+    -29,
+    -32,
+    -10
+   ]
+  },
+  "breakout|2026-10-30|WMT": {
+   "contract": "124 call, exp 11/6",
+   "bought": "1.73",
+   "cells": [
+    35,
+    75,
+    112,
+    144
+   ]
+  },
+  "breakout|2026-10-23|LLY": {
+   "contract": "1272.5 call, exp 10/30",
+   "bought": "42.30",
+   "cells": [
+    5,
+    -5,
+    0,
+    -6
+   ]
+  },
+  "breakout|2026-10-23|XOM": {
+   "contract": "182.5 call, exp 10/30",
+   "bought": "4.20",
+   "cells": [
+    -23,
+    -15,
+    -3,
+    -10
+   ]
+  },
+  "dip|2026-11-20|IWM": {
+   "contract": "257.5 call, exp 11/23",
+   "bought": "2.88",
+   "cells": [
+    167,
+    155,
+    146,
+    154
+   ]
+  },
+  "dip|2026-11-20|QQQ": {
+   "contract": "608 call, exp 11/23",
+   "bought": "11.68",
+   "cells": [
+    303,
+    260,
+    249,
+    253
+   ]
+  },
+  "dip|2026-11-20|SPY": {
+   "contract": "690 call, exp 11/23",
+   "bought": "8.66",
+   "cells": [
+    314,
+    286,
+    259,
+    268
+   ]
+  },
+  "dip|2026-11-19|SPY": {
+   "contract": "716 call, exp 11/20",
+   "bought": "5.74",
+   "cells": [
+    -75,
+    -95,
+    -99,
+    -100
+   ]
+  },
+  "dip|2026-11-18|SPY": {
+   "contract": "730 call, exp 11/19",
+   "bought": "4.63",
+   "cells": [
+    -24,
+    -80,
+    -98,
+    -100
+   ]
+  },
+  "dip|2026-11-17|IWM": {
+   "contract": "269 call, exp 11/18",
+   "bought": "1.86",
+   "cells": [
+    27,
+    -7,
+    24,
+    -39
+   ]
+  },
+  "dip|2026-10-16|QQQ": {
+   "contract": "710 call, exp 10/19",
+   "bought": "4.20",
+   "cells": [
+    164,
+    215,
+    128,
+    107
+   ]
+  },
+  "dip|2026-10-15|QQQ": {
+   "contract": "728 call, exp 10/16",
+   "bought": "3.81",
+   "cells": [
+    -97,
+    -98,
+    -99,
+    -100
+   ]
+  },
+  "dip|2026-10-14|IWM": {
+   "contract": "271 call, exp 10/15",
+   "bought": "1.14",
+   "cells": [
+    58,
+    119,
+    138,
+    233
+   ]
+  },
+  "dip|2026-10-14|QQQ": {
+   "contract": "729 call, exp 10/15",
+   "bought": "3.73",
+   "cells": [
+    -94,
+    -89,
+    -93,
+    -92
+   ]
+  },
+  "dip|2026-09-30|IWM": {
+   "contract": "278 call, exp 10/1",
+   "bought": "1.65",
+   "cells": [
+    -90,
+    -78,
+    -27,
+    -39
+   ]
+  },
+  "dip|2026-09-16|IWM": {
+   "contract": "284 call, exp 9/17",
+   "bought": "0.86",
+   "cells": [
+    264,
+    253,
+    194,
+    42
+   ]
+  },
+  "breakout|2026-10-02|AMD": {
+   "contract": "635 call, exp 10/5",
+   "bought": "6.35",
+   "cells": [
+    -77,
+    -81,
+    -95,
+    -100
+   ],
+   "src": "gap"
+  },
+  "breakout|2026-10-02|META": {
+   "contract": "727.5 call, exp 10/5",
+   "bought": "5.90",
+   "cells": [
+    182,
+    187,
+    160,
+    156
+   ],
+   "src": "gap"
+  },
+  "breakout|2026-10-02|QQQ": {
+   "contract": "750 call, exp 10/5",
+   "bought": "2.78",
+   "cells": [
+    43,
+    37,
+    82,
+    95
+   ],
+   "src": "gap"
+  },
+  "trend|2026-10-02|TSLA": {
+   "contract": "370 call, exp 10/5",
+   "bought": "6.05",
+   "cells": [
+    12,
+    21,
+    60,
+    42
+   ],
+   "src": "gap"
+  },
+  "trend|2026-10-05|COST": {
+   "contract": "922.5 call, exp 10/9",
+   "bought": "8.90",
+   "cells": [
+    -3,
+    26,
+    39,
+    60
+   ],
+   "src": "gap"
+  },
+  "trend|2026-10-06|AVGO": {
+   "contract": "375 call, exp 10/7",
+   "bought": "5.15",
+   "cells": [
+    -92,
+    -76,
+    -95,
+    -78
+   ],
+   "src": "gap"
+  },
+  "trend|2026-10-06|GOOGL": {
+   "contract": "347.5 call, exp 10/7",
+   "bought": "2.61",
+   "cells": [
+    -91,
+    -75,
+    -49,
+    5
+   ],
+   "src": "gap"
+  },
+  "trend|2026-10-07|AMZN": {
+   "contract": "260 call, exp 10/9",
+   "bought": "2.39",
+   "cells": [
+    -33,
+    -55,
+    -87,
+    -88
+   ],
+   "src": "gap"
+  },
+  "trend|2026-10-07|LLY": {
+   "contract": "1190 call, exp 10/9",
+   "bought": "12.90",
+   "cells": [
+    -96,
+    -98,
+    -97,
+    -93
+   ],
+   "src": "gap"
+  },
+  "trend|2026-10-07|XLE": {
+   "contract": "63.5 call, exp 10/9",
+   "bought": "0.49",
+   "cells": [
+    147,
+    234,
+    236,
+    158
+   ],
+   "src": "gap"
+  },
+  "trend|2026-10-08|WMT": {
+   "contract": "111 call, exp 10/9",
+   "bought": "0.54",
+   "cells": [
+    -78,
+    -26,
+    -58,
+    -37
+   ],
+   "src": "gap"
+  },
+  "trend|2026-10-14|UNH": {
+   "contract": "395 call, exp 10/16",
+   "bought": "4.10",
+   "cells": [
+    245,
+    330,
+    261,
+    200
+   ],
+   "src": "gap"
+  },
+  "trend|2026-10-15|CRM": {
+   "contract": "247.5 call, exp 10/16",
+   "bought": "2.26",
+   "cells": [
+    -99,
+    -100,
+    -100,
+    -100
+   ],
+   "src": "gap"
+  },
+  "breakout|2026-10-16|LLY": {
+   "contract": "1255 call, exp 10/23",
+   "bought": "25.00",
+   "cells": [
+    -33,
+    -49,
+    -45,
+    -53
+   ],
+   "src": "gap"
+  },
+  "breakout|2026-10-16|XLE": {
+   "contract": "68 call, exp 10/19",
+   "bought": "0.59",
+   "cells": [
+    -70,
+    -93,
+    -92,
+    -98
+   ],
+   "src": "gap"
+  },
+  "breakout|2026-10-16|XOM": {
+   "contract": "180 call, exp 10/23",
+   "bought": "2.21",
+   "cells": [
+    -36,
+    -48,
+    -23,
+    -30
+   ],
+   "src": "gap"
+  },
+  "trend|2026-10-16|DIA": {
+   "contract": "519 call, exp 10/23",
+   "bought": "3.90",
+   "cells": [
+    -12,
+    -4,
+    -9,
+    -13
+   ],
+   "src": "gap"
+  },
+  "trend|2026-10-20|TLT": {
+   "contract": "80 call, exp 10/21",
+   "bought": "0.30",
+   "cells": [
+    -17,
+    -27,
+    -20,
+    -42
+   ],
+   "src": "gap"
+  },
+  "trend|2026-10-20|TSLA": {
+   "contract": "372.5 call, exp 10/23",
+   "bought": "13.45",
+   "cells": [
+    39,
+    47,
+    44,
+    35
+   ],
+   "src": "gap"
+  },
+  "trend|2026-10-20|XLF": {
+   "contract": "55.5 call, exp 10/21",
+   "bought": "0.34",
+   "cells": [
+    -9,
+    39,
+    47,
+    47
+   ],
+   "src": "gap"
+  },
+  "trend|2026-11-10|DIA": {
+   "contract": "522 call, exp 11/13",
+   "bought": "2.99",
+   "cells": [
+    -41,
+    -9,
+    25,
+    22
+   ],
+   "src": "gap"
+  },
+  "trend|2026-11-23|TLT": {
+   "contract": "81.5 call, exp 11/25",
+   "bought": "0.40",
+   "cells": [
+    -8,
+    14,
+    -20,
+    -47
+   ],
+   "src": "gap"
+  },
+  "breakout|2026-11-27|WMT": {
+   "contract": "133 call, exp 12/4",
+   "bought": "1.76",
+   "cells": [
+    -79,
+    -87,
+    -83,
+    -71
+   ],
+   "src": "gap"
+  },
+  "trend|2026-11-27|TSLA": {
+   "contract": "400 call, exp 11/30",
+   "bought": "5.25",
+   "cells": [
+    50,
+    40,
+    135,
+    146
+   ],
+   "src": "gap"
+  },
+  "trend|2026-12-02|AMZN": {
+   "contract": "262.5 call, exp 12/4",
+   "bought": "2.78",
+   "cells": [
+    -70,
+    -55,
+    -69,
+    -71
+   ]
+  },
+  "trend|2026-12-02|META": {
+   "contract": "645 call, exp 12/4",
+   "bought": "9.75",
+   "cells": [
+    null,
+    -77,
+    -83,
+    null
+   ]
+  },
+  "trend|2026-12-02|PLTR": {
+   "contract": "185 call, exp 12/4",
+   "bought": "2.79",
+   "cells": [
+    -41,
+    -19,
+    -49,
+    -60
+   ]
+  }
+ }
+}
