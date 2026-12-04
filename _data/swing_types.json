@@ -1,5 +1,5 @@
 {
- "built": "2026-12-03",
+ "built": "2026-12-04",
  "record": {
   "period": "Apr 2023 - Nov 2026",
   "sample": "about 81% of the signal days (a fair random sample; the download stopped at its cost cap)",
@@ -91,49 +91,50 @@
   }
  },
  "today": {
-  "date": "2026-12-03",
-  "label": "Dec 3, 3:40 PM check",
-  "week_end": false,
+  "date": "2026-12-04",
+  "label": "Dec 4, 3:40 PM check",
+  "week_end": true,
   "counts": {
-   "trend": 2,
+   "trend": 0,
    "breakout": 0,
    "dip": 0
   },
-  "plays": [
-   {
-    "type": "trend",
-    "ticker": "IWM",
-    "price": 276.62,
-    "reason": "IWM: its short-term trend just turned up today.",
-    "contract": "Call at the money (about $277), the nearest expiry (within a week).",
-    "etf": true,
-    "option": "$1.06",
-    "option_contract": "277 call, exp 12/4",
-    "option_cost": 106,
-    "option_bid": "$1.05",
-    "option_spread_pct": 0.9,
-    "option_at": "3:39 PM",
-    "why": "Its short-term trend just turned up today."
-   },
-   {
-    "type": "trend",
-    "ticker": "AVGO",
-    "price": 342.56,
-    "reason": "AVGO: its short-term trend just turned up today.",
-    "contract": "Call at the money (about $342.5), the nearest expiry (within a week).",
-    "etf": false,
-    "option": "$5.25",
-    "option_contract": "342.5 call, exp 12/4",
-    "option_cost": 525,
-    "option_bid": "$5.05",
-    "option_spread_pct": 3.9,
-    "option_at": "3:39 PM",
-    "why": "Its short-term trend just turned up today."
-   }
-  ]
+  "plays": []
  },
  "recent": {
   "trend": [
+   {
+    "date": "2026-12-02",
+    "ticker": "XLF",
+    "entry_price": 57.31,
+    "next_day_move_pct": -1.24,
+    "best_move_pct": -1.19,
+    "result": "down"
+   },
+   {
+    "date": "2026-12-02",
+    "ticker": "AMZN",
+    "entry_price": 261.49,
+    "next_day_move_pct": -1.04,
+    "best_move_pct": -0.2,
+    "result": "down"
+   },
+   {
+    "date": "2026-12-02",
+    "ticker": "META",
+    "entry_price": 646.24,
+    "next_day_move_pct": -2.9,
+    "best_move_pct": -1.43,
+    "result": "down"
+   },
+   {
+    "date": "2026-12-02",
+    "ticker": "PLTR",
+    "entry_price": 184.1,
+    "next_day_move_pct": -1.27,
+    "best_move_pct": 0.43,
+    "result": "down"
+   },
    {
     "date": "2026-11-27",
     "ticker": "TSLA",
@@ -196,38 +197,6 @@
     "entry_price": 260.21,
     "next_day_move_pct": -0.35,
     "best_move_pct": 1.53,
-    "result": "down"
-   },
-   {
-    "date": "2026-11-04",
-    "ticker": "MSFT",
-    "entry_price": 555.8,
-    "next_day_move_pct": -3.58,
-    "best_move_pct": 0.33,
-    "result": "down"
-   },
-   {
-    "date": "2026-10-29",
-    "ticker": "IWM",
-    "entry_price": 284.01,
-    "next_day_move_pct": -1.65,
-    "best_move_pct": -0.46,
-    "result": "down"
-   },
-   {
-    "date": "2026-10-29",
-    "ticker": "JPM",
-    "entry_price": 343.58,
-    "next_day_move_pct": -1.9,
-    "best_move_pct": 0.5,
-    "result": "down"
-   },
-   {
-    "date": "2026-10-21",
-    "ticker": "SPY",
-    "entry_price": 773.09,
-    "next_day_move_pct": -1.18,
-    "best_move_pct": -0.7,
     "result": "down"
    }
   ],
@@ -728,8 +697,8 @@
   ]
  },
  "longer": {
-  "date": "2026-12-03",
-  "label": "Dec 3, 3:40 PM check",
+  "date": "2026-12-04",
+  "label": "Dec 4, 3:40 PM check",
   "plays": [],
   "open": [],
   "recent": [
