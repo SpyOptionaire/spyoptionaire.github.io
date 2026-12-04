@@ -90,6 +90,12 @@
    },
    "last": [
     {
+     "date": "Dec 4",
+     "box": "726.69 - 741.53",
+     "res": "closed inside",
+     "tag": "bottom"
+    },
+    {
      "date": "Dec 3",
      "box": "725.07 - 741.13",
      "res": "inside all day",
@@ -112,17 +118,11 @@
      "box": "701.52 - 747.24",
      "res": "inside all day",
      "tag": ""
-    },
-    {
-     "date": "Nov 20",
-     "box": "700.60 - 726.52",
-     "res": "closed outside",
-     "tag": "bottom"
     }
    ],
    "live": {
-    "n": 1,
-    "inside": 100,
+    "n": 2,
+    "inside": 50,
     "close_inside": 100,
     "since": "Dec 3"
    }
@@ -144,6 +144,12 @@
     "close_inside": 81
    },
    "last": [
+    {
+     "date": "Dec 4",
+     "box": "646.62 - 674.90",
+     "res": "inside all day",
+     "tag": ""
+    },
     {
      "date": "Dec 3",
      "box": "654.56 - 672.50",
@@ -167,17 +173,11 @@
      "box": "626.90 - 684.48",
      "res": "inside all day",
      "tag": ""
-    },
-    {
-     "date": "Nov 20",
-     "box": "620.52 - 657.16",
-     "res": "closed outside",
-     "tag": "bottom"
     }
    ],
    "live": {
-    "n": 1,
-    "inside": 0,
+    "n": 2,
+    "inside": 50,
     "close_inside": 100,
     "since": "Dec 3"
    }
@@ -345,25 +345,25 @@
    }
   ],
   "live": {
-   "days": 1,
+   "days": 2,
    "since": "Dec 3",
-   "levels": 12,
+   "levels": 24,
    "finish": [
     {
      "b": "0-10%",
-     "n": 5,
+     "n": 9,
      "said": 6,
      "happened": 0
     },
     {
      "b": "10-20%",
-     "n": 2,
-     "said": 16,
-     "happened": 0
+     "n": 4,
+     "said": 15,
+     "happened": 25
     },
     {
      "b": "20-30%",
-     "n": 2,
+     "n": 4,
      "said": 23,
      "happened": 50
     },
@@ -374,30 +374,48 @@
      "happened": 0
     },
     {
-     "b": "50-70%",
+     "b": "40-50%",
      "n": 2,
-     "said": 54,
-     "happened": 0
+     "said": 42,
+     "happened": 100
+    },
+    {
+     "b": "50-70%",
+     "n": 3,
+     "said": 57,
+     "happened": 33
+    },
+    {
+     "b": "70-100%",
+     "n": 1,
+     "said": 77,
+     "happened": 100
     }
    ],
    "touch": [
     {
      "b": "0-10%",
-     "n": 2,
+     "n": 3,
      "said": 6,
      "happened": 0
     },
     {
      "b": "10-20%",
-     "n": 3,
-     "said": 15,
-     "happened": 33
+     "n": 6,
+     "said": 14,
+     "happened": 17
+    },
+    {
+     "b": "20-30%",
+     "n": 1,
+     "said": 21,
+     "happened": 0
     },
     {
      "b": "30-40%",
-     "n": 4,
+     "n": 7,
      "said": 35,
-     "happened": 50
+     "happened": 57
     },
     {
      "b": "40-50%",
@@ -407,14 +425,14 @@
     },
     {
      "b": "50-70%",
-     "n": 1,
-     "said": 69,
+     "n": 3,
+     "said": 61,
      "happened": 100
     },
     {
      "b": "70-100%",
-     "n": 1,
-     "said": 70,
+     "n": 3,
+     "said": 80,
      "happened": 100
     }
    ]

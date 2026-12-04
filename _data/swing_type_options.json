@@ -1,5 +1,5 @@
 {
- "through": "2026-12-03",
+ "through": "2026-12-04",
  "plays": {
   "trend|2026-11-12|AVGO": {
    "contract": "365 call, exp 11/13",
@@ -599,10 +599,10 @@
    "contract": "645 call, exp 12/4",
    "bought": "9.75",
    "cells": [
-    null,
-    -77,
-    -83,
-    null
+    -80,
+    -76,
+    -84,
+    -87
    ]
   },
   "trend|2026-12-02|PLTR": {
@@ -613,6 +613,36 @@
     -19,
     -49,
     -60
+   ]
+  },
+  "trend|2026-12-02|XLF": {
+   "contract": "57.5 call, exp 12/4",
+   "bought": "0.21",
+   "cells": [
+    -91,
+    -96,
+    -96,
+    -96
+   ]
+  },
+  "trend|2026-12-03|IWM": {
+   "contract": "277 call, exp 12/4",
+   "bought": "1.03",
+   "cells": [
+    -38,
+    -10,
+    -88,
+    -99
+   ]
+  },
+  "trend|2026-12-03|AVGO": {
+   "contract": "342.5 call, exp 12/4",
+   "bought": "5.15",
+   "cells": [
+    -100,
+    -100,
+    -100,
+    -100
    ]
   }
  }
