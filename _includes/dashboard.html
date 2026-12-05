@@ -10,7 +10,7 @@
 {% assign six = "SPY,QQQ,ES,NQ,VIX,BTC" | split: "," %}
 {% for s in six %}{% assign t = L.tickers | where: "sym", s | first %}
 {% if t %}{% assign up1 = t.supply | first %}{% assign dn1 = t.demand | first %}
-  {% if s == "SPY" or s == "QQQ" or s == "ES" or s == "NQ" %}{% capture href %}{{ '/ticker/' | append: s | downcase | append: '/' | relative_url }}{% endcapture %}{% else %}{% capture href %}{{ '/levels/' | relative_url }}#{{ s }}{% endcapture %}{% endif %}
+  {% capture href %}{{ '/ticker/' | append: s | downcase | append: '/' | relative_url }}{% endcapture %}
   <a class="dt" href="{{ href }}">
     <span class="h"><b>{{ s }}</b><span class="{% if t.chg_pct >= 0 %}up{% else %}dn{% endif %}">{% if t.chg_pct >= 0 %}+{% endif %}{{ t.chg_pct }}%</span></span>
     <span class="px">{{ t.close }}</span>

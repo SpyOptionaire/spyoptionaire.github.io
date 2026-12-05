@@ -48,6 +48,7 @@ permalink: /levels/
       </tbody>
     </table>
     {% if t.sym == 'BTC' %}<p class="asof">Bitcoin levels are based on CME Bitcoin futures (MBT).</p>{% endif %}
+    <p class="asof"><a href="{{ '/ticker/' | append: t.sym | downcase | append: '/' | relative_url }}">{{ t.sym }} page: chart, levels and options &rarr;</a></p>
   </div>
 {% endfor %}
 </div>
