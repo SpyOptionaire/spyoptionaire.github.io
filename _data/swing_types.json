@@ -1,5 +1,5 @@
 {
- "built": "2026-12-04",
+ "built": "2026-12-07",
  "record": {
   "period": "Apr 2023 - Nov 2026",
   "sample": "about 81% of the signal days (a fair random sample; the download stopped at its cost cap)",
@@ -91,9 +91,9 @@
   }
  },
  "today": {
-  "date": "2026-12-04",
-  "label": "Dec 4, 3:40 PM check",
-  "week_end": true,
+  "date": "2026-12-07",
+  "label": "Dec 7, 3:40 PM check",
+  "week_end": false,
   "counts": {
    "trend": 0,
    "breakout": 0,
@@ -103,6 +103,22 @@
  },
  "recent": {
   "trend": [
+   {
+    "date": "2026-12-03",
+    "ticker": "IWM",
+    "entry_price": 276.62,
+    "next_day_move_pct": -0.3,
+    "best_move_pct": 0.59,
+    "result": "down"
+   },
+   {
+    "date": "2026-12-03",
+    "ticker": "AVGO",
+    "entry_price": 342.56,
+    "next_day_move_pct": -7.41,
+    "best_move_pct": -3.98,
+    "result": "down"
+   },
    {
     "date": "2026-12-02",
     "ticker": "XLF",
@@ -182,22 +198,6 @@
     "next_day_move_pct": 0.89,
     "best_move_pct": 1.12,
     "result": "up"
-   },
-   {
-    "date": "2026-11-09",
-    "ticker": "UBER",
-    "entry_price": 71.17,
-    "next_day_move_pct": -1.57,
-    "best_move_pct": -0.18,
-    "result": "down"
-   },
-   {
-    "date": "2026-11-05",
-    "ticker": "AMZN",
-    "entry_price": 260.21,
-    "next_day_move_pct": -0.35,
-    "best_move_pct": 1.53,
-    "result": "down"
    }
   ],
   "breakout": [
@@ -697,8 +697,8 @@
   ]
  },
  "longer": {
-  "date": "2026-12-04",
-  "label": "Dec 4, 3:40 PM check",
+  "date": "2026-12-07",
+  "label": "Dec 7, 3:40 PM check",
   "plays": [],
   "open": [],
   "recent": [
