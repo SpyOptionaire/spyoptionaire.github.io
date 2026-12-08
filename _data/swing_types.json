@@ -1,5 +1,5 @@
 {
- "built": "2026-12-07",
+ "built": "2026-12-08",
  "record": {
   "period": "Apr 2023 - Nov 2026",
   "sample": "about 81% of the signal days (a fair random sample; the download stopped at its cost cap)",
@@ -91,15 +91,31 @@
   }
  },
  "today": {
-  "date": "2026-12-07",
-  "label": "Dec 7, 3:40 PM check",
+  "date": "2026-12-08",
+  "label": "Dec 8, 3:40 PM check",
   "week_end": false,
   "counts": {
-   "trend": 0,
+   "trend": 1,
    "breakout": 0,
    "dip": 0
   },
-  "plays": []
+  "plays": [
+   {
+    "type": "trend",
+    "ticker": "AMZN",
+    "price": 259.79,
+    "reason": "AMZN: its short-term trend just turned up today.",
+    "contract": "Call at the money (about $260), the nearest expiry (within a week).",
+    "etf": false,
+    "option": "$2.29",
+    "option_contract": "260 call, exp 12/9",
+    "option_cost": 229,
+    "option_bid": "$2.24",
+    "option_spread_pct": 2.2,
+    "option_at": "3:37 PM",
+    "why": "Its short-term trend just turned up today."
+   }
+  ]
  },
  "recent": {
   "trend": [
@@ -697,8 +713,8 @@
   ]
  },
  "longer": {
-  "date": "2026-12-07",
-  "label": "Dec 7, 3:40 PM check",
+  "date": "2026-12-08",
+  "label": "Dec 8, 3:40 PM check",
   "plays": [],
   "open": [],
   "recent": [
