@@ -1,5 +1,5 @@
 /* SpyOptionaire site-wide: menu, feedback box, visit counts.
-   Visit counts store the page, the time, the referring site's name, a random ID kept in this browser,
+   Visit counts store the page, the time, the referring site's name (or the ?s= tag of a bio link), a random ID kept in this browser,
    first visit yes/no, new session yes/no and phone/tablet/desktop. No cookies, no name, no email, no IP. */
 (function () {
   var CFG = window.SITE_CFG || {};
@@ -32,7 +32,12 @@
     var last = +(store('so_last') || 0); store('so_last', String(now));
     var ref = null;
     try { if (document.referrer) { var h = new URL(document.referrer).hostname.replace(/^www\./, ''); if (h && h !== location.hostname) ref = h.slice(0, 200); } } catch (e) {}
-    var q = new URLSearchParams(location.search); if (!ref && q.get('utm_source')) ref = q.get('utm_source').slice(0, 200);
+    var q = new URLSearchParams(location.search), tag = (q.get('s') || '').toLowerCase();
+    /* bio-link tags (?s=ig etc.): apps like Instagram and TikTok often send no referrer, so the tag wins over it */
+    var TAGS = { ig: 'instagram', tt: 'tiktok', yt: 'youtube', x: 'x', st: 'stocktwits', th: 'threads', ss: 'substack', rd: 'reddit', dc: 'discord', wp: 'whop' };
+    if (TAGS[tag]) ref = TAGS[tag];
+    else if (!ref && q.get('utm_source')) ref = q.get('utm_source').slice(0, 200);
+    if (q.has('s')) { try { q.delete('s'); history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash); } catch (e) {} }
     var w = Math.min(screen.width || 9999, window.innerWidth || 9999);
     rest('site_visits', { path: (location.pathname || '/').slice(0, 300), ref: ref, vid: vid, first_visit: first, new_session: first || now - last > 30 * 60 * 1000,
       device: w < 700 ? 'phone' : (w < 1100 && 'ontouchstart' in window ? 'tablet' : 'desktop') }).catch(function () {});
