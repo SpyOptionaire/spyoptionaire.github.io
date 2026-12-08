@@ -14,7 +14,7 @@ The bigger picture still belongs to the sellers though. Delta shows stronger sel
 
 Tomorrow is FOMC guys. The decision drops at 2:00 PM, Warsh's press conference starts at 2:30 PM, and then Thursday morning we get November CPI at 8:30 AM. Oracle and Adobe also report after Wednesday's close. That is a LOT of news in under 24 hours.
 
-**What's priced in.** CME FedWatch has about a 99% chance of a 25bps hike, taking the fed funds rate from 3.75%-4.00% up to 4.00%-4.25%. The other 1% is a 50bps hike. A hold is basically off the table. This would be the second hike since September. So the hike itself is NOT the news... the market already knows it's coming.
+**What's priced in.** CME FedWatch has about a 95% chance of a 25bps hike, taking the fed funds rate from 3.75%-4.00% up to 4.00%-4.25%. The other 5% is a 50bps hike. A hold is basically off the table. This would be the second hike since September. So the hike itself is NOT the news... the market already knows it's coming.
 
 **What actually matters: the dot plot.** December is a projections meeting, so at 2:00 PM we also get the dot plot. Every Fed member puts a dot where they think rates should be at the end of each year (Warsh doesn't put in a dot). It's basically the Fed telling us its plan for 2027: more hikes, holding steady, or cuts. Right now futures are pricing about two more 25bps hikes in 2027. That was three before Friday's jobs report. Back in September, only 8 dots had another hike in 2027. So the dots have to climb just to match what the market already expects.
 
