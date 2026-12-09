@@ -1,5 +1,5 @@
 {
- "built": "2026-12-08",
+ "built": "2026-12-09",
  "record": {
   "period": "Apr 2023 - Nov 2026",
   "sample": "about 81% of the signal days (a fair random sample; the download stopped at its cost cap)",
@@ -91,29 +91,29 @@
   }
  },
  "today": {
-  "date": "2026-12-08",
-  "label": "Dec 8, 3:40 PM check",
+  "date": "2026-12-09",
+  "label": "Dec 9, 3:40 PM check",
   "week_end": false,
   "counts": {
-   "trend": 1,
+   "trend": 0,
    "breakout": 0,
-   "dip": 0
+   "dip": 1
   },
   "plays": [
    {
-    "type": "trend",
-    "ticker": "AMZN",
-    "price": 259.79,
-    "reason": "AMZN: its short-term trend just turned up today.",
-    "contract": "Call at the money (about $260), the nearest expiry (within a week).",
-    "etf": false,
-    "option": "$2.29",
-    "option_contract": "260 call, exp 12/9",
-    "option_cost": 229,
-    "option_bid": "$2.24",
-    "option_spread_pct": 2.2,
-    "option_at": "3:37 PM",
-    "why": "Its short-term trend just turned up today."
+    "type": "dip",
+    "ticker": "IWM",
+    "price": 269.46,
+    "reason": "IWM: the index is deeply washed out after a sharp short-term drop.",
+    "contract": "Call at the money (about $269), the nearest expiry (within a week).",
+    "etf": true,
+    "option": null,
+    "option_contract": null,
+    "option_cost": null,
+    "option_bid": null,
+    "option_spread_pct": null,
+    "option_at": null,
+    "why": "The index is deeply washed out after a sharp short-term drop."
    }
   ]
  },
@@ -713,8 +713,8 @@
   ]
  },
  "longer": {
-  "date": "2026-12-08",
-  "label": "Dec 8, 3:40 PM check",
+  "date": "2026-12-09",
+  "label": "Dec 9, 3:40 PM check",
   "plays": [],
   "open": [],
   "recent": [
