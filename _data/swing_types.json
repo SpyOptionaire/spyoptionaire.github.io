@@ -1,5 +1,5 @@
 {
- "built": "2026-12-09",
+ "built": "2026-12-10",
  "record": {
   "period": "Apr 2023 - Nov 2026",
   "sample": "about 81% of the signal days (a fair random sample; the download stopped at its cost cap)",
@@ -91,21 +91,21 @@
   }
  },
  "today": {
-  "date": "2026-12-09",
-  "label": "Dec 9, 3:40 PM check",
+  "date": "2026-12-10",
+  "label": "Dec 10, 3:40 PM check",
   "week_end": false,
   "counts": {
-   "trend": 0,
+   "trend": 1,
    "breakout": 0,
-   "dip": 1
+   "dip": 0
   },
   "plays": [
    {
-    "type": "dip",
-    "ticker": "IWM",
-    "price": 269.46,
-    "reason": "IWM: the index is deeply washed out after a sharp short-term drop.",
-    "contract": "Call at the money (about $269), the nearest expiry (within a week).",
+    "type": "trend",
+    "ticker": "TLT",
+    "price": 81.44,
+    "reason": "TLT: its short-term trend just turned up today.",
+    "contract": "Call at the money (about $81), the nearest expiry (within a week).",
     "etf": true,
     "option": null,
     "option_contract": null,
@@ -113,12 +113,20 @@
     "option_bid": null,
     "option_spread_pct": null,
     "option_at": null,
-    "why": "The index is deeply washed out after a sharp short-term drop."
+    "why": "Its short-term trend just turned up today."
    }
   ]
  },
  "recent": {
   "trend": [
+   {
+    "date": "2026-12-08",
+    "ticker": "AMZN",
+    "entry_price": 259.79,
+    "next_day_move_pct": -0.86,
+    "best_move_pct": 0.39,
+    "result": "down"
+   },
    {
     "date": "2026-12-03",
     "ticker": "IWM",
@@ -205,14 +213,6 @@
     "entry_price": 521.73,
     "next_day_move_pct": 0.52,
     "best_move_pct": 0.56,
-    "result": "up"
-   },
-   {
-    "date": "2026-11-10",
-    "ticker": "IWM",
-    "entry_price": 280.58,
-    "next_day_move_pct": 0.89,
-    "best_move_pct": 1.12,
     "result": "up"
    }
   ],
@@ -713,8 +713,8 @@
   ]
  },
  "longer": {
-  "date": "2026-12-09",
-  "label": "Dec 9, 3:40 PM check",
+  "date": "2026-12-10",
+  "label": "Dec 10, 3:40 PM check",
   "plays": [],
   "open": [],
   "recent": [
