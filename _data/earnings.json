@@ -1,6 +1,6 @@
 {
- "built": "2026-12-10 08:23",
- "asof": "Dec 09 2026",
+ "built": "2026-12-10 17:13",
+ "asof": "Dec 10 2026",
  "week": [
   {
    "sym": "AVGO",
@@ -268,6 +268,30 @@
  ],
  "recent": [
   {
+   "sym": "ADBE",
+   "date": "Dec 10 2026",
+   "iso": "2026-12-10",
+   "timing": "after the close",
+   "move": "-2.0%",
+   "x": 0.5,
+   "up": false,
+   "n1": null,
+   "n5": null,
+   "cont": false
+  },
+  {
+   "sym": "AVGO",
+   "date": "Dec 10 2026",
+   "iso": "2026-12-10",
+   "timing": "after the close",
+   "move": "+2.0%",
+   "x": 0.3,
+   "up": true,
+   "n1": null,
+   "n5": null,
+   "cont": false
+  },
+  {
    "sym": "CRM",
    "date": "Dec 03 2026",
    "iso": "2026-12-03",
@@ -276,7 +300,7 @@
    "x": 1.2,
    "up": false,
    "n1": "-1.4%",
-   "n5": null,
+   "n5": "-7.4%",
    "cont": false
   },
   {
@@ -385,30 +409,6 @@
    "up": false,
    "n1": "+7.3%",
    "n5": "+2.8%",
-   "cont": false
-  },
-  {
-   "sym": "AMZN",
-   "date": "Oct 30 2026",
-   "iso": "2026-10-30",
-   "timing": "after the close",
-   "move": "-1.4%",
-   "x": 0.5,
-   "up": false,
-   "n1": "+2.2%",
-   "n5": "+7.9%",
-   "cont": false
-  },
-  {
-   "sym": "COIN",
-   "date": "Oct 30 2026",
-   "iso": "2026-10-30",
-   "timing": "after the close",
-   "move": "-10.6%",
-   "x": 1.9,
-   "up": false,
-   "n1": "-4.0%",
-   "n5": "-6.1%",
    "cont": false
   }
  ],
@@ -524,6 +524,17 @@
    "worst": "-16.8%",
    "history": [
     {
+     "date": "Dec 10 2026",
+     "iso": "2026-12-10",
+     "timing": "after the close",
+     "move": "-2.0%",
+     "x": 0.5,
+     "up": false,
+     "n1": null,
+     "n5": null,
+     "cont": false
+    },
+    {
      "date": "Sep 11 2026",
      "iso": "2026-09-11",
      "timing": "after the close",
@@ -598,17 +609,6 @@
      "up": false,
      "n1": "+4.5%",
      "n5": "+3.1%",
-     "cont": false
-    },
-    {
-     "date": "Dec 12 2024",
-     "iso": "2024-12-12",
-     "timing": "after the close",
-     "move": "-13.7%",
-     "x": 6.2,
-     "up": false,
-     "n1": "-1.9%",
-     "n5": "-7.8%",
      "cont": false
     }
    ],
@@ -830,6 +830,17 @@
    "worst": "-12.6%",
    "history": [
     {
+     "date": "Dec 10 2026",
+     "iso": "2026-12-10",
+     "timing": "after the close",
+     "move": "+2.0%",
+     "x": 0.3,
+     "up": true,
+     "n1": null,
+     "n5": null,
+     "cont": false
+    },
+    {
      "date": "Sep 03 2026",
      "iso": "2026-09-03",
      "timing": "after the close",
@@ -905,17 +916,6 @@
      "n1": "-5.4%",
      "n5": "+0.3%",
      "cont": false
-    },
-    {
-     "date": "Dec 13 2024",
-     "iso": "2024-12-13",
-     "timing": "after the close",
-     "move": "+24.4%",
-     "x": 7.0,
-     "up": true,
-     "n1": "+11.2%",
-     "n5": "-1.8%",
-     "cont": true
     }
    ],
    "next": "Thu Dec 10",
@@ -1245,7 +1245,7 @@
      "x": 1.2,
      "up": false,
      "n1": "-1.4%",
-     "n5": null,
+     "n5": "-7.4%",
      "cont": false
     },
     {
