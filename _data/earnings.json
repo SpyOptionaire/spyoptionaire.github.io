@@ -1,6 +1,6 @@
 {
- "built": "2026-12-11 08:23",
- "asof": "Dec 10 2026",
+ "built": "2026-12-11 17:13",
+ "asof": "Dec 11 2026",
  "week": [
   {
    "sym": "MU",
@@ -250,6 +250,18 @@
  ],
  "recent": [
   {
+   "sym": "COST",
+   "date": "Dec 11 2026",
+   "iso": "2026-12-11",
+   "timing": "after the close",
+   "move": "-1.6%",
+   "x": 0.9,
+   "up": false,
+   "n1": null,
+   "n5": null,
+   "cont": false
+  },
+  {
    "sym": "ADBE",
    "date": "Dec 10 2026",
    "iso": "2026-12-10",
@@ -257,7 +269,7 @@
    "move": "-2.0%",
    "x": 0.5,
    "up": false,
-   "n1": null,
+   "n1": "+1.9%",
    "n5": null,
    "cont": false
   },
@@ -269,7 +281,7 @@
    "move": "+2.0%",
    "x": 0.3,
    "up": true,
-   "n1": null,
+   "n1": "+8.7%",
    "n5": null,
    "cont": false
   },
@@ -379,18 +391,6 @@
    "up": false,
    "n1": "-2.1%",
    "n5": "-3.8%",
-   "cont": false
-  },
-  {
-   "sym": "SHOP",
-   "date": "Nov 03 2026",
-   "iso": "2026-11-03",
-   "timing": "before the open",
-   "move": "-8.7%",
-   "x": 1.7,
-   "up": false,
-   "n1": "+7.3%",
-   "n5": "+2.8%",
    "cont": false
   }
  ],
@@ -512,7 +512,7 @@
      "move": "-2.0%",
      "x": 0.5,
      "up": false,
-     "n1": null,
+     "n1": "+1.9%",
      "n5": null,
      "cont": false
     },
@@ -818,7 +818,7 @@
      "move": "+2.0%",
      "x": 0.3,
      "up": true,
-     "n1": null,
+     "n1": "+8.7%",
      "n5": null,
      "cont": false
     },
@@ -1112,11 +1112,22 @@
   {
    "sym": "COST",
    "name": "Costco",
-   "usual": "2.9%",
-   "up8": "4 of 8",
+   "usual": "2.3%",
+   "up8": "3 of 8",
    "best": "+6.6%",
    "worst": "-8.6%",
    "history": [
+    {
+     "date": "Dec 11 2026",
+     "iso": "2026-12-11",
+     "timing": "after the close",
+     "move": "-1.6%",
+     "x": 0.9,
+     "up": false,
+     "n1": null,
+     "n5": null,
+     "cont": false
+    },
     {
      "date": "Sep 25 2026",
      "iso": "2026-09-25",
@@ -1192,17 +1203,6 @@
      "up": false,
      "n1": "-3.1%",
      "n5": "-6.3%",
-     "cont": false
-    },
-    {
-     "date": "Dec 13 2024",
-     "iso": "2024-12-13",
-     "timing": "after the close",
-     "move": "+0.1%",
-     "x": 0.1,
-     "up": true,
-     "n1": "+0.4%",
-     "n5": "-3.6%",
      "cont": false
     }
    ],
