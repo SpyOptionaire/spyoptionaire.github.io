@@ -1,5 +1,5 @@
 {
- "built": "2026-12-10",
+ "built": "2026-12-11",
  "record": {
   "period": "Apr 2023 - Nov 2026",
   "sample": "about 81% of the signal days (a fair random sample; the download stopped at its cost cap)",
@@ -91,31 +91,15 @@
   }
  },
  "today": {
-  "date": "2026-12-10",
-  "label": "Dec 10, 3:40 PM check",
-  "week_end": false,
+  "date": "2026-12-11",
+  "label": "Dec 11, 3:40 PM check",
+  "week_end": true,
   "counts": {
-   "trend": 1,
+   "trend": 0,
    "breakout": 0,
    "dip": 0
   },
-  "plays": [
-   {
-    "type": "trend",
-    "ticker": "TLT",
-    "price": 81.44,
-    "reason": "TLT: its short-term trend just turned up today.",
-    "contract": "Call at the money (about $81), the nearest expiry (within a week).",
-    "etf": true,
-    "option": null,
-    "option_contract": null,
-    "option_cost": null,
-    "option_bid": null,
-    "option_spread_pct": null,
-    "option_at": null,
-    "why": "Its short-term trend just turned up today."
-   }
-  ]
+  "plays": []
  },
  "recent": {
   "trend": [
@@ -316,6 +300,14 @@
   ],
   "dip": [
    {
+    "date": "2026-12-09",
+    "ticker": "IWM",
+    "entry_price": 269.46,
+    "next_day_move_pct": -1.98,
+    "best_move_pct": 0.39,
+    "result": "down"
+   },
+   {
     "date": "2026-11-20",
     "ticker": "IWM",
     "entry_price": 256.61,
@@ -401,14 +393,6 @@
     "entry_price": 277.89,
     "next_day_move_pct": 0.41,
     "best_move_pct": 0.98,
-    "result": "up"
-   },
-   {
-    "date": "2026-09-16",
-    "ticker": "IWM",
-    "entry_price": 283.92,
-    "next_day_move_pct": 0.53,
-    "best_move_pct": 1.54,
     "result": "up"
    }
   ]
@@ -713,8 +697,8 @@
   ]
  },
  "longer": {
-  "date": "2026-12-10",
-  "label": "Dec 10, 3:40 PM check",
+  "date": "2026-12-11",
+  "label": "Dec 11, 3:40 PM check",
   "plays": [],
   "open": [],
   "recent": [
