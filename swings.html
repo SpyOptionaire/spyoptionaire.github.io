@@ -86,7 +86,6 @@ permalink: /swings/
       <p class="pt"><b>{{ x.ticker }} call</b> <span class="muted">possible call play</span></p>
       <table class="lad"><tbody>
         <tr><td>Stock</td><td>{{ x.price }}</td></tr>
-        <tr><td>Why it showed up</td><td>{{ x.why }}</td></tr>
         <tr><td>Option{% if x.option_contract %} <i>{{ x.ticker }} {{ x.option_contract }}</i>{% endif %}</td><td>{% if x.option %}<b>{{ x.option }}</b>{% if x.option_cost %} <span class="muted">(${{ x.option_cost }} a contract, ask at {{ x.option_at }})</span>{% endif %}{% else %}{{ x.contract }}{% endif %}</td></tr>
         {% assign lev = O.fear.lev_map[x.ticker] %}<tr><td>Stock / ETF play</td><td>{{ x.ticker }} shares{% if lev %} (or {{ lev }}, the 3x ETF){% endif %}, in near the close, out the next day</td></tr>
       </tbody></table>
@@ -140,7 +139,6 @@ permalink: /swings/
       <p class="pt"><b>{{ x.ticker }} call</b> <span class="tag best">{{ x.label }}</span> <span class="muted">possible call play, held up to about a month</span></p>
       <table class="lad"><tbody>
         <tr><td>Stock</td><td>{{ x.price }}</td></tr>
-        <tr><td>Why it showed up</td><td>{{ x.why }}</td></tr>
         <tr><td>Option{% if x.option_contract %} <i>{{ x.ticker }} {{ x.option_contract }}</i>{% endif %}</td><td>{% if x.option %}<b>{{ x.option }}</b> <span class="muted">(${{ x.option_cost }} a contract, ask at {{ x.option_at }})</span>{% else %}Call at the money, about 30 days to expiry{% endif %}</td></tr>
         <tr><td>Hold</td><td>Up to about a month. Its progress shows below every day.</td></tr>
       </tbody></table>
