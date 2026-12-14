@@ -1,437 +1,55 @@
 {
- "built": "2026-12-08",
- "built_et": "2026-12-08 17:10",
- "session": "2026-12-09",
- "preview": true,
- "from_close": "2026-12-08",
- "note": "Preview for Wed Dec 9, built from the Tue Dec 8 close. Open interest refreshes before the open and the morning update replaces this.",
+ "built": "2026-12-14",
+ "built_et": "2026-12-14 08:20",
+ "session": "2026-12-14",
+ "preview": false,
+ "from_close": "2026-12-11",
+ "note": "",
  "tickers": [
   {
    "sym": "SPY",
    "name": "S&P 500 ETF",
-   "last": 724.36,
-   "asof": "2026-12-08",
-   "expiry": "2026-12-09",
+   "last": 705.29,
+   "asof": "2026-12-11",
+   "expiry": "2026-12-14",
    "days": 1,
-   "move": 7.29,
-   "move_pct": 1.0,
-   "box_half": 9.11,
-   "box_pct": 1.26,
-   "close_lo": 717.07,
-   "close_hi": 731.65,
+   "move": 5.84,
+   "move_pct": 0.8,
+   "box_half": 7.31,
+   "box_pct": 1.04,
+   "close_lo": 699.44,
+   "close_hi": 711.13,
    "zone": "FAST",
-   "line": 736.02,
-   "line_pct": 1.61,
-   "zone_text": "FAST day: price is under the volatility line (736.02). Expect bigger, faster swings than usual (fast days have averaged about a 1.22% range vs 0.67% on calm days). Give levels more room; the box edges are more reachable today.",
-   "rich_label": "OPTIONS FAIR",
-   "rich_text": "Options are priced about in line with recent moves (1.2x). The box is a fair guide to the day.",
-   "ceiling": 750.0,
-   "ceiling_pct": "+3.5%",
-   "floor": 715.0,
-   "floor_pct": "-1.3%",
+   "line": 717.9,
+   "line_pct": 1.79,
+   "zone_text": "FAST day: price is under the volatility line (717.9). Expect bigger, faster swings than usual (fast days have averaged about a 1.22% range vs 0.67% on calm days). Give levels more room; the box edges are more reachable today.",
+   "rich_label": "OPTIONS CHEAP",
+   "rich_text": "Options are priced cheap: only 1.0x what price has actually been moving. Expect the day to use more of the box.",
+   "ceiling": 710.0,
+   "ceiling_pct": "+0.7%",
+   "floor": 700.0,
+   "floor_pct": "-0.8%",
    "week_risk": "HIGH: this week's options cost more than next month's, so traders expect a bigger move soon. Expect a bigger-than-usual week. This sizes the week, it does not pick a direction.",
    "details": [
-    "30-day implied volatility 17.8%",
-    "1.74 puts open per call",
-    "downside puts 4.5 vol points over at-the-money"
+    "30-day implied volatility 19.2%",
+    "1.60 puts open per call",
+    "downside puts 3.5 vol points over at-the-money"
    ],
    "zone_avg_below": 1.22,
    "zone_avg_above": 0.67,
    "odds": {
-    "expiry": "Wed Dec 9",
+    "expiry": "Mon Dec 14",
     "rows": [
      {
-      "level": "735",
+      "level": "715",
       "side": "rs",
       "finish": "above 9%",
       "touch": "18%",
       "w": 9,
       "tw": 18
-     },
-     {
-      "level": "730",
-      "side": "rs",
-      "finish": "above 25%",
-      "touch": "40%",
-      "w": 25,
-      "tw": 40
-     },
-     {
-      "level": "725",
-      "side": "rs",
-      "finish": "above 49%",
-      "touch": "64%",
-      "w": 49,
-      "tw": 64
-     },
-     {
-      "level": "720",
-      "side": "rd",
-      "finish": "below 31%",
-      "touch": "46%",
-      "w": 31,
-      "tw": 46
-     },
-     {
-      "level": "715",
-      "side": "rd",
-      "finish": "below 17%",
-      "touch": "32%",
-      "w": 17,
-      "tw": 32
      },
      {
       "level": "710",
-      "side": "rd",
-      "finish": "below 8%",
-      "touch": "16%",
-      "w": 8,
-      "tw": 16
-     },
-     {
-      "level": "705",
-      "side": "rd",
-      "finish": "below 4%",
-      "touch": "7%",
-      "w": 4,
-      "tw": 7
-     }
-    ]
-   }
-  },
-  {
-   "sym": "SPX",
-   "name": "S&P 500 index",
-   "last": 7257.08,
-   "asof": "2026-12-08",
-   "expiry": "2026-12-09",
-   "days": 1,
-   "move": 70.75,
-   "move_pct": 1.0,
-   "box_half": 88.44,
-   "box_pct": 1.22,
-   "close_lo": 7186.33,
-   "close_hi": 7327.83,
-   "zone": "FAST",
-   "line": 7308.18,
-   "line_pct": 0.7,
-   "zone_text": "FAST day: price is under the volatility line (7308.18). Expect bigger, faster swings than usual. Give levels more room; the box edges are more reachable today.",
-   "rich_label": "OPTIONS FAIR",
-   "rich_text": "Options are priced about in line with recent moves (1.2x). The box is a fair guide to the day.",
-   "ceiling": 7400.0,
-   "ceiling_pct": "+2.0%",
-   "floor": 7250.0,
-   "floor_pct": "-0.1%",
-   "week_risk": "HIGH: this week's options cost more than next month's, so traders expect a bigger move soon. Expect a bigger-than-usual week. This sizes the week, it does not pick a direction.",
-   "details": [
-    "30-day implied volatility 17.7%",
-    "1.67 puts open per call",
-    "downside puts 4.1 vol points over at-the-money"
-   ],
-   "odds": {
-    "expiry": "Wed Dec 9",
-    "rows": [
-     {
-      "level": "7350",
-      "side": "rs",
-      "finish": "above 10%",
-      "touch": "20%",
-      "w": 10,
-      "tw": 20
-     },
-     {
-      "level": "7300",
-      "side": "rs",
-      "finish": "above 28%",
-      "touch": "43%",
-      "w": 28,
-      "tw": 43
-     },
-     {
-      "level": "7250",
-      "side": "rd",
-      "finish": "below 48%",
-      "touch": "63%",
-      "w": 48,
-      "tw": 63
-     },
-     {
-      "level": "7200",
-      "side": "rd",
-      "finish": "below 28%",
-      "touch": "43%",
-      "w": 28,
-      "tw": 43
-     },
-     {
-      "level": "7150",
-      "side": "rd",
-      "finish": "below 15%",
-      "touch": "30%",
-      "w": 15,
-      "tw": 30
-     },
-     {
-      "level": "7100",
-      "side": "rd",
-      "finish": "below 6%",
-      "touch": "13%",
-      "w": 6,
-      "tw": 13
-     }
-    ]
-   }
-  },
-  {
-   "sym": "QQQ",
-   "name": "Nasdaq 100 ETF",
-   "last": 649.69,
-   "asof": "2026-12-08",
-   "expiry": "2026-12-09",
-   "days": 1,
-   "move": 9.96,
-   "move_pct": 1.5,
-   "box_half": 12.46,
-   "box_pct": 1.92,
-   "close_lo": 639.73,
-   "close_hi": 659.66,
-   "zone": "FAST",
-   "line": 669.33,
-   "line_pct": 3.02,
-   "zone_text": "FAST day: price is under the volatility line (669.33). Expect bigger, faster swings than usual (fast days have averaged about a 1.85% range vs 1.25% on calm days). Give levels more room; the box edges are more reachable today.",
-   "rich_label": "OPTIONS CHEAP",
-   "rich_text": "Options are priced cheap: only 1.0x what price has actually been moving. Expect the day to use more of the box.",
-   "ceiling": 680.0,
-   "ceiling_pct": "+4.7%",
-   "floor": 645.0,
-   "floor_pct": "-0.7%",
-   "week_risk": "HIGH: this week's options cost more than next month's, so traders expect a bigger move soon. Expect a bigger-than-usual week. This sizes the week, it does not pick a direction.",
-   "details": [
-    "30-day implied volatility 27.0%",
-    "1.89 puts open per call",
-    "downside puts 4.8 vol points over at-the-money"
-   ],
-   "zone_avg_below": 1.85,
-   "zone_avg_above": 1.25,
-   "odds": {
-    "expiry": "Wed Dec 9",
-    "rows": [
-     {
-      "level": "670",
-      "side": "rs",
-      "finish": "above 3%",
-      "touch": "5%",
-      "w": 3,
-      "tw": 5
-     },
-     {
-      "level": "665",
-      "side": "rs",
-      "finish": "above 8%",
-      "touch": "16%",
-      "w": 8,
-      "tw": 16
-     },
-     {
-      "level": "660",
-      "side": "rs",
-      "finish": "above 19%",
-      "touch": "34%",
-      "w": 19,
-      "tw": 34
-     },
-     {
-      "level": "655",
-      "side": "rs",
-      "finish": "above 36%",
-      "touch": "51%",
-      "w": 36,
-      "tw": 51
-     },
-     {
-      "level": "650",
-      "side": "rs",
-      "finish": "above 53%",
-      "touch": "68%",
-      "w": 53,
-      "tw": 68
-     },
-     {
-      "level": "645",
-      "side": "rd",
-      "finish": "below 32%",
-      "touch": "47%",
-      "w": 32,
-      "tw": 47
-     },
-     {
-      "level": "640",
-      "side": "rd",
-      "finish": "below 24%",
-      "touch": "39%",
-      "w": 24,
-      "tw": 39
-     },
-     {
-      "level": "635",
-      "side": "rd",
-      "finish": "below 14%",
-      "touch": "28%",
-      "w": 14,
-      "tw": 28
-     },
-     {
-      "level": "630",
-      "side": "rd",
-      "finish": "below 8%",
-      "touch": "16%",
-      "w": 8,
-      "tw": 16
-     }
-    ]
-   }
-  },
-  {
-   "sym": "IWM",
-   "name": "Russell 2000 ETF",
-   "last": 270.49,
-   "asof": "2026-12-08",
-   "expiry": "2026-12-09",
-   "days": 1,
-   "move": 3.51,
-   "move_pct": 1.3,
-   "box_half": 4.39,
-   "box_pct": 1.62,
-   "close_lo": 266.97,
-   "close_hi": 274.0,
-   "zone": "FAST",
-   "line": 282.51,
-   "line_pct": 4.44,
-   "zone_text": "FAST day: price is under the volatility line (282.51). Expect bigger, faster swings than usual. Give levels more room; the box edges are more reachable today.",
-   "rich_label": "OPTIONS RICH",
-   "rich_text": "Options are priced rich: 1.5x what price has actually been moving. Expect a smaller day than the box.",
-   "ceiling": 275.0,
-   "ceiling_pct": "+1.7%",
-   "floor": 270.0,
-   "floor_pct": "-0.2%",
-   "week_risk": "HIGH: this week's options cost more than next month's, so traders expect a bigger move soon. Expect a bigger-than-usual week. This sizes the week, it does not pick a direction.",
-   "details": [
-    "30-day implied volatility 20.9%",
-    "2.29 puts open per call",
-    "downside puts 3.9 vol points over at-the-money"
-   ],
-   "odds": {
-    "expiry": "Wed Dec 9",
-    "rows": [
-     {
-      "level": "278",
-      "side": "rs",
-      "finish": "above 3%",
-      "touch": "5%",
-      "w": 3,
-      "tw": 5
-     },
-     {
-      "level": "276",
-      "side": "rs",
-      "finish": "above 9%",
-      "touch": "18%",
-      "w": 9,
-      "tw": 18
-     },
-     {
-      "level": "274",
-      "side": "rs",
-      "finish": "above 20%",
-      "touch": "36%",
-      "w": 20,
-      "tw": 36
-     },
-     {
-      "level": "272",
-      "side": "rs",
-      "finish": "above 39%",
-      "touch": "54%",
-      "w": 39,
-      "tw": 54
-     },
-     {
-      "level": "270",
-      "side": "rd",
-      "finish": "below 43%",
-      "touch": "58%",
-      "w": 43,
-      "tw": 58
-     },
-     {
-      "level": "268",
-      "side": "rd",
-      "finish": "below 26%",
-      "touch": "41%",
-      "w": 26,
-      "tw": 41
-     },
-     {
-      "level": "266",
-      "side": "rd",
-      "finish": "below 15%",
-      "touch": "29%",
-      "w": 15,
-      "tw": 29
-     },
-     {
-      "level": "264",
-      "side": "rd",
-      "finish": "below 7%",
-      "touch": "15%",
-      "w": 7,
-      "tw": 15
-     },
-     {
-      "level": "262",
-      "side": "rd",
-      "finish": "below 4%",
-      "touch": "8%",
-      "w": 4,
-      "tw": 8
-     }
-    ]
-   }
-  },
-  {
-   "sym": "SMH",
-   "name": "Semiconductor ETF",
-   "last": 422.91,
-   "asof": "2026-12-08",
-   "expiry": "2026-12-09",
-   "days": 1,
-   "move": 16.35,
-   "move_pct": 3.9,
-   "box_half": 20.44,
-   "box_pct": 4.83,
-   "close_lo": 406.56,
-   "close_hi": 439.26,
-   "zone": "FAST",
-   "line": 457.47,
-   "line_pct": 8.17,
-   "zone_text": "FAST day: price is under the volatility line (457.47). Expect bigger, faster swings than usual. Give levels more room; the box edges are more reachable today.",
-   "rich_label": "OPTIONS CHEAP",
-   "rich_text": "Options are priced cheap: only 0.8x what price has actually been moving. Expect the day to use more of the box.",
-   "ceiling": 450.0,
-   "ceiling_pct": "+6.4%",
-   "floor": 420.0,
-   "floor_pct": "-0.7%",
-   "week_risk": null,
-   "details": [
-    "30-day implied volatility 54.2%",
-    "1.85 puts open per call",
-    "downside puts 6.1 vol points over at-the-money"
-   ],
-   "odds": {
-    "expiry": "Wed Dec 9",
-    "rows": [
-     {
-      "level": "432.5",
       "side": "rs",
       "finish": "above 31%",
       "touch": "46%",
@@ -439,550 +57,7 @@
       "tw": 46
      },
      {
-      "level": "430",
-      "side": "rs",
-      "finish": "above 32%",
-      "touch": "47%",
-      "w": 32,
-      "tw": 47
-     },
-     {
-      "level": "427.5",
-      "side": "rs",
-      "finish": "above 38%",
-      "touch": "53%",
-      "w": 38,
-      "tw": 53
-     },
-     {
-      "level": "425",
-      "side": "rs",
-      "finish": "above 42%",
-      "touch": "57%",
-      "w": 42,
-      "tw": 57
-     },
-     {
-      "level": "422.5",
-      "side": "rd",
-      "finish": "below 58%",
-      "touch": "73%",
-      "w": 58,
-      "tw": 73
-     },
-     {
-      "level": "420",
-      "side": "rd",
-      "finish": "below 45%",
-      "touch": "60%",
-      "w": 45,
-      "tw": 60
-     },
-     {
-      "level": "417.5",
-      "side": "rd",
-      "finish": "below 32%",
-      "touch": "47%",
-      "w": 32,
-      "tw": 47
-     },
-     {
-      "level": "412.5",
-      "side": "rd",
-      "finish": "below 30%",
-      "touch": "45%",
-      "w": 30,
-      "tw": 45
-     }
-    ]
-   }
-  },
-  {
-   "sym": "GLD",
-   "name": "Gold ETF",
-   "last": 344.61,
-   "asof": "2026-12-08",
-   "expiry": "2026-12-09",
-   "days": 1,
-   "move": 5.29,
-   "move_pct": 1.5,
-   "box_half": 6.62,
-   "box_pct": 1.92,
-   "close_lo": 339.31,
-   "close_hi": 349.9,
-   "zone": "CALM",
-   "line": 340.56,
-   "line_pct": -1.18,
-   "zone_text": "CALM day: price is over the volatility line (340.56). Days here tend to run smaller and steadier. Levels tend to hold better and the box edges are less likely to be reached.",
-   "rich_label": "OPTIONS FAIR",
-   "rich_text": "Options are priced about in line with recent moves (1.2x). The box is a fair guide to the day.",
-   "ceiling": 350.0,
-   "ceiling_pct": "+1.6%",
-   "floor": 340.0,
-   "floor_pct": "-1.3%",
-   "week_risk": null,
-   "details": [
-    "30-day implied volatility 26.8%",
-    "0.89 puts open per call",
-    "downside puts 0.9 vol points over at-the-money"
-   ],
-   "odds": {
-    "expiry": "Wed Dec 9",
-    "rows": [
-     {
-      "level": "352",
-      "side": "rs",
-      "finish": "above 12%",
-      "touch": "25%",
-      "w": 12,
-      "tw": 25
-     },
-     {
-      "level": "350",
-      "side": "rs",
-      "finish": "above 20%",
-      "touch": "35%",
-      "w": 20,
-      "tw": 35
-     },
-     {
-      "level": "348",
-      "side": "rs",
-      "finish": "above 30%",
-      "touch": "45%",
-      "w": 30,
-      "tw": 45
-     },
-     {
-      "level": "346",
-      "side": "rs",
-      "finish": "above 42%",
-      "touch": "57%",
-      "w": 42,
-      "tw": 57
-     },
-     {
-      "level": "344",
-      "side": "rd",
-      "finish": "below 45%",
-      "touch": "60%",
-      "w": 45,
-      "tw": 60
-     },
-     {
-      "level": "342",
-      "side": "rd",
-      "finish": "below 33%",
-      "touch": "48%",
-      "w": 33,
-      "tw": 48
-     },
-     {
-      "level": "340",
-      "side": "rd",
-      "finish": "below 24%",
-      "touch": "38%",
-      "w": 24,
-      "tw": 38
-     },
-     {
-      "level": "338",
-      "side": "rd",
-      "finish": "below 16%",
-      "touch": "31%",
-      "w": 16,
-      "tw": 31
-     },
-     {
-      "level": "336",
-      "side": "rd",
-      "finish": "below 11%",
-      "touch": "22%",
-      "w": 11,
-      "tw": 22
-     }
-    ]
-   }
-  },
-  {
-   "sym": "NVDA",
-   "name": "Nvidia",
-   "last": 129.86,
-   "asof": "2026-12-08",
-   "expiry": "2026-12-09",
-   "days": 1,
-   "move": 5.54,
-   "move_pct": 4.3,
-   "box_half": 6.92,
-   "box_pct": 5.33,
-   "close_lo": 124.33,
-   "close_hi": 135.4,
-   "zone": "FAST",
-   "line": 133.0,
-   "line_pct": 2.42,
-   "zone_text": "FAST day: price is under the volatility line (133.0). Expect bigger, faster swings than usual. Give levels more room; the box edges are more reachable today.",
-   "rich_label": "OPTIONS FAIR",
-   "rich_text": "Options are priced about in line with recent moves (1.2x). The box is a fair guide to the day.",
-   "ceiling": 130.0,
-   "ceiling_pct": "+0.1%",
-   "floor": 120.0,
-   "floor_pct": "-7.6%",
-   "week_risk": null,
-   "details": [
-    "30-day implied volatility 68.1%",
-    "1.13 puts open per call",
-    "downside puts 5.1 vol points over at-the-money"
-   ],
-   "odds": {
-    "expiry": "Wed Dec 9",
-    "rows": [
-     {
-      "level": "134",
-      "side": "rs",
-      "finish": "above 27%",
-      "touch": "42%",
-      "w": 27,
-      "tw": 42
-     },
-     {
-      "level": "133",
-      "side": "rs",
-      "finish": "above 32%",
-      "touch": "47%",
-      "w": 32,
-      "tw": 47
-     },
-     {
-      "level": "132",
-      "side": "rs",
-      "finish": "above 37%",
-      "touch": "52%",
-      "w": 37,
-      "tw": 52
-     },
-     {
-      "level": "131",
-      "side": "rs",
-      "finish": "above 47%",
-      "touch": "62%",
-      "w": 47,
-      "tw": 62
-     },
-     {
-      "level": "130",
-      "side": "rs",
-      "finish": "above 53%",
-      "touch": "68%",
-      "w": 53,
-      "tw": 68
-     },
-     {
-      "level": "129",
-      "side": "rd",
-      "finish": "below 43%",
-      "touch": "58%",
-      "w": 43,
-      "tw": 58
-     },
-     {
-      "level": "128",
-      "side": "rd",
-      "finish": "below 36%",
-      "touch": "50%",
-      "w": 36,
-      "tw": 50
-     },
-     {
-      "level": "127",
-      "side": "rd",
-      "finish": "below 31%",
-      "touch": "46%",
-      "w": 31,
-      "tw": 46
-     },
-     {
-      "level": "126",
-      "side": "rd",
-      "finish": "below 28%",
-      "touch": "43%",
-      "w": 28,
-      "tw": 43
-     }
-    ]
-   }
-  },
-  {
-   "sym": "AAPL",
-   "name": "Apple",
-   "last": 354.05,
-   "asof": "2026-12-08",
-   "expiry": "2026-12-09",
-   "days": 1,
-   "move": 4.0,
-   "move_pct": 1.1,
-   "box_half": 5.0,
-   "box_pct": 1.41,
-   "close_lo": 350.05,
-   "close_hi": 358.05,
-   "zone": "CALM",
-   "line": 344.57,
-   "line_pct": -2.68,
-   "zone_text": "CALM day: price is over the volatility line (344.57). Days here tend to run smaller and steadier. Levels tend to hold better and the box edges are less likely to be reached.",
-   "rich_label": "OPTIONS FAIR",
-   "rich_text": "Options are priced about in line with recent moves (1.4x). The box is a fair guide to the day.",
-   "ceiling": 360.0,
-   "ceiling_pct": "+1.7%",
-   "floor": 350.0,
-   "floor_pct": "-1.1%",
-   "week_risk": null,
-   "details": [
-    "30-day implied volatility 22.9%",
-    "0.74 puts open per call",
-    "downside puts 3.6 vol points over at-the-money"
-   ],
-   "odds": {
-    "expiry": "Wed Dec 9",
-    "rows": [
-     {
-      "level": "362.5",
-      "side": "rs",
-      "finish": "above 4%",
-      "touch": "8%",
-      "w": 4,
-      "tw": 8
-     },
-     {
-      "level": "360",
-      "side": "rs",
-      "finish": "above 9%",
-      "touch": "18%",
-      "w": 9,
-      "tw": 18
-     },
-     {
-      "level": "357.5",
-      "side": "rs",
-      "finish": "above 25%",
-      "touch": "40%",
-      "w": 25,
-      "tw": 40
-     },
-     {
-      "level": "355",
-      "side": "rs",
-      "finish": "above 48%",
-      "touch": "62%",
-      "w": 48,
-      "tw": 62
-     },
-     {
-      "level": "352.5",
-      "side": "rd",
-      "finish": "below 36%",
-      "touch": "51%",
-      "w": 36,
-      "tw": 51
-     },
-     {
-      "level": "350",
-      "side": "rd",
-      "finish": "below 23%",
-      "touch": "38%",
-      "w": 23,
-      "tw": 38
-     },
-     {
-      "level": "347.5",
-      "side": "rd",
-      "finish": "below 11%",
-      "touch": "23%",
-      "w": 11,
-      "tw": 23
-     },
-     {
-      "level": "345",
-      "side": "rd",
-      "finish": "below 5%",
-      "touch": "10%",
-      "w": 5,
-      "tw": 10
-     }
-    ]
-   }
-  },
-  {
-   "sym": "MSFT",
-   "name": "Microsoft",
-   "last": 476.88,
-   "asof": "2026-12-08",
-   "expiry": "2026-12-09",
-   "days": 1,
-   "move": 8.35,
-   "move_pct": 1.8,
-   "box_half": 10.44,
-   "box_pct": 2.19,
-   "close_lo": 468.53,
-   "close_hi": 485.23,
-   "zone": "CALM",
-   "line": 461.84,
-   "line_pct": -3.15,
-   "zone_text": "CALM day: price is over the volatility line (461.84). Days here tend to run smaller and steadier. Levels tend to hold better and the box edges are less likely to be reached.",
-   "rich_label": "OPTIONS CHEAP",
-   "rich_text": "Options are priced cheap: only 1.0x what price has actually been moving. Expect the day to use more of the box.",
-   "ceiling": 500.0,
-   "ceiling_pct": "+4.8%",
-   "floor": 475.0,
-   "floor_pct": "-0.4%",
-   "week_risk": null,
-   "details": [
-    "30-day implied volatility 35.2%",
-    "0.65 puts open per call",
-    "downside puts 1.7 vol points over at-the-money"
-   ],
-   "odds": {
-    "expiry": "Wed Dec 9",
-    "rows": [
-     {
-      "level": "487.5",
-      "side": "rs",
-      "finish": "above 16%",
-      "touch": "31%",
-      "w": 16,
-      "tw": 31
-     },
-     {
-      "level": "485",
-      "side": "rs",
-      "finish": "above 17%",
-      "touch": "32%",
-      "w": 17,
-      "tw": 32
-     },
-     {
-      "level": "482.5",
-      "side": "rs",
-      "finish": "above 20%",
-      "touch": "35%",
-      "w": 20,
-      "tw": 35
-     },
-     {
-      "level": "480",
-      "side": "rs",
-      "finish": "above 33%",
-      "touch": "48%",
-      "w": 33,
-      "tw": 48
-     },
-     {
-      "level": "477.5",
-      "side": "rs",
-      "finish": "above 49%",
-      "touch": "64%",
-      "w": 49,
-      "tw": 64
-     },
-     {
-      "level": "475",
-      "side": "rd",
-      "finish": "below 46%",
-      "touch": "61%",
-      "w": 46,
-      "tw": 61
-     },
-     {
-      "level": "472.5",
-      "side": "rd",
-      "finish": "below 34%",
-      "touch": "49%",
-      "w": 34,
-      "tw": 49
-     },
-     {
-      "level": "470",
-      "side": "rd",
-      "finish": "below 23%",
-      "touch": "38%",
-      "w": 23,
-      "tw": 38
-     }
-    ]
-   }
-  },
-  {
-   "sym": "GOOGL",
-   "name": "Alphabet",
-   "last": 284.55,
-   "asof": "2026-12-08",
-   "expiry": "2026-12-09",
-   "days": 1,
-   "move": 5.91,
-   "move_pct": 2.1,
-   "box_half": 7.39,
-   "box_pct": 2.6,
-   "close_lo": 278.63,
-   "close_hi": 290.46,
-   "zone": "CALM",
-   "line": 280.78,
-   "line_pct": -1.32,
-   "zone_text": "CALM day: price is over the volatility line (280.78). Days here tend to run smaller and steadier. Levels tend to hold better and the box edges are less likely to be reached.",
-   "rich_label": "OPTIONS CHEAP",
-   "rich_text": "Options are priced cheap: only 0.8x what price has actually been moving. Expect the day to use more of the box.",
-   "ceiling": 300.0,
-   "ceiling_pct": "+5.4%",
-   "floor": 280.0,
-   "floor_pct": "-1.6%",
-   "week_risk": null,
-   "details": [
-    "30-day implied volatility 37.9%",
-    "0.73 puts open per call",
-    "downside puts 1.6 vol points over at-the-money"
-   ],
-   "odds": {
-    "expiry": "Wed Dec 9",
-    "rows": [
-     {
-      "level": "295",
-      "side": "rs",
-      "finish": "above 7%",
-      "touch": "13%",
-      "w": 7,
-      "tw": 13
-     },
-     {
-      "level": "292.5",
-      "side": "rs",
-      "finish": "above 14%",
-      "touch": "28%",
-      "w": 14,
-      "tw": 28
-     },
-     {
-      "level": "290",
-      "side": "rs",
-      "finish": "above 22%",
-      "touch": "37%",
-      "w": 22,
-      "tw": 37
-     },
-     {
-      "level": "287.5",
-      "side": "rs",
-      "finish": "above 35%",
-      "touch": "50%",
-      "w": 35,
-      "tw": 50
-     },
-     {
-      "level": "285",
-      "side": "rs",
-      "finish": "above 51%",
-      "touch": "66%",
-      "w": 51,
-      "tw": 66
-     },
-     {
-      "level": "282.5",
+      "level": "705",
       "side": "rd",
       "finish": "below 39%",
       "touch": "54%",
@@ -990,863 +65,7 @@
       "tw": 54
      },
      {
-      "level": "280",
-      "side": "rd",
-      "finish": "below 27%",
-      "touch": "42%",
-      "w": 27,
-      "tw": 42
-     },
-     {
-      "level": "277.5",
-      "side": "rd",
-      "finish": "below 17%",
-      "touch": "32%",
-      "w": 17,
-      "tw": 32
-     },
-     {
-      "level": "275",
-      "side": "rd",
-      "finish": "below 11%",
-      "touch": "22%",
-      "w": 11,
-      "tw": 22
-     }
-    ]
-   }
-  },
-  {
-   "sym": "AMZN",
-   "name": "Amazon",
-   "last": 259.43,
-   "asof": "2026-12-08",
-   "expiry": "2026-12-09",
-   "days": 1,
-   "move": 4.79,
-   "move_pct": 1.8,
-   "box_half": 5.98,
-   "box_pct": 2.31,
-   "close_lo": 254.64,
-   "close_hi": 264.21,
-   "zone": "CALM",
-   "line": 247.96,
-   "line_pct": -4.42,
-   "zone_text": "CALM day: price is over the volatility line (247.96). Days here tend to run smaller and steadier. Levels tend to hold better and the box edges are less likely to be reached.",
-   "rich_label": "OPTIONS CHEAP",
-   "rich_text": "Options are priced cheap: only 1.1x what price has actually been moving. Expect the day to use more of the box.",
-   "ceiling": 260.0,
-   "ceiling_pct": "+0.2%",
-   "floor": 250.0,
-   "floor_pct": "-3.6%",
-   "week_risk": null,
-   "details": [
-    "30-day implied volatility 35.0%",
-    "0.54 puts open per call",
-    "downside puts 2.1 vol points over at-the-money"
-   ],
-   "odds": {
-    "expiry": "Wed Dec 9",
-    "rows": [
-     {
-      "level": "270",
-      "side": "rs",
-      "finish": "above 3%",
-      "touch": "6%",
-      "w": 3,
-      "tw": 6
-     },
-     {
-      "level": "267.5",
-      "side": "rs",
-      "finish": "above 8%",
-      "touch": "16%",
-      "w": 8,
-      "tw": 16
-     },
-     {
-      "level": "265",
-      "side": "rs",
-      "finish": "above 17%",
-      "touch": "32%",
-      "w": 17,
-      "tw": 32
-     },
-     {
-      "level": "262.5",
-      "side": "rs",
-      "finish": "above 31%",
-      "touch": "46%",
-      "w": 31,
-      "tw": 46
-     },
-     {
-      "level": "260",
-      "side": "rs",
-      "finish": "above 48%",
-      "touch": "63%",
-      "w": 48,
-      "tw": 63
-     },
-     {
-      "level": "257.5",
-      "side": "rd",
-      "finish": "below 37%",
-      "touch": "52%",
-      "w": 37,
-      "tw": 52
-     },
-     {
-      "level": "255",
-      "side": "rd",
-      "finish": "below 24%",
-      "touch": "39%",
-      "w": 24,
-      "tw": 39
-     },
-     {
-      "level": "252.5",
-      "side": "rd",
-      "finish": "below 13%",
-      "touch": "26%",
-      "w": 13,
-      "tw": 26
-     },
-     {
-      "level": "250",
-      "side": "rd",
-      "finish": "below 7%",
-      "touch": "13%",
-      "w": 7,
-      "tw": 13
-     }
-    ]
-   }
-  },
-  {
-   "sym": "META",
-   "name": "Meta",
-   "last": 660.62,
-   "asof": "2026-12-08",
-   "expiry": "2026-12-09",
-   "days": 1,
-   "move": 14.22,
-   "move_pct": 2.2,
-   "box_half": 17.78,
-   "box_pct": 2.69,
-   "close_lo": 646.39,
-   "close_hi": 674.84,
-   "zone": "CALM",
-   "line": 612.38,
-   "line_pct": -7.3,
-   "zone_text": "CALM day: price is over the volatility line (612.38). Days here tend to run smaller and steadier. Levels tend to hold better and the box edges are less likely to be reached.",
-   "rich_label": "OPTIONS FAIR",
-   "rich_text": "Options are priced about in line with recent moves (1.2x). The box is a fair guide to the day.",
-   "ceiling": 700.0,
-   "ceiling_pct": "+6.0%",
-   "floor": 650.0,
-   "floor_pct": "-1.6%",
-   "week_risk": null,
-   "details": [
-    "30-day implied volatility 41.3%",
-    "0.31 puts open per call",
-    "downside puts 1.7 vol points over at-the-money"
-   ],
-   "odds": {
-    "expiry": "Wed Dec 9",
-    "rows": [
-     {
-      "level": "680",
-      "side": "rs",
-      "finish": "above 13%",
-      "touch": "27%",
-      "w": 13,
-      "tw": 27
-     },
-     {
-      "level": "675",
-      "side": "rs",
-      "finish": "above 19%",
-      "touch": "34%",
-      "w": 19,
-      "tw": 34
-     },
-     {
-      "level": "670",
-      "side": "rs",
-      "finish": "above 31%",
-      "touch": "46%",
-      "w": 31,
-      "tw": 46
-     },
-     {
-      "level": "665",
-      "side": "rs",
-      "finish": "above 40%",
-      "touch": "55%",
-      "w": 40,
-      "tw": 55
-     },
-     {
-      "level": "660",
-      "side": "rd",
-      "finish": "below 47%",
-      "touch": "62%",
-      "w": 47,
-      "tw": 62
-     },
-     {
-      "level": "655",
-      "side": "rd",
-      "finish": "below 37%",
-      "touch": "52%",
-      "w": 37,
-      "tw": 52
-     },
-     {
-      "level": "650",
-      "side": "rd",
-      "finish": "below 27%",
-      "touch": "42%",
-      "w": 27,
-      "tw": 42
-     },
-     {
-      "level": "645",
-      "side": "rd",
-      "finish": "below 19%",
-      "touch": "34%",
-      "w": 19,
-      "tw": 34
-     },
-     {
-      "level": "640",
-      "side": "rd",
-      "finish": "below 12%",
-      "touch": "24%",
-      "w": 12,
-      "tw": 24
-     }
-    ]
-   }
-  },
-  {
-   "sym": "TSLA",
-   "name": "Tesla",
-   "last": 364.7,
-   "asof": "2026-12-08",
-   "expiry": "2026-12-09",
-   "days": 1,
-   "move": 9.07,
-   "move_pct": 2.5,
-   "box_half": 11.34,
-   "box_pct": 3.11,
-   "close_lo": 355.63,
-   "close_hi": 373.78,
-   "zone": "FAST",
-   "line": 370.07,
-   "line_pct": 1.47,
-   "zone_text": "FAST day: price is under the volatility line (370.07). Expect bigger, faster swings than usual. Give levels more room; the box edges are more reachable today.",
-   "rich_label": "OPTIONS CHEAP",
-   "rich_text": "Options are priced cheap: only 0.7x what price has actually been moving. Expect the day to use more of the box.",
-   "ceiling": 390.0,
-   "ceiling_pct": "+6.9%",
-   "floor": 360.0,
-   "floor_pct": "-1.3%",
-   "week_risk": null,
-   "details": [
-    "30-day implied volatility 49.1%",
-    "1.15 puts open per call",
-    "downside puts 2.4 vol points over at-the-money"
-   ],
-   "odds": {
-    "expiry": "Wed Dec 9",
-    "rows": [
-     {
-      "level": "375",
-      "side": "rs",
-      "finish": "above 15%",
-      "touch": "30%",
-      "w": 15,
-      "tw": 30
-     },
-     {
-      "level": "372.5",
-      "side": "rs",
-      "finish": "above 23%",
-      "touch": "38%",
-      "w": 23,
-      "tw": 38
-     },
-     {
-      "level": "370",
-      "side": "rs",
-      "finish": "above 33%",
-      "touch": "48%",
-      "w": 33,
-      "tw": 48
-     },
-     {
-      "level": "367.5",
-      "side": "rs",
-      "finish": "above 43%",
-      "touch": "58%",
-      "w": 43,
-      "tw": 58
-     },
-     {
-      "level": "365",
-      "side": "rs",
-      "finish": "above 54%",
-      "touch": "69%",
-      "w": 54,
-      "tw": 69
-     },
-     {
-      "level": "362.5",
-      "side": "rd",
-      "finish": "below 40%",
-      "touch": "55%",
-      "w": 40,
-      "tw": 55
-     },
-     {
-      "level": "360",
-      "side": "rd",
-      "finish": "below 34%",
-      "touch": "49%",
-      "w": 34,
-      "tw": 49
-     },
-     {
-      "level": "357.5",
-      "side": "rd",
-      "finish": "below 26%",
-      "touch": "41%",
-      "w": 26,
-      "tw": 41
-     },
-     {
-      "level": "355",
-      "side": "rd",
-      "finish": "below 19%",
-      "touch": "34%",
-      "w": 19,
-      "tw": 34
-     }
-    ]
-   }
-  },
-  {
-   "sym": "AMD",
-   "name": "AMD",
-   "last": 418.96,
-   "asof": "2026-12-08",
-   "expiry": "2026-12-09",
-   "days": 1,
-   "move": 17.68,
-   "move_pct": 4.2,
-   "box_half": 22.09,
-   "box_pct": 5.27,
-   "close_lo": 401.28,
-   "close_hi": 436.63,
-   "zone": "FAST",
-   "line": 444.67,
-   "line_pct": 6.14,
-   "zone_text": "FAST day: price is under the volatility line (444.67). Expect bigger, faster swings than usual. Give levels more room; the box edges are more reachable today.",
-   "rich_label": "OPTIONS CHEAP",
-   "rich_text": "Options are priced cheap: only 0.8x what price has actually been moving. Expect the day to use more of the box.",
-   "ceiling": 450.0,
-   "ceiling_pct": "+7.4%",
-   "floor": 400.0,
-   "floor_pct": "-4.5%",
-   "week_risk": null,
-   "details": [
-    "30-day implied volatility 73.0%",
-    "1.41 puts open per call",
-    "downside puts 4.6 vol points over at-the-money"
-   ],
-   "odds": {
-    "expiry": "Wed Dec 9",
-    "rows": [
-     {
-      "level": "430",
-      "side": "rs",
-      "finish": "above 29%",
-      "touch": "44%",
-      "w": 29,
-      "tw": 44
-     },
-     {
-      "level": "427.5",
-      "side": "rs",
-      "finish": "above 35%",
-      "touch": "50%",
-      "w": 35,
-      "tw": 50
-     },
-     {
-      "level": "422.5",
-      "side": "rs",
-      "finish": "above 42%",
-      "touch": "57%",
-      "w": 42,
-      "tw": 57
-     },
-     {
-      "level": "420",
-      "side": "rs",
-      "finish": "above 48%",
-      "touch": "63%",
-      "w": 48,
-      "tw": 63
-     },
-     {
-      "level": "417.5",
-      "side": "rd",
-      "finish": "below 45%",
-      "touch": "60%",
-      "w": 45,
-      "tw": 60
-     },
-     {
-      "level": "415",
-      "side": "rd",
-      "finish": "below 42%",
-      "touch": "57%",
-      "w": 42,
-      "tw": 57
-     },
-     {
-      "level": "412.5",
-      "side": "rd",
-      "finish": "below 38%",
-      "touch": "52%",
-      "w": 38,
-      "tw": 52
-     },
-     {
-      "level": "410",
-      "side": "rd",
-      "finish": "below 34%",
-      "touch": "48%",
-      "w": 34,
-      "tw": 48
-     }
-    ]
-   }
-  },
-  {
-   "sym": "COIN",
-   "name": "Coinbase",
-   "last": 98.67,
-   "asof": "2026-12-08",
-   "expiry": "2026-12-11",
-   "days": 3,
-   "move": 7.35,
-   "move_pct": 7.4,
-   "box_half": 5.3,
-   "box_pct": 5.38,
-   "close_lo": 91.32,
-   "close_hi": 106.02,
-   "zone": "CALM",
-   "line": 91.97,
-   "line_pct": -6.79,
-   "zone_text": "CALM day: price is over the volatility line (91.97). Days here tend to run smaller and steadier. Levels tend to hold better and the box edges are less likely to be reached.",
-   "rich_label": "OPTIONS CHEAP",
-   "rich_text": "Options are priced cheap: only 0.9x what price has actually been moving. Expect the day to use more of the box.",
-   "ceiling": 100.0,
-   "ceiling_pct": "+1.3%",
-   "floor": 90.0,
-   "floor_pct": "-8.8%",
-   "week_risk": null,
-   "details": [
-    "30-day implied volatility 81.5%",
-    "1.04 puts open per call",
-    "downside puts 6.1 vol points over at-the-money"
-   ],
-   "odds": {
-    "expiry": "Fri Dec 11",
-    "rows": [
-     {
-      "level": "103",
-      "side": "rs",
-      "finish": "above 32%",
-      "touch": "47%",
-      "w": 32,
-      "tw": 47
-     },
-     {
-      "level": "102",
-      "side": "rs",
-      "finish": "above 37%",
-      "touch": "52%",
-      "w": 37,
-      "tw": 52
-     },
-     {
-      "level": "101",
-      "side": "rs",
-      "finish": "above 39%",
-      "touch": "54%",
-      "w": 39,
-      "tw": 54
-     },
-     {
-      "level": "100",
-      "side": "rs",
-      "finish": "above 44%",
-      "touch": "59%",
-      "w": 44,
-      "tw": 59
-     },
-     {
-      "level": "99",
-      "side": "rs",
-      "finish": "above 50%",
-      "touch": "65%",
-      "w": 50,
-      "tw": 65
-     },
-     {
-      "level": "98",
-      "side": "rd",
-      "finish": "below 50%",
-      "touch": "65%",
-      "w": 50,
-      "tw": 65
-     },
-     {
-      "level": "97",
-      "side": "rd",
-      "finish": "below 43%",
-      "touch": "58%",
-      "w": 43,
-      "tw": 58
-     },
-     {
-      "level": "96",
-      "side": "rd",
-      "finish": "below 37%",
-      "touch": "52%",
-      "w": 37,
-      "tw": 52
-     },
-     {
-      "level": "95",
-      "side": "rd",
-      "finish": "below 33%",
-      "touch": "48%",
-      "w": 33,
-      "tw": 48
-     }
-    ]
-   }
-  },
-  {
-   "sym": "MSTR",
-   "name": "Strategy (MicroStrategy)",
-   "last": 64.4,
-   "asof": "2026-12-08",
-   "expiry": "2026-12-11",
-   "days": 3,
-   "move": 6.31,
-   "move_pct": 9.8,
-   "box_half": 4.56,
-   "box_pct": 7.08,
-   "close_lo": 58.09,
-   "close_hi": 70.72,
-   "zone": "FAST",
-   "line": 66.32,
-   "line_pct": 2.98,
-   "zone_text": "FAST day: price is under the volatility line (66.32). Expect bigger, faster swings than usual. Give levels more room; the box edges are more reachable today.",
-   "rich_label": "OPTIONS CHEAP",
-   "rich_text": "Options are priced cheap: only 0.9x what price has actually been moving. Expect the day to use more of the box.",
-   "ceiling": 69.0,
-   "ceiling_pct": "+7.1%",
-   "floor": 60.0,
-   "floor_pct": "-6.8%",
-   "week_risk": null,
-   "details": [
-    "30-day implied volatility 104.5%",
-    "1.19 puts open per call",
-    "downside puts 4.9 vol points over at-the-money"
-   ],
-   "odds": {
-    "expiry": "Fri Dec 11",
-    "rows": [
-     {
-      "level": "68",
-      "side": "rs",
-      "finish": "above 31%",
-      "touch": "46%",
-      "w": 31,
-      "tw": 46
-     },
-     {
-      "level": "67",
-      "side": "rs",
-      "finish": "above 37%",
-      "touch": "52%",
-      "w": 37,
-      "tw": 52
-     },
-     {
-      "level": "66",
-      "side": "rs",
-      "finish": "above 42%",
-      "touch": "57%",
-      "w": 42,
-      "tw": 57
-     },
-     {
-      "level": "65",
-      "side": "rs",
-      "finish": "above 47%",
-      "touch": "62%",
-      "w": 47,
-      "tw": 62
-     },
-     {
-      "level": "64",
-      "side": "rd",
-      "finish": "below 47%",
-      "touch": "62%",
-      "w": 47,
-      "tw": 62
-     },
-     {
-      "level": "63",
-      "side": "rd",
-      "finish": "below 42%",
-      "touch": "57%",
-      "w": 42,
-      "tw": 57
-     },
-     {
-      "level": "62",
-      "side": "rd",
-      "finish": "below 37%",
-      "touch": "52%",
-      "w": 37,
-      "tw": 52
-     },
-     {
-      "level": "61",
-      "side": "rd",
-      "finish": "below 32%",
-      "touch": "47%",
-      "w": 32,
-      "tw": 47
-     },
-     {
-      "level": "60",
-      "side": "rd",
-      "finish": "below 28%",
-      "touch": "43%",
-      "w": 28,
-      "tw": 43
-     }
-    ]
-   }
-  },
-  {
-   "sym": "DIS",
-   "name": "Disney",
-   "last": 133.07,
-   "asof": "2026-12-08",
-   "expiry": "2026-12-11",
-   "days": 3,
-   "move": 2.64,
-   "move_pct": 2.0,
-   "box_half": 1.91,
-   "box_pct": 1.43,
-   "close_lo": 130.43,
-   "close_hi": 135.71,
-   "zone": "CALM",
-   "line": 130.82,
-   "line_pct": -1.69,
-   "zone_text": "CALM day: price is over the volatility line (130.82). Days here tend to run smaller and steadier. Levels tend to hold better and the box edges are less likely to be reached.",
-   "rich_label": "OPTIONS FAIR",
-   "rich_text": "Options are priced about in line with recent moves (1.4x). The box is a fair guide to the day.",
-   "ceiling": 135.0,
-   "ceiling_pct": "+1.5%",
-   "floor": 131.0,
-   "floor_pct": "-1.6%",
-   "week_risk": null,
-   "details": [
-    "30-day implied volatility 24.6%",
-    "0.53 puts open per call",
-    "downside puts 2.2 vol points over at-the-money"
-   ],
-   "odds": {
-    "expiry": "Fri Dec 11",
-    "rows": [
-     {
-      "level": "137",
-      "side": "rs",
-      "finish": "above 12%",
-      "touch": "25%",
-      "w": 12,
-      "tw": 25
-     },
-     {
-      "level": "136",
-      "side": "rs",
-      "finish": "above 17%",
-      "touch": "32%",
-      "w": 17,
-      "tw": 32
-     },
-     {
-      "level": "135",
-      "side": "rs",
-      "finish": "above 29%",
-      "touch": "44%",
-      "w": 29,
-      "tw": 44
-     },
-     {
-      "level": "134",
-      "side": "rs",
-      "finish": "above 43%",
-      "touch": "58%",
-      "w": 43,
-      "tw": 58
-     },
-     {
-      "level": "133",
-      "side": "rd",
-      "finish": "below 46%",
-      "touch": "61%",
-      "w": 46,
-      "tw": 61
-     },
-     {
-      "level": "132",
-      "side": "rd",
-      "finish": "below 36%",
-      "touch": "51%",
-      "w": 36,
-      "tw": 51
-     },
-     {
-      "level": "131",
-      "side": "rd",
-      "finish": "below 30%",
-      "touch": "45%",
-      "w": 30,
-      "tw": 45
-     },
-     {
-      "level": "130",
-      "side": "rd",
-      "finish": "below 19%",
-      "touch": "34%",
-      "w": 19,
-      "tw": 34
-     },
-     {
-      "level": "129",
-      "side": "rd",
-      "finish": "below 7%",
-      "touch": "15%",
-      "w": 7,
-      "tw": 15
-     }
-    ]
-   }
-  },
-  {
-   "sym": "WMT",
-   "name": "Walmart",
-   "last": 126.31,
-   "asof": "2026-12-08",
-   "expiry": "2026-12-11",
-   "days": 3,
-   "move": 2.68,
-   "move_pct": 2.1,
-   "box_half": 1.94,
-   "box_pct": 1.53,
-   "close_lo": 123.62,
-   "close_hi": 128.99,
-   "zone": "FAST",
-   "line": 126.83,
-   "line_pct": 0.41,
-   "zone_text": "FAST day: price is under the volatility line (126.83). Expect bigger, faster swings than usual. Give levels more room; the box edges are more reachable today.",
-   "rich_label": "OPTIONS FAIR",
-   "rich_text": "Options are priced about in line with recent moves (1.3x). The box is a fair guide to the day.",
-   "ceiling": 130.0,
-   "ceiling_pct": "+2.9%",
-   "floor": 125.0,
-   "floor_pct": "-1.0%",
-   "week_risk": null,
-   "details": [
-    "30-day implied volatility 26.7%",
-    "1.20 puts open per call",
-    "downside puts -1.9 vol points over at-the-money"
-   ],
-   "odds": {
-    "expiry": "Fri Dec 11",
-    "rows": [
-     {
-      "level": "130",
-      "side": "rs",
-      "finish": "above 12%",
-      "touch": "24%",
-      "w": 12,
-      "tw": 24
-     },
-     {
-      "level": "129",
-      "side": "rs",
-      "finish": "above 19%",
-      "touch": "34%",
-      "w": 19,
-      "tw": 34
-     },
-     {
-      "level": "128",
-      "side": "rs",
-      "finish": "above 30%",
-      "touch": "45%",
-      "w": 30,
-      "tw": 45
-     },
-     {
-      "level": "127",
-      "side": "rs",
-      "finish": "above 42%",
-      "touch": "57%",
-      "w": 42,
-      "tw": 57
-     },
-     {
-      "level": "126",
-      "side": "rd",
-      "finish": "below 46%",
-      "touch": "61%",
-      "w": 46,
-      "tw": 61
-     },
-     {
-      "level": "125",
-      "side": "rd",
-      "finish": "below 35%",
-      "touch": "50%",
-      "w": 35,
-      "tw": 50
-     },
-     {
-      "level": "124",
-      "side": "rd",
-      "finish": "below 25%",
-      "touch": "40%",
-      "w": 25,
-      "tw": 40
-     },
-     {
-      "level": "123",
+      "level": "700",
       "side": "rd",
       "finish": "below 18%",
       "touch": "33%",
@@ -1854,50 +73,219 @@
       "tw": 33
      },
      {
-      "level": "122",
+      "level": "695",
       "side": "rd",
-      "finish": "below 10%",
-      "touch": "20%",
-      "w": 10,
-      "tw": 20
+      "finish": "below 7%",
+      "touch": "15%",
+      "w": 7,
+      "tw": 15
+     },
+     {
+      "level": "690",
+      "side": "rd",
+      "finish": "below 3%",
+      "touch": "5%",
+      "w": 3,
+      "tw": 5
      }
     ]
+   },
+   "ovn": {
+    "calls": "+297,184",
+    "puts": "+345,343",
+    "lean": "about even",
+    "cb": [
+     {
+      "k": "725",
+      "n": "+43,974"
+     },
+     {
+      "k": "730",
+      "n": "+37,903"
+     },
+     {
+      "k": "720",
+      "n": "+33,169"
+     }
+    ],
+    "pb": [
+     {
+      "k": "680",
+      "n": "+61,485"
+     },
+     {
+      "k": "670",
+      "n": "+54,117"
+     },
+     {
+      "k": "685",
+      "n": "+53,331"
+     }
+    ],
+    "since": "20261207"
    }
   },
   {
-   "sym": "COST",
-   "name": "Costco",
-   "last": 1085.86,
-   "asof": "2026-12-08",
-   "expiry": "2026-12-11",
-   "days": 3,
-   "move": 36.58,
-   "move_pct": 3.4,
-   "box_half": 26.4,
-   "box_pct": 2.43,
-   "close_lo": 1049.28,
-   "close_hi": 1122.43,
+   "sym": "SPX",
+   "name": "S&P 500 index",
+   "last": 7066.17,
+   "asof": "2026-12-11",
+   "expiry": "2026-12-14",
+   "days": 1,
+   "move": 56.3,
+   "move_pct": 0.8,
+   "box_half": 70.38,
+   "box_pct": 1.0,
+   "close_lo": 7009.87,
+   "close_hi": 7122.47,
    "zone": "FAST",
-   "line": 1103.18,
-   "line_pct": 1.6,
-   "zone_text": "FAST day: price is under the volatility line (1103.18). Expect bigger, faster swings than usual. Give levels more room; the box edges are more reachable today.",
-   "rich_label": "OPTIONS RICH",
-   "rich_text": "Options are priced rich: 1.6x what price has actually been moving. Expect a smaller day than the box.",
-   "ceiling": 1090.0,
-   "ceiling_pct": "+0.4%",
-   "floor": 1070.0,
-   "floor_pct": "-1.5%",
-   "week_risk": null,
+   "line": 7115.16,
+   "line_pct": 0.69,
+   "zone_text": "FAST day: price is under the volatility line (7115.16). Expect bigger, faster swings than usual. Give levels more room; the box edges are more reachable today.",
+   "rich_label": "OPTIONS CHEAP",
+   "rich_text": "Options are priced cheap: only 1.0x what price has actually been moving. Expect the day to use more of the box.",
+   "ceiling": 7200.0,
+   "ceiling_pct": "+1.9%",
+   "floor": 7000.0,
+   "floor_pct": "-0.9%",
+   "week_risk": "HIGH: this week's options cost more than next month's, so traders expect a bigger move soon. Expect a bigger-than-usual week. This sizes the week, it does not pick a direction.",
    "details": [
-    "30-day implied volatility 23.6%",
-    "1.22 puts open per call",
-    "downside puts 0.1 vol points over at-the-money"
+    "30-day implied volatility 19.0%",
+    "2.31 puts open per call",
+    "downside puts 3.1 vol points over at-the-money"
    ],
    "odds": {
-    "expiry": "Fri Dec 11",
+    "expiry": "Mon Dec 14",
     "rows": [
      {
-      "level": "1105",
+      "level": "7150",
+      "side": "rs",
+      "finish": "above 12%",
+      "touch": "23%",
+      "w": 12,
+      "tw": 23
+     },
+     {
+      "level": "7100",
+      "side": "rs",
+      "finish": "above 37%",
+      "touch": "52%",
+      "w": 37,
+      "tw": 52
+     },
+     {
+      "level": "7050",
+      "side": "rd",
+      "finish": "below 33%",
+      "touch": "48%",
+      "w": 33,
+      "tw": 48
+     },
+     {
+      "level": "7000",
+      "side": "rd",
+      "finish": "below 14%",
+      "touch": "28%",
+      "w": 14,
+      "tw": 28
+     },
+     {
+      "level": "6950",
+      "side": "rd",
+      "finish": "below 6%",
+      "touch": "12%",
+      "w": 6,
+      "tw": 12
+     }
+    ]
+   },
+   "ovn": {
+    "calls": "+37,129",
+    "puts": "+145,355",
+    "lean": "far more puts than calls",
+    "cb": [
+     {
+      "k": "7000",
+      "n": "+15,616"
+     },
+     {
+      "k": "7200",
+      "n": "+10,929"
+     },
+     {
+      "k": "7100",
+      "n": "+7,639"
+     }
+    ],
+    "pb": [
+     {
+      "k": "7000",
+      "n": "+45,316"
+     },
+     {
+      "k": "6900",
+      "n": "+30,053"
+     },
+     {
+      "k": "6950",
+      "n": "+21,969"
+     }
+    ],
+    "since": "20261207"
+   }
+  },
+  {
+   "sym": "QQQ",
+   "name": "Nasdaq 100 ETF",
+   "last": 640.57,
+   "asof": "2026-12-11",
+   "expiry": "2026-12-14",
+   "days": 1,
+   "move": 7.17,
+   "move_pct": 1.1,
+   "box_half": 8.96,
+   "box_pct": 1.4,
+   "close_lo": 633.41,
+   "close_hi": 647.74,
+   "zone": "FAST",
+   "line": 660.39,
+   "line_pct": 3.09,
+   "zone_text": "FAST day: price is under the volatility line (660.39). Expect bigger, faster swings than usual (fast days have averaged about a 1.85% range vs 1.25% on calm days). Give levels more room; the box edges are more reachable today.",
+   "rich_label": "OPTIONS CHEAP",
+   "rich_text": "Options are priced cheap: only 1.0x what price has actually been moving. Expect the day to use more of the box.",
+   "ceiling": 650.0,
+   "ceiling_pct": "+1.5%",
+   "floor": 640.0,
+   "floor_pct": "-0.1%",
+   "week_risk": "HIGH: this week's options cost more than next month's, so traders expect a bigger move soon. Expect a bigger-than-usual week. This sizes the week, it does not pick a direction.",
+   "details": [
+    "30-day implied volatility 27.0%",
+    "1.86 puts open per call",
+    "downside puts 4.1 vol points over at-the-money"
+   ],
+   "zone_avg_below": 1.85,
+   "zone_avg_above": 1.25,
+   "odds": {
+    "expiry": "Mon Dec 14",
+    "rows": [
+     {
+      "level": "655",
+      "side": "rs",
+      "finish": "above 3%",
+      "touch": "6%",
+      "w": 3,
+      "tw": 6
+     },
+     {
+      "level": "650",
+      "side": "rs",
+      "finish": "above 13%",
+      "touch": "26%",
+      "w": 13,
+      "tw": 26
+     },
+     {
+      "level": "645",
       "side": "rs",
       "finish": "above 34%",
       "touch": "49%",
@@ -1905,98 +293,225 @@
       "tw": 49
      },
      {
-      "level": "1100",
-      "side": "rs",
-      "finish": "above 39%",
-      "touch": "54%",
-      "w": 39,
-      "tw": 54
-     },
-     {
-      "level": "1095",
-      "side": "rs",
-      "finish": "above 43%",
+      "level": "640",
+      "side": "rd",
+      "finish": "below 43%",
       "touch": "58%",
       "w": 43,
       "tw": 58
      },
      {
-      "level": "1090",
-      "side": "rs",
-      "finish": "above 47%",
-      "touch": "62%",
-      "w": 47,
-      "tw": 62
+      "level": "635",
+      "side": "rd",
+      "finish": "below 26%",
+      "touch": "41%",
+      "w": 26,
+      "tw": 41
      },
      {
-      "level": "1085",
+      "level": "630",
       "side": "rd",
-      "finish": "below 48%",
-      "touch": "63%",
-      "w": 48,
-      "tw": 63
+      "finish": "below 11%",
+      "touch": "21%",
+      "w": 11,
+      "tw": 21
      },
      {
-      "level": "1080",
+      "level": "625",
       "side": "rd",
-      "finish": "below 36%",
-      "touch": "51%",
-      "w": 36,
-      "tw": 51
-     },
-     {
-      "level": "1070",
-      "side": "rd",
-      "finish": "below 35%",
-      "touch": "50%",
-      "w": 35,
-      "tw": 50
-     },
-     {
-      "level": "1065",
-      "side": "rd",
-      "finish": "below 32%",
-      "touch": "47%",
-      "w": 32,
-      "tw": 47
+      "finish": "below 7%",
+      "touch": "14%",
+      "w": 7,
+      "tw": 14
      }
     ]
+   },
+   "ovn": {
+    "calls": "+84,252",
+    "puts": "+37,131",
+    "lean": "far more calls than puts",
+    "cb": [
+     {
+      "k": "650",
+      "n": "+38,692"
+     },
+     {
+      "k": "670",
+      "n": "+26,650"
+     },
+     {
+      "k": "660",
+      "n": "+20,426"
+     }
+    ],
+    "pb": [
+     {
+      "k": "640",
+      "n": "+28,574"
+     },
+     {
+      "k": "620",
+      "n": "+22,691"
+     },
+     {
+      "k": "634",
+      "n": "+17,001"
+     }
+    ],
+    "since": "20261207"
    }
   },
   {
-   "sym": "LLY",
-   "name": "Eli Lilly",
-   "last": 1424.1,
-   "asof": "2026-12-08",
-   "expiry": "2026-12-11",
-   "days": 3,
-   "move": 38.0,
-   "move_pct": 2.7,
-   "box_half": 27.42,
-   "box_pct": 1.93,
-   "close_lo": 1386.1,
-   "close_hi": 1462.1,
-   "zone": "CALM",
-   "line": 1360.82,
-   "line_pct": -4.44,
-   "zone_text": "CALM day: price is over the volatility line (1360.82). Days here tend to run smaller and steadier. Levels tend to hold better and the box edges are less likely to be reached.",
+   "sym": "IWM",
+   "name": "Russell 2000 ETF",
+   "last": 263.25,
+   "asof": "2026-12-11",
+   "expiry": "2026-12-14",
+   "days": 1,
+   "move": 2.62,
+   "move_pct": 1.0,
+   "box_half": 3.27,
+   "box_pct": 1.24,
+   "close_lo": 260.63,
+   "close_hi": 265.87,
+   "zone": "FAST",
+   "line": 279.05,
+   "line_pct": 6.0,
+   "zone_text": "FAST day: price is under the volatility line (279.05). Expect bigger, faster swings than usual. Give levels more room; the box edges are more reachable today.",
    "rich_label": "OPTIONS FAIR",
-   "rich_text": "Options are priced about in line with recent moves (1.2x). The box is a fair guide to the day.",
-   "ceiling": 1460.0,
-   "ceiling_pct": "+2.5%",
-   "floor": 1380.0,
-   "floor_pct": "-3.1%",
-   "week_risk": null,
+   "rich_text": "Options are priced about in line with recent moves (1.1x). The box is a fair guide to the day.",
+   "ceiling": 270.0,
+   "ceiling_pct": "+2.6%",
+   "floor": 260.0,
+   "floor_pct": "-1.2%",
+   "week_risk": "HIGH: this week's options cost more than next month's, so traders expect a bigger move soon. Expect a bigger-than-usual week. This sizes the week, it does not pick a direction.",
    "details": [
-    "30-day implied volatility 30.7%",
-    "0.42 puts open per call",
-    "downside puts 2.0 vol points over at-the-money"
+    "30-day implied volatility 20.9%",
+    "2.28 puts open per call",
+    "downside puts 2.7 vol points over at-the-money"
    ],
    "odds": {
-    "expiry": "Fri Dec 11",
+    "expiry": "Mon Dec 14",
     "rows": [
      {
-      "level": "1460",
+      "level": "268",
+      "side": "rs",
+      "finish": "above 9%",
+      "touch": "18%",
+      "w": 9,
+      "tw": 18
+     },
+     {
+      "level": "266",
+      "side": "rs",
+      "finish": "above 30%",
+      "touch": "44%",
+      "w": 30,
+      "tw": 44
+     },
+     {
+      "level": "264",
+      "side": "rs",
+      "finish": "above 58%",
+      "touch": "73%",
+      "w": 58,
+      "tw": 73
+     },
+     {
+      "level": "262",
+      "side": "rd",
+      "finish": "below 20%",
+      "touch": "36%",
+      "w": 20,
+      "tw": 36
+     },
+     {
+      "level": "260",
+      "side": "rd",
+      "finish": "below 6%",
+      "touch": "12%",
+      "w": 6,
+      "tw": 12
+     },
+     {
+      "level": "258",
+      "side": "rd",
+      "finish": "below 3%",
+      "touch": "5%",
+      "w": 3,
+      "tw": 5
+     }
+    ]
+   },
+   "ovn": {
+    "calls": "+187,189",
+    "puts": "+138,179",
+    "lean": "more calls than puts",
+    "cb": [
+     {
+      "k": "275",
+      "n": "+24,469"
+     },
+     {
+      "k": "270",
+      "n": "+21,044"
+     },
+     {
+      "k": "280",
+      "n": "+15,484"
+     }
+    ],
+    "pb": [
+     {
+      "k": "260",
+      "n": "+34,002"
+     },
+     {
+      "k": "263",
+      "n": "+24,703"
+     },
+     {
+      "k": "255",
+      "n": "+21,701"
+     }
+    ],
+    "since": "20261207"
+   }
+  },
+  {
+   "sym": "SMH",
+   "name": "Semiconductor ETF",
+   "last": 427.03,
+   "asof": "2026-12-11",
+   "expiry": "2026-12-14",
+   "days": 1,
+   "move": 13.55,
+   "move_pct": 3.2,
+   "box_half": 16.94,
+   "box_pct": 3.97,
+   "close_lo": 413.48,
+   "close_hi": 440.58,
+   "zone": "FAST",
+   "line": 450.97,
+   "line_pct": 5.61,
+   "zone_text": "FAST day: price is under the volatility line (450.97). Expect bigger, faster swings than usual. Give levels more room; the box edges are more reachable today.",
+   "rich_label": "OPTIONS CHEAP",
+   "rich_text": "Options are priced cheap: only 0.8x what price has actually been moving. Expect the day to use more of the box.",
+   "ceiling": 450.0,
+   "ceiling_pct": "+5.4%",
+   "floor": 420.0,
+   "floor_pct": "-1.6%",
+   "week_risk": null,
+   "details": [
+    "30-day implied volatility 51.8%",
+    "1.53 puts open per call",
+    "downside puts 5.5 vol points over at-the-money"
+   ],
+   "odds": {
+    "expiry": "Mon Dec 14",
+    "rows": [
+     {
+      "level": "435",
       "side": "rs",
       "finish": "above 29%",
       "touch": "44%",
@@ -2004,31 +519,586 @@
       "tw": 44
      },
      {
-      "level": "1450",
+      "level": "432.5",
       "side": "rs",
-      "finish": "above 31%",
+      "finish": "above 37%",
+      "touch": "52%",
+      "w": 37,
+      "tw": 52
+     },
+     {
+      "level": "430",
+      "side": "rs",
+      "finish": "above 51%",
+      "touch": "66%",
+      "w": 51,
+      "tw": 66
+     },
+     {
+      "level": "427.5",
+      "side": "rs",
+      "finish": "above 58%",
+      "touch": "73%",
+      "w": 58,
+      "tw": 73
+     },
+     {
+      "level": "425",
+      "side": "rd",
+      "finish": "below 41%",
+      "touch": "56%",
+      "w": 41,
+      "tw": 56
+     },
+     {
+      "level": "422.5",
+      "side": "rd",
+      "finish": "below 39%",
+      "touch": "54%",
+      "w": 39,
+      "tw": 54
+     },
+     {
+      "level": "420",
+      "side": "rd",
+      "finish": "below 31%",
       "touch": "46%",
       "w": 31,
       "tw": 46
      },
      {
-      "level": "1440",
-      "side": "rs",
-      "finish": "above 36%",
-      "touch": "51%",
-      "w": 36,
-      "tw": 51
+      "level": "417.5",
+      "side": "rd",
+      "finish": "below 23%",
+      "touch": "38%",
+      "w": 23,
+      "tw": 38
+     }
+    ]
+   },
+   "ovn": {
+    "calls": "+25,897",
+    "puts": "+20,879",
+    "lean": "more calls than puts",
+    "cb": [
+     {
+      "k": "450",
+      "n": "+4,147"
      },
      {
-      "level": "1430",
-      "side": "rs",
-      "finish": "above 38%",
-      "touch": "53%",
-      "w": 38,
-      "tw": 53
+      "k": "457.5",
+      "n": "+2,802"
      },
      {
-      "level": "1420",
+      "k": "460",
+      "n": "+2,313"
+     }
+    ],
+    "pb": [
+     {
+      "k": "420",
+      "n": "+4,206"
+     },
+     {
+      "k": "410",
+      "n": "+3,955"
+     },
+     {
+      "k": "415",
+      "n": "+3,501"
+     }
+    ],
+    "since": "20261207"
+   }
+  },
+  {
+   "sym": "GLD",
+   "name": "Gold ETF",
+   "last": 340.79,
+   "asof": "2026-12-11",
+   "expiry": "2026-12-14",
+   "days": 1,
+   "move": 3.29,
+   "move_pct": 1.0,
+   "box_half": 4.11,
+   "box_pct": 1.2,
+   "close_lo": 337.51,
+   "close_hi": 344.08,
+   "zone": "CALM",
+   "line": 338.75,
+   "line_pct": -0.6,
+   "zone_text": "CALM day: price is over the volatility line (338.75). Days here tend to run smaller and steadier. Levels tend to hold better and the box edges are less likely to be reached.",
+   "rich_label": "OPTIONS CHEAP",
+   "rich_text": "Options are priced cheap: only 0.8x what price has actually been moving. Expect the day to use more of the box.",
+   "ceiling": 350.0,
+   "ceiling_pct": "+2.7%",
+   "floor": 340.0,
+   "floor_pct": "-0.2%",
+   "week_risk": null,
+   "details": [
+    "30-day implied volatility 25.5%",
+    "0.95 puts open per call",
+    "downside puts 2.7 vol points over at-the-money"
+   ],
+   "odds": {
+    "expiry": "Mon Dec 14",
+    "rows": [
+     {
+      "level": "348",
+      "side": "rs",
+      "finish": "above 3%",
+      "touch": "6%",
+      "w": 3,
+      "tw": 6
+     },
+     {
+      "level": "346",
+      "side": "rs",
+      "finish": "above 4%",
+      "touch": "8%",
+      "w": 4,
+      "tw": 8
+     },
+     {
+      "level": "344",
+      "side": "rs",
+      "finish": "above 6%",
+      "touch": "12%",
+      "w": 6,
+      "tw": 12
+     },
+     {
+      "level": "342",
+      "side": "rs",
+      "finish": "above 16%",
+      "touch": "31%",
+      "w": 16,
+      "tw": 31
+     },
+     {
+      "level": "340",
+      "side": "rd",
+      "finish": "below 67%",
+      "touch": "82%",
+      "w": 67,
+      "tw": 82
+     },
+     {
+      "level": "338",
+      "side": "rd",
+      "finish": "below 34%",
+      "touch": "49%",
+      "w": 34,
+      "tw": 49
+     },
+     {
+      "level": "336",
+      "side": "rd",
+      "finish": "below 17%",
+      "touch": "32%",
+      "w": 17,
+      "tw": 32
+     },
+     {
+      "level": "334",
+      "side": "rd",
+      "finish": "below 11%",
+      "touch": "22%",
+      "w": 11,
+      "tw": 22
+     }
+    ]
+   },
+   "ovn": {
+    "calls": "+76,146",
+    "puts": "+37,686",
+    "lean": "far more calls than puts",
+    "cb": [
+     {
+      "k": "355",
+      "n": "+8,360"
+     },
+     {
+      "k": "350",
+      "n": "+7,816"
+     },
+     {
+      "k": "353",
+      "n": "+5,026"
+     }
+    ],
+    "pb": [
+     {
+      "k": "320",
+      "n": "+4,440"
+     },
+     {
+      "k": "335",
+      "n": "+3,391"
+     },
+     {
+      "k": "330",
+      "n": "+2,405"
+     }
+    ],
+    "since": "20261207"
+   }
+  },
+  {
+   "sym": "NVDA",
+   "name": "Nvidia",
+   "last": 127.53,
+   "asof": "2026-12-11",
+   "expiry": "2026-12-14",
+   "days": 1,
+   "move": 3.7,
+   "move_pct": 2.9,
+   "box_half": 4.62,
+   "box_pct": 3.63,
+   "close_lo": 123.83,
+   "close_hi": 131.23,
+   "zone": "CALM",
+   "line": 126.5,
+   "line_pct": -0.81,
+   "zone_text": "CALM day: price is over the volatility line (126.5). Days here tend to run smaller and steadier. Levels tend to hold better and the box edges are less likely to be reached.",
+   "rich_label": "OPTIONS CHEAP",
+   "rich_text": "Options are priced cheap: only 0.9x what price has actually been moving. Expect the day to use more of the box.",
+   "ceiling": 130.0,
+   "ceiling_pct": "+1.9%",
+   "floor": 125.0,
+   "floor_pct": "-2.0%",
+   "week_risk": null,
+   "details": [
+    "30-day implied volatility 55.9%",
+    "0.98 puts open per call",
+    "downside puts 5.9 vol points over at-the-money"
+   ],
+   "odds": {
+    "expiry": "Mon Dec 14",
+    "rows": [
+     {
+      "level": "132",
+      "side": "rs",
+      "finish": "above 14%",
+      "touch": "27%",
+      "w": 14,
+      "tw": 27
+     },
+     {
+      "level": "131",
+      "side": "rs",
+      "finish": "above 18%",
+      "touch": "32%",
+      "w": 18,
+      "tw": 32
+     },
+     {
+      "level": "130",
+      "side": "rs",
+      "finish": "above 24%",
+      "touch": "39%",
+      "w": 24,
+      "tw": 39
+     },
+     {
+      "level": "129",
+      "side": "rs",
+      "finish": "above 34%",
+      "touch": "49%",
+      "w": 34,
+      "tw": 49
+     },
+     {
+      "level": "128",
+      "side": "rs",
+      "finish": "above 43%",
+      "touch": "58%",
+      "w": 43,
+      "tw": 58
+     },
+     {
+      "level": "127",
+      "side": "rd",
+      "finish": "below 54%",
+      "touch": "69%",
+      "w": 54,
+      "tw": 69
+     },
+     {
+      "level": "126",
+      "side": "rd",
+      "finish": "below 42%",
+      "touch": "57%",
+      "w": 42,
+      "tw": 57
+     },
+     {
+      "level": "125",
+      "side": "rd",
+      "finish": "below 27%",
+      "touch": "42%",
+      "w": 27,
+      "tw": 42
+     },
+     {
+      "level": "124",
+      "side": "rd",
+      "finish": "below 23%",
+      "touch": "38%",
+      "w": 23,
+      "tw": 38
+     }
+    ]
+   },
+   "ovn": {
+    "calls": "+403,391",
+    "puts": "+177,711",
+    "lean": "far more calls than puts",
+    "cb": [
+     {
+      "k": "130",
+      "n": "+66,537"
+     },
+     {
+      "k": "135",
+      "n": "+54,600"
+     },
+     {
+      "k": "140",
+      "n": "+54,248"
+     }
+    ],
+    "pb": [
+     {
+      "k": "120",
+      "n": "+23,378"
+     },
+     {
+      "k": "125",
+      "n": "+22,858"
+     },
+     {
+      "k": "130",
+      "n": "+13,141"
+     }
+    ],
+    "since": "20261207"
+   }
+  },
+  {
+   "sym": "AAPL",
+   "name": "Apple",
+   "last": 338.65,
+   "asof": "2026-12-11",
+   "expiry": "2026-12-14",
+   "days": 1,
+   "move": 4.91,
+   "move_pct": 1.4,
+   "box_half": 6.13,
+   "box_pct": 1.81,
+   "close_lo": 333.74,
+   "close_hi": 343.55,
+   "zone": "FAST",
+   "line": 339.51,
+   "line_pct": 0.25,
+   "zone_text": "FAST day: price is under the volatility line (339.51). Expect bigger, faster swings than usual. Give levels more room; the box edges are more reachable today.",
+   "rich_label": "OPTIONS FAIR",
+   "rich_text": "Options are priced about in line with recent moves (1.3x). The box is a fair guide to the day.",
+   "ceiling": 350.0,
+   "ceiling_pct": "+3.4%",
+   "floor": 335.0,
+   "floor_pct": "-1.1%",
+   "week_risk": null,
+   "details": [
+    "30-day implied volatility 25.2%",
+    "0.80 puts open per call"
+   ],
+   "odds": {
+    "expiry": "Mon Dec 14",
+    "rows": [
+     {
+      "level": "347.5",
+      "side": "rs",
+      "finish": "above 5%",
+      "touch": "10%",
+      "w": 5,
+      "tw": 10
+     },
+     {
+      "level": "345",
+      "side": "rs",
+      "finish": "above 12%",
+      "touch": "24%",
+      "w": 12,
+      "tw": 24
+     },
+     {
+      "level": "342.5",
+      "side": "rs",
+      "finish": "above 29%",
+      "touch": "44%",
+      "w": 29,
+      "tw": 44
+     },
+     {
+      "level": "340",
+      "side": "rs",
+      "finish": "above 61%",
+      "touch": "76%",
+      "w": 61,
+      "tw": 76
+     },
+     {
+      "level": "337.5",
+      "side": "rd",
+      "finish": "below 18%",
+      "touch": "33%",
+      "w": 18,
+      "tw": 33
+     },
+     {
+      "level": "335",
+      "side": "rd",
+      "finish": "below 14%",
+      "touch": "29%",
+      "w": 14,
+      "tw": 29
+     },
+     {
+      "level": "332.5",
+      "side": "rd",
+      "finish": "below 9%",
+      "touch": "18%",
+      "w": 9,
+      "tw": 18
+     },
+     {
+      "level": "330",
+      "side": "rd",
+      "finish": "below 6%",
+      "touch": "12%",
+      "w": 6,
+      "tw": 12
+     },
+     {
+      "level": "327.5",
+      "side": "rd",
+      "finish": "below 4%",
+      "touch": "8%",
+      "w": 4,
+      "tw": 8
+     }
+    ]
+   },
+   "ovn": {
+    "calls": "+70,067",
+    "puts": "+51,929",
+    "lean": "more calls than puts",
+    "cb": [
+     {
+      "k": "350",
+      "n": "+11,247"
+     },
+     {
+      "k": "347.5",
+      "n": "+9,920"
+     },
+     {
+      "k": "352.5",
+      "n": "+8,019"
+     }
+    ],
+    "pb": [
+     {
+      "k": "327.5",
+      "n": "+5,924"
+     },
+     {
+      "k": "332.5",
+      "n": "+5,273"
+     },
+     {
+      "k": "340",
+      "n": "+4,652"
+     }
+    ],
+    "since": "20261207"
+   }
+  },
+  {
+   "sym": "MSFT",
+   "name": "Microsoft",
+   "last": 439.91,
+   "asof": "2026-12-11",
+   "expiry": "2026-12-14",
+   "days": 1,
+   "move": 8.66,
+   "move_pct": 2.0,
+   "box_half": 10.83,
+   "box_pct": 2.46,
+   "close_lo": 431.25,
+   "close_hi": 448.58,
+   "zone": "FAST",
+   "line": 460.57,
+   "line_pct": 4.7,
+   "zone_text": "FAST day: price is under the volatility line (460.57). Expect bigger, faster swings than usual. Give levels more room; the box edges are more reachable today.",
+   "rich_label": "OPTIONS CHEAP",
+   "rich_text": "Options are priced cheap: only 0.9x what price has actually been moving. Expect the day to use more of the box.",
+   "ceiling": 450.0,
+   "ceiling_pct": "+2.3%",
+   "floor": 420.0,
+   "floor_pct": "-4.5%",
+   "week_risk": null,
+   "details": [
+    "30-day implied volatility 35.6%",
+    "1.16 puts open per call",
+    "downside puts 2.8 vol points over at-the-money"
+   ],
+   "odds": {
+    "expiry": "Mon Dec 14",
+    "rows": [
+     {
+      "level": "450",
+      "side": "rs",
+      "finish": "above 11%",
+      "touch": "21%",
+      "w": 11,
+      "tw": 21
+     },
+     {
+      "level": "447.5",
+      "side": "rs",
+      "finish": "above 15%",
+      "touch": "30%",
+      "w": 15,
+      "tw": 30
+     },
+     {
+      "level": "445",
+      "side": "rs",
+      "finish": "above 24%",
+      "touch": "39%",
+      "w": 24,
+      "tw": 39
+     },
+     {
+      "level": "442.5",
+      "side": "rs",
+      "finish": "above 45%",
+      "touch": "60%",
+      "w": 45,
+      "tw": 60
+     },
+     {
+      "level": "440",
+      "side": "rs",
+      "finish": "above 60%",
+      "touch": "75%",
+      "w": 60,
+      "tw": 75
+     },
+     {
+      "level": "437.5",
       "side": "rd",
       "finish": "below 40%",
       "touch": "55%",
@@ -2036,15 +1106,420 @@
       "tw": 55
      },
      {
-      "level": "1410",
+      "level": "435",
       "side": "rd",
-      "finish": "below 38%",
+      "finish": "below 28%",
+      "touch": "43%",
+      "w": 28,
+      "tw": 43
+     },
+     {
+      "level": "432.5",
+      "side": "rd",
+      "finish": "below 16%",
+      "touch": "31%",
+      "w": 16,
+      "tw": 31
+     }
+    ]
+   },
+   "ovn": {
+    "calls": "+38,284",
+    "puts": "+32,186",
+    "lean": "about even",
+    "cb": [
+     {
+      "k": "447.5",
+      "n": "+3,910"
+     },
+     {
+      "k": "470",
+      "n": "+3,443"
+     },
+     {
+      "k": "480",
+      "n": "+3,193"
+     }
+    ],
+    "pb": [
+     {
+      "k": "415",
+      "n": "+2,863"
+     },
+     {
+      "k": "425",
+      "n": "+2,813"
+     },
+     {
+      "k": "410",
+      "n": "+2,714"
+     }
+    ],
+    "since": "20261207"
+   }
+  },
+  {
+   "sym": "GOOGL",
+   "name": "Alphabet",
+   "last": 268.85,
+   "asof": "2026-12-11",
+   "expiry": "2026-12-14",
+   "days": 1,
+   "move": 5.1,
+   "move_pct": 1.9,
+   "box_half": 6.38,
+   "box_pct": 2.37,
+   "close_lo": 263.75,
+   "close_hi": 273.95,
+   "zone": "FAST",
+   "line": 271.98,
+   "line_pct": 1.16,
+   "zone_text": "FAST day: price is under the volatility line (271.98). Expect bigger, faster swings than usual. Give levels more room; the box edges are more reachable today.",
+   "rich_label": "OPTIONS CHEAP",
+   "rich_text": "Options are priced cheap: only 0.7x what price has actually been moving. Expect the day to use more of the box.",
+   "ceiling": 280.0,
+   "ceiling_pct": "+4.1%",
+   "floor": 260.0,
+   "floor_pct": "-3.3%",
+   "week_risk": null,
+   "details": [
+    "30-day implied volatility 35.5%",
+    "0.84 puts open per call"
+   ],
+   "odds": {
+    "expiry": "Mon Dec 14",
+    "rows": [
+     {
+      "level": "280",
+      "side": "rs",
+      "finish": "above 12%",
+      "touch": "24%",
+      "w": 12,
+      "tw": 24
+     },
+     {
+      "level": "277.5",
+      "side": "rs",
+      "finish": "above 13%",
+      "touch": "27%",
+      "w": 13,
+      "tw": 27
+     },
+     {
+      "level": "275",
+      "side": "rs",
+      "finish": "above 19%",
+      "touch": "34%",
+      "w": 19,
+      "tw": 34
+     },
+     {
+      "level": "272.5",
+      "side": "rs",
+      "finish": "above 30%",
+      "touch": "45%",
+      "w": 30,
+      "tw": 45
+     },
+     {
+      "level": "270",
+      "side": "rs",
+      "finish": "above 43%",
+      "touch": "58%",
+      "w": 43,
+      "tw": 58
+     },
+     {
+      "level": "267.5",
+      "side": "rd",
+      "finish": "below 37%",
+      "touch": "52%",
+      "w": 37,
+      "tw": 52
+     },
+     {
+      "level": "265",
+      "side": "rd",
+      "finish": "below 23%",
+      "touch": "38%",
+      "w": 23,
+      "tw": 38
+     },
+     {
+      "level": "262.5",
+      "side": "rd",
+      "finish": "below 20%",
+      "touch": "35%",
+      "w": 20,
+      "tw": 35
+     },
+     {
+      "level": "260",
+      "side": "rd",
+      "finish": "below 18%",
+      "touch": "33%",
+      "w": 18,
+      "tw": 33
+     }
+    ]
+   },
+   "ovn": {
+    "calls": "+57,729",
+    "puts": "+32,524",
+    "lean": "more calls than puts",
+    "cb": [
+     {
+      "k": "280",
+      "n": "+11,870"
+     },
+     {
+      "k": "285",
+      "n": "+6,726"
+     },
+     {
+      "k": "275",
+      "n": "+5,870"
+     }
+    ],
+    "pb": [
+     {
+      "k": "260",
+      "n": "+6,359"
+     },
+     {
+      "k": "270",
+      "n": "+4,568"
+     },
+     {
+      "k": "245",
+      "n": "+3,164"
+     }
+    ],
+    "since": "20261207"
+   }
+  },
+  {
+   "sym": "AMZN",
+   "name": "Amazon",
+   "last": 252.39,
+   "asof": "2026-12-11",
+   "expiry": "2026-12-14",
+   "days": 1,
+   "move": 3.2,
+   "move_pct": 1.3,
+   "box_half": 4.0,
+   "box_pct": 1.58,
+   "close_lo": 249.19,
+   "close_hi": 255.59,
+   "zone": "CALM",
+   "line": 248.31,
+   "line_pct": -1.62,
+   "zone_text": "CALM day: price is over the volatility line (248.31). Days here tend to run smaller and steadier. Levels tend to hold better and the box edges are less likely to be reached.",
+   "rich_label": "OPTIONS RICH",
+   "rich_text": "Options are priced rich: 1.5x what price has actually been moving. Expect a smaller day than the box.",
+   "ceiling": 260.0,
+   "ceiling_pct": "+3.0%",
+   "floor": 250.0,
+   "floor_pct": "-0.9%",
+   "week_risk": null,
+   "details": [
+    "30-day implied volatility 38.1%",
+    "0.64 puts open per call"
+   ],
+   "odds": {
+    "expiry": "Mon Dec 14",
+    "rows": [
+     {
+      "level": "262.5",
+      "side": "rs",
+      "finish": "above 11%",
+      "touch": "22%",
+      "w": 11,
+      "tw": 22
+     },
+     {
+      "level": "260",
+      "side": "rs",
+      "finish": "above 12%",
+      "touch": "23%",
+      "w": 12,
+      "tw": 23
+     },
+     {
+      "level": "257.5",
+      "side": "rs",
+      "finish": "above 18%",
+      "touch": "33%",
+      "w": 18,
+      "tw": 33
+     },
+     {
+      "level": "255",
+      "side": "rs",
+      "finish": "above 24%",
+      "touch": "39%",
+      "w": 24,
+      "tw": 39
+     },
+     {
+      "level": "252.5",
+      "side": "rs",
+      "finish": "above 49%",
+      "touch": "64%",
+      "w": 49,
+      "tw": 64
+     },
+     {
+      "level": "250",
+      "side": "rd",
+      "finish": "below 21%",
+      "touch": "36%",
+      "w": 21,
+      "tw": 36
+     },
+     {
+      "level": "247.5",
+      "side": "rd",
+      "finish": "below 12%",
+      "touch": "23%",
+      "w": 12,
+      "tw": 23
+     },
+     {
+      "level": "245",
+      "side": "rd",
+      "finish": "below 8%",
+      "touch": "16%",
+      "w": 8,
+      "tw": 16
+     }
+    ]
+   },
+   "ovn": {
+    "calls": "+55,429",
+    "puts": "+40,797",
+    "lean": "more calls than puts",
+    "cb": [
+     {
+      "k": "260",
+      "n": "+11,714"
+     },
+     {
+      "k": "255",
+      "n": "+9,917"
+     },
+     {
+      "k": "265",
+      "n": "+8,083"
+     }
+    ],
+    "pb": [
+     {
+      "k": "250",
+      "n": "+4,699"
+     },
+     {
+      "k": "230",
+      "n": "+4,524"
+     },
+     {
+      "k": "240",
+      "n": "+4,455"
+     }
+    ],
+    "since": "20261207"
+   }
+  },
+  {
+   "sym": "META",
+   "name": "Meta",
+   "last": 687.34,
+   "asof": "2026-12-11",
+   "expiry": "2026-12-14",
+   "days": 1,
+   "move": 13.75,
+   "move_pct": 2.0,
+   "box_half": 17.19,
+   "box_pct": 2.5,
+   "close_lo": 673.59,
+   "close_hi": 701.09,
+   "zone": "CALM",
+   "line": 669.66,
+   "line_pct": -2.57,
+   "zone_text": "CALM day: price is over the volatility line (669.66). Days here tend to run smaller and steadier. Levels tend to hold better and the box edges are less likely to be reached.",
+   "rich_label": "OPTIONS CHEAP",
+   "rich_text": "Options are priced cheap: only 1.0x what price has actually been moving. Expect the day to use more of the box.",
+   "ceiling": 700.0,
+   "ceiling_pct": "+1.8%",
+   "floor": 670.0,
+   "floor_pct": "-2.5%",
+   "week_risk": null,
+   "details": [
+    "30-day implied volatility 40.5%",
+    "0.35 puts open per call",
+    "downside puts 3.5 vol points over at-the-money"
+   ],
+   "odds": {
+    "expiry": "Mon Dec 14",
+    "rows": [
+     {
+      "level": "705",
+      "side": "rs",
+      "finish": "above 13%",
+      "touch": "26%",
+      "w": 13,
+      "tw": 26
+     },
+     {
+      "level": "700",
+      "side": "rs",
+      "finish": "above 17%",
+      "touch": "32%",
+      "w": 17,
+      "tw": 32
+     },
+     {
+      "level": "695",
+      "side": "rs",
+      "finish": "above 28%",
+      "touch": "43%",
+      "w": 28,
+      "tw": 43
+     },
+     {
+      "level": "690",
+      "side": "rs",
+      "finish": "above 38%",
       "touch": "53%",
       "w": 38,
       "tw": 53
      },
      {
-      "level": "1390",
+      "level": "685",
+      "side": "rd",
+      "finish": "below 38%",
+      "touch": "54%",
+      "w": 38,
+      "tw": 54
+     },
+     {
+      "level": "675",
+      "side": "rd",
+      "finish": "below 29%",
+      "touch": "44%",
+      "w": 29,
+      "tw": 44
+     },
+     {
+      "level": "670",
+      "side": "rd",
+      "finish": "below 22%",
+      "touch": "37%",
+      "w": 22,
+      "tw": 37
+     },
+     {
+      "level": "665",
       "side": "rd",
       "finish": "below 14%",
       "touch": "28%",
@@ -2052,6 +1527,1119 @@
       "tw": 28
      }
     ]
+   },
+   "ovn": {
+    "calls": "+27,597",
+    "puts": "+24,168",
+    "lean": "about even",
+    "cb": [
+     {
+      "k": "700",
+      "n": "+6,893"
+     },
+     {
+      "k": "730",
+      "n": "+3,478"
+     },
+     {
+      "k": "735",
+      "n": "+3,236"
+     }
+    ],
+    "pb": [
+     {
+      "k": "670",
+      "n": "+3,670"
+     },
+     {
+      "k": "650",
+      "n": "+2,916"
+     },
+     {
+      "k": "655",
+      "n": "+2,493"
+     }
+    ],
+    "since": "20261207"
+   }
+  },
+  {
+   "sym": "TSLA",
+   "name": "Tesla",
+   "last": 349.17,
+   "asof": "2026-12-11",
+   "expiry": "2026-12-14",
+   "days": 1,
+   "move": 8.36,
+   "move_pct": 2.4,
+   "box_half": 10.46,
+   "box_pct": 2.99,
+   "close_lo": 340.81,
+   "close_hi": 357.54,
+   "zone": "CALM",
+   "line": 348.52,
+   "line_pct": -0.19,
+   "zone_text": "CALM day: price is over the volatility line (348.52). Days here tend to run smaller and steadier. Levels tend to hold better and the box edges are less likely to be reached.",
+   "rich_label": "OPTIONS CHEAP",
+   "rich_text": "Options are priced cheap: only 0.8x what price has actually been moving. Expect the day to use more of the box.",
+   "ceiling": 360.0,
+   "ceiling_pct": "+3.1%",
+   "floor": 340.0,
+   "floor_pct": "-2.6%",
+   "week_risk": null,
+   "details": [
+    "30-day implied volatility 49.1%",
+    "0.93 puts open per call",
+    "downside puts -1.3 vol points over at-the-money"
+   ],
+   "odds": {
+    "expiry": "Mon Dec 14",
+    "rows": [
+     {
+      "level": "360",
+      "side": "rs",
+      "finish": "above 24%",
+      "touch": "39%",
+      "w": 24,
+      "tw": 39
+     },
+     {
+      "level": "357.5",
+      "side": "rs",
+      "finish": "above 34%",
+      "touch": "50%",
+      "w": 34,
+      "tw": 50
+     },
+     {
+      "level": "355",
+      "side": "rs",
+      "finish": "above 42%",
+      "touch": "57%",
+      "w": 42,
+      "tw": 57
+     },
+     {
+      "level": "352.5",
+      "side": "rs",
+      "finish": "above 53%",
+      "touch": "68%",
+      "w": 53,
+      "tw": 68
+     },
+     {
+      "level": "350",
+      "side": "rs",
+      "finish": "above 66%",
+      "touch": "81%",
+      "w": 66,
+      "tw": 81
+     },
+     {
+      "level": "347.5",
+      "side": "rd",
+      "finish": "below 27%",
+      "touch": "42%",
+      "w": 27,
+      "tw": 42
+     },
+     {
+      "level": "345",
+      "side": "rd",
+      "finish": "below 18%",
+      "touch": "33%",
+      "w": 18,
+      "tw": 33
+     },
+     {
+      "level": "342.5",
+      "side": "rd",
+      "finish": "below 12%",
+      "touch": "25%",
+      "w": 12,
+      "tw": 25
+     },
+     {
+      "level": "340",
+      "side": "rd",
+      "finish": "below 10%",
+      "touch": "20%",
+      "w": 10,
+      "tw": 20
+     }
+    ]
+   },
+   "ovn": {
+    "calls": "+106,558",
+    "puts": "+46,398",
+    "lean": "far more calls than puts",
+    "cb": [
+     {
+      "k": "360",
+      "n": "+14,905"
+     },
+     {
+      "k": "370",
+      "n": "+10,903"
+     },
+     {
+      "k": "355",
+      "n": "+10,544"
+     }
+    ],
+    "pb": [
+     {
+      "k": "350",
+      "n": "+4,731"
+     },
+     {
+      "k": "315",
+      "n": "+4,581"
+     },
+     {
+      "k": "340",
+      "n": "+4,318"
+     }
+    ],
+    "since": "20261207"
+   }
+  },
+  {
+   "sym": "AMD",
+   "name": "AMD",
+   "last": 420.28,
+   "asof": "2026-12-11",
+   "expiry": "2026-12-14",
+   "days": 1,
+   "move": 15.22,
+   "move_pct": 3.6,
+   "box_half": 19.03,
+   "box_pct": 4.53,
+   "close_lo": 405.05,
+   "close_hi": 435.5,
+   "zone": "CALM",
+   "line": 416.41,
+   "line_pct": -0.92,
+   "zone_text": "CALM day: price is over the volatility line (416.41). Days here tend to run smaller and steadier. Levels tend to hold better and the box edges are less likely to be reached.",
+   "rich_label": "OPTIONS CHEAP",
+   "rich_text": "Options are priced cheap: only 0.8x what price has actually been moving. Expect the day to use more of the box.",
+   "ceiling": 430.0,
+   "ceiling_pct": "+2.3%",
+   "floor": 400.0,
+   "floor_pct": "-4.8%",
+   "week_risk": null,
+   "details": [
+    "30-day implied volatility 71.7%",
+    "1.09 puts open per call",
+    "downside puts 4.4 vol points over at-the-money"
+   ],
+   "odds": {
+    "expiry": "Mon Dec 14",
+    "rows": [
+     {
+      "level": "430",
+      "side": "rs",
+      "finish": "above 17%",
+      "touch": "32%",
+      "w": 17,
+      "tw": 32
+     },
+     {
+      "level": "427.5",
+      "side": "rs",
+      "finish": "above 34%",
+      "touch": "49%",
+      "w": 34,
+      "tw": 49
+     },
+     {
+      "level": "422.5",
+      "side": "rs",
+      "finish": "above 50%",
+      "touch": "65%",
+      "w": 50,
+      "tw": 65
+     },
+     {
+      "level": "420",
+      "side": "rd",
+      "finish": "below 50%",
+      "touch": "65%",
+      "w": 50,
+      "tw": 65
+     },
+     {
+      "level": "415",
+      "side": "rd",
+      "finish": "below 40%",
+      "touch": "55%",
+      "w": 40,
+      "tw": 55
+     },
+     {
+      "level": "412.5",
+      "side": "rd",
+      "finish": "below 29%",
+      "touch": "44%",
+      "w": 29,
+      "tw": 44
+     },
+     {
+      "level": "410",
+      "side": "rd",
+      "finish": "below 27%",
+      "touch": "42%",
+      "w": 27,
+      "tw": 42
+     }
+    ]
+   },
+   "ovn": {
+    "calls": "+50,207",
+    "puts": "+25,670",
+    "lean": "more calls than puts",
+    "cb": [
+     {
+      "k": "427.5",
+      "n": "+6,336"
+     },
+     {
+      "k": "442.5",
+      "n": "+5,955"
+     },
+     {
+      "k": "450",
+      "n": "+4,517"
+     }
+    ],
+    "pb": [
+     {
+      "k": "410",
+      "n": "+4,438"
+     },
+     {
+      "k": "415",
+      "n": "+2,786"
+     },
+     {
+      "k": "407.5",
+      "n": "+2,733"
+     }
+    ],
+    "since": "20261207"
+   }
+  },
+  {
+   "sym": "COIN",
+   "name": "Coinbase",
+   "last": 97.53,
+   "asof": "2026-12-11",
+   "expiry": "2026-12-18",
+   "days": 5,
+   "move": 0.0,
+   "move_pct": 0.0,
+   "box_half": 0.0,
+   "box_pct": 0.0,
+   "close_lo": 97.53,
+   "close_hi": 97.53,
+   "zone": "CALM",
+   "line": 92.26,
+   "line_pct": -5.4,
+   "zone_text": "CALM day: price is over the volatility line (92.26). Days here tend to run smaller and steadier. Levels tend to hold better and the box edges are less likely to be reached.",
+   "rich_label": "OPTIONS CHEAP",
+   "rich_text": "Options are priced cheap: only 0.8x what price has actually been moving. Expect the day to use more of the box.",
+   "ceiling": 105.0,
+   "ceiling_pct": "+7.7%",
+   "floor": 95.0,
+   "floor_pct": "-2.6%",
+   "week_risk": null,
+   "details": [
+    "30-day implied volatility 82.5%",
+    "0.88 puts open per call",
+    "downside puts -7.6 vol points over at-the-money"
+   ],
+   "odds": {
+    "expiry": "Fri Dec 18",
+    "rows": [
+     {
+      "level": "99.5",
+      "side": "rs",
+      "finish": "above 43%",
+      "touch": "58%",
+      "w": 43,
+      "tw": 58
+     },
+     {
+      "level": "99",
+      "side": "rs",
+      "finish": "above 46%",
+      "touch": "61%",
+      "w": 46,
+      "tw": 61
+     },
+     {
+      "level": "98",
+      "side": "rs",
+      "finish": "above 49%",
+      "touch": "64%",
+      "w": 49,
+      "tw": 64
+     },
+     {
+      "level": "97.5",
+      "side": "rd",
+      "finish": "below 51%",
+      "touch": "66%",
+      "w": 51,
+      "tw": 66
+     },
+     {
+      "level": "97",
+      "side": "rd",
+      "finish": "below 47%",
+      "touch": "62%",
+      "w": 47,
+      "tw": 62
+     },
+     {
+      "level": "96.5",
+      "side": "rd",
+      "finish": "below 43%",
+      "touch": "58%",
+      "w": 43,
+      "tw": 58
+     }
+    ]
+   },
+   "ovn": {
+    "calls": "+41,816",
+    "puts": "+18,051",
+    "lean": "far more calls than puts",
+    "cb": [
+     {
+      "k": "105",
+      "n": "+8,802"
+     },
+     {
+      "k": "101",
+      "n": "+8,613"
+     },
+     {
+      "k": "102",
+      "n": "+6,955"
+     }
+    ],
+    "pb": [
+     {
+      "k": "96",
+      "n": "+2,994"
+     },
+     {
+      "k": "92",
+      "n": "+2,851"
+     },
+     {
+      "k": "91",
+      "n": "+2,565"
+     }
+    ],
+    "since": "20261207"
+   }
+  },
+  {
+   "sym": "MSTR",
+   "name": "Strategy (MicroStrategy)",
+   "last": 60.16,
+   "asof": "2026-12-11",
+   "expiry": "2026-12-18",
+   "days": 5,
+   "move": 7.2,
+   "move_pct": 12.0,
+   "box_half": 4.02,
+   "box_pct": 6.69,
+   "close_lo": 52.96,
+   "close_hi": 67.36,
+   "zone": "CALM",
+   "line": 60.08,
+   "line_pct": -0.13,
+   "zone_text": "CALM day: price is over the volatility line (60.08). Days here tend to run smaller and steadier. Levels tend to hold better and the box edges are less likely to be reached.",
+   "rich_label": "OPTIONS CHEAP",
+   "rich_text": "Options are priced cheap: only 0.8x what price has actually been moving. Expect the day to use more of the box.",
+   "ceiling": 68.0,
+   "ceiling_pct": "+13.0%",
+   "floor": 60.0,
+   "floor_pct": "-0.3%",
+   "week_risk": null,
+   "details": [
+    "30-day implied volatility 100.7%",
+    "1.12 puts open per call",
+    "downside puts 8.5 vol points over at-the-money"
+   ],
+   "odds": {
+    "expiry": "Fri Dec 18",
+    "rows": [
+     {
+      "level": "64",
+      "side": "rs",
+      "finish": "above 33%",
+      "touch": "48%",
+      "w": 33,
+      "tw": 48
+     },
+     {
+      "level": "63",
+      "side": "rs",
+      "finish": "above 38%",
+      "touch": "52%",
+      "w": 38,
+      "tw": 52
+     },
+     {
+      "level": "62",
+      "side": "rs",
+      "finish": "above 42%",
+      "touch": "57%",
+      "w": 42,
+      "tw": 57
+     },
+     {
+      "level": "61",
+      "side": "rs",
+      "finish": "above 48%",
+      "touch": "63%",
+      "w": 48,
+      "tw": 63
+     },
+     {
+      "level": "60",
+      "side": "rd",
+      "finish": "below 46%",
+      "touch": "61%",
+      "w": 46,
+      "tw": 61
+     },
+     {
+      "level": "59",
+      "side": "rd",
+      "finish": "below 43%",
+      "touch": "58%",
+      "w": 43,
+      "tw": 58
+     },
+     {
+      "level": "58",
+      "side": "rd",
+      "finish": "below 40%",
+      "touch": "55%",
+      "w": 40,
+      "tw": 55
+     },
+     {
+      "level": "57",
+      "side": "rd",
+      "finish": "below 34%",
+      "touch": "49%",
+      "w": 34,
+      "tw": 49
+     },
+     {
+      "level": "56",
+      "side": "rd",
+      "finish": "below 30%",
+      "touch": "45%",
+      "w": 30,
+      "tw": 45
+     }
+    ]
+   },
+   "ovn": {
+    "calls": "+56,559",
+    "puts": "+46,690",
+    "lean": "more calls than puts",
+    "cb": [
+     {
+      "k": "64",
+      "n": "+24,532"
+     },
+     {
+      "k": "66",
+      "n": "+11,831"
+     },
+     {
+      "k": "63",
+      "n": "+7,454"
+     }
+    ],
+    "pb": [
+     {
+      "k": "56",
+      "n": "+8,779"
+     },
+     {
+      "k": "55",
+      "n": "+7,001"
+     },
+     {
+      "k": "60",
+      "n": "+6,563"
+     }
+    ],
+    "since": "20261207"
+   }
+  },
+  {
+   "sym": "DIS",
+   "name": "Disney",
+   "last": 131.7,
+   "asof": "2026-12-11",
+   "expiry": "2026-12-18",
+   "days": 5,
+   "move": 3.94,
+   "move_pct": 3.0,
+   "box_half": 2.2,
+   "box_pct": 1.67,
+   "close_lo": 127.76,
+   "close_hi": 135.63,
+   "zone": "CALM",
+   "line": null,
+   "line_pct": null,
+   "zone_text": "CALM day: option dealers are positioned to lean against moves. Days here tend to run smaller and steadier. Levels tend to hold better and the box edges are less likely to be reached.",
+   "rich_label": "OPTIONS RICH",
+   "rich_text": "Options are priced rich: 1.6x what price has actually been moving. Expect a smaller day than the box.",
+   "ceiling": 135.0,
+   "ceiling_pct": "+2.5%",
+   "floor": 130.0,
+   "floor_pct": "-1.3%",
+   "week_risk": null,
+   "details": [
+    "30-day implied volatility 27.1%",
+    "0.48 puts open per call"
+   ],
+   "odds": {
+    "expiry": "Fri Dec 18",
+    "rows": [
+     {
+      "level": "136",
+      "side": "rs",
+      "finish": "above 18%",
+      "touch": "33%",
+      "w": 18,
+      "tw": 33
+     },
+     {
+      "level": "135",
+      "side": "rs",
+      "finish": "above 21%",
+      "touch": "36%",
+      "w": 21,
+      "tw": 36
+     },
+     {
+      "level": "134",
+      "side": "rs",
+      "finish": "above 25%",
+      "touch": "40%",
+      "w": 25,
+      "tw": 40
+     },
+     {
+      "level": "133",
+      "side": "rs",
+      "finish": "above 30%",
+      "touch": "45%",
+      "w": 30,
+      "tw": 45
+     },
+     {
+      "level": "132",
+      "side": "rs",
+      "finish": "above 36%",
+      "touch": "51%",
+      "w": 36,
+      "tw": 51
+     },
+     {
+      "level": "131",
+      "side": "rd",
+      "finish": "below 50%",
+      "touch": "65%",
+      "w": 50,
+      "tw": 65
+     },
+     {
+      "level": "130",
+      "side": "rd",
+      "finish": "below 35%",
+      "touch": "50%",
+      "w": 35,
+      "tw": 50
+     },
+     {
+      "level": "129",
+      "side": "rd",
+      "finish": "below 34%",
+      "touch": "49%",
+      "w": 34,
+      "tw": 49
+     },
+     {
+      "level": "128",
+      "side": "rd",
+      "finish": "below 27%",
+      "touch": "42%",
+      "w": 27,
+      "tw": 42
+     }
+    ]
+   },
+   "ovn": {
+    "calls": "+4,027",
+    "puts": "+4,757",
+    "lean": "about even",
+    "cb": [
+     {
+      "k": "133",
+      "n": "+938"
+     },
+     {
+      "k": "135",
+      "n": "+791"
+     },
+     {
+      "k": "134",
+      "n": "+754"
+     }
+    ],
+    "pb": [
+     {
+      "k": "128",
+      "n": "+1,136"
+     },
+     {
+      "k": "133",
+      "n": "+1,094"
+     },
+     {
+      "k": "130",
+      "n": "+771"
+     }
+    ],
+    "since": "20261207"
+   }
+  },
+  {
+   "sym": "WMT",
+   "name": "Walmart",
+   "last": 124.17,
+   "asof": "2026-12-11",
+   "expiry": "2026-12-18",
+   "days": 5,
+   "move": 3.58,
+   "move_pct": 2.9,
+   "box_half": 2.0,
+   "box_pct": 1.61,
+   "close_lo": 120.59,
+   "close_hi": 127.74,
+   "zone": "FAST",
+   "line": 125.93,
+   "line_pct": 1.42,
+   "zone_text": "FAST day: price is under the volatility line (125.93). Expect bigger, faster swings than usual. Give levels more room; the box edges are more reachable today.",
+   "rich_label": "OPTIONS RICH",
+   "rich_text": "Options are priced rich: 1.5x what price has actually been moving. Expect a smaller day than the box.",
+   "ceiling": 125.0,
+   "ceiling_pct": "+0.7%",
+   "floor": 120.0,
+   "floor_pct": "-3.4%",
+   "week_risk": null,
+   "details": [
+    "30-day implied volatility 22.9%",
+    "1.17 puts open per call",
+    "downside puts -0.1 vol points over at-the-money"
+   ],
+   "odds": {
+    "expiry": "Fri Dec 18",
+    "rows": [
+     {
+      "level": "128",
+      "side": "rs",
+      "finish": "above 23%",
+      "touch": "38%",
+      "w": 23,
+      "tw": 38
+     },
+     {
+      "level": "127",
+      "side": "rs",
+      "finish": "above 29%",
+      "touch": "44%",
+      "w": 29,
+      "tw": 44
+     },
+     {
+      "level": "126",
+      "side": "rs",
+      "finish": "above 36%",
+      "touch": "51%",
+      "w": 36,
+      "tw": 51
+     },
+     {
+      "level": "125",
+      "side": "rs",
+      "finish": "above 43%",
+      "touch": "58%",
+      "w": 43,
+      "tw": 58
+     },
+     {
+      "level": "124",
+      "side": "rd",
+      "finish": "below 48%",
+      "touch": "63%",
+      "w": 48,
+      "tw": 63
+     },
+     {
+      "level": "123",
+      "side": "rd",
+      "finish": "below 45%",
+      "touch": "60%",
+      "w": 45,
+      "tw": 60
+     },
+     {
+      "level": "121",
+      "side": "rd",
+      "finish": "below 30%",
+      "touch": "45%",
+      "w": 30,
+      "tw": 45
+     },
+     {
+      "level": "120",
+      "side": "rd",
+      "finish": "below 15%",
+      "touch": "30%",
+      "w": 15,
+      "tw": 30
+     }
+    ]
+   },
+   "ovn": {
+    "calls": "+11,907",
+    "puts": "+9,716",
+    "lean": "more calls than puts",
+    "cb": [
+     {
+      "k": "130",
+      "n": "+4,998"
+     },
+     {
+      "k": "128",
+      "n": "+3,722"
+     },
+     {
+      "k": "129",
+      "n": "+1,802"
+     }
+    ],
+    "pb": [
+     {
+      "k": "126",
+      "n": "+3,134"
+     },
+     {
+      "k": "120",
+      "n": "+1,269"
+     },
+     {
+      "k": "125",
+      "n": "+1,265"
+     }
+    ],
+    "since": "20261207"
+   }
+  },
+  {
+   "sym": "COST",
+   "name": "Costco",
+   "last": 1048.88,
+   "asof": "2026-12-11",
+   "expiry": "2026-12-18",
+   "days": 5,
+   "move": 26.67,
+   "move_pct": 2.5,
+   "box_half": 14.91,
+   "box_pct": 1.42,
+   "close_lo": 1022.21,
+   "close_hi": 1075.56,
+   "zone": "FAST",
+   "line": 1089.49,
+   "line_pct": 3.87,
+   "zone_text": "FAST day: price is under the volatility line (1089.49). Expect bigger, faster swings than usual. Give levels more room; the box edges are more reachable today.",
+   "rich_label": "OPTIONS FAIR",
+   "rich_text": "Options are priced about in line with recent moves (1.3x). The box is a fair guide to the day.",
+   "ceiling": 1070.0,
+   "ceiling_pct": "+2.0%",
+   "floor": 1020.0,
+   "floor_pct": "-2.8%",
+   "week_risk": null,
+   "details": [
+    "30-day implied volatility 20.5%",
+    "1.40 puts open per call",
+    "downside puts -0.5 vol points over at-the-money"
+   ],
+   "odds": {
+    "expiry": "Fri Dec 18",
+    "rows": [
+     {
+      "level": "1070",
+      "side": "rs",
+      "finish": "above 21%",
+      "touch": "36%",
+      "w": 21,
+      "tw": 36
+     },
+     {
+      "level": "1065",
+      "side": "rs",
+      "finish": "above 33%",
+      "touch": "48%",
+      "w": 33,
+      "tw": 48
+     },
+     {
+      "level": "1060",
+      "side": "rs",
+      "finish": "above 44%",
+      "touch": "59%",
+      "w": 44,
+      "tw": 59
+     },
+     {
+      "level": "1055",
+      "side": "rs",
+      "finish": "above 46%",
+      "touch": "61%",
+      "w": 46,
+      "tw": 61
+     },
+     {
+      "level": "1050",
+      "side": "rs",
+      "finish": "above 47%",
+      "touch": "62%",
+      "w": 47,
+      "tw": 62
+     },
+     {
+      "level": "1045",
+      "side": "rd",
+      "finish": "below 44%",
+      "touch": "60%",
+      "w": 44,
+      "tw": 60
+     },
+     {
+      "level": "1040",
+      "side": "rd",
+      "finish": "below 36%",
+      "touch": "51%",
+      "w": 36,
+      "tw": 51
+     },
+     {
+      "level": "1035",
+      "side": "rd",
+      "finish": "below 30%",
+      "touch": "45%",
+      "w": 30,
+      "tw": 45
+     },
+     {
+      "level": "1030",
+      "side": "rd",
+      "finish": "below 25%",
+      "touch": "40%",
+      "w": 25,
+      "tw": 40
+     }
+    ]
+   },
+   "ovn": {
+    "calls": "+3,723",
+    "puts": "+5,375",
+    "lean": "more puts than calls",
+    "cb": [
+     {
+      "k": "970",
+      "n": "+1,340"
+     },
+     {
+      "k": "1100",
+      "n": "+503"
+     },
+     {
+      "k": "950",
+      "n": "+463"
+     }
+    ],
+    "pb": [
+     {
+      "k": "970",
+      "n": "+1,931"
+     },
+     {
+      "k": "950",
+      "n": "+1,016"
+     },
+     {
+      "k": "965",
+      "n": "+695"
+     }
+    ],
+    "since": "20261207"
+   }
+  },
+  {
+   "sym": "LLY",
+   "name": "Eli Lilly",
+   "last": 1374.86,
+   "asof": "2026-12-11",
+   "expiry": "2026-12-18",
+   "days": 5,
+   "move": 50.27,
+   "move_pct": 3.7,
+   "box_half": 28.1,
+   "box_pct": 2.04,
+   "close_lo": 1324.58,
+   "close_hi": 1425.13,
+   "zone": "FAST",
+   "line": 1393.78,
+   "line_pct": 1.38,
+   "zone_text": "FAST day: price is under the volatility line (1393.78). Expect bigger, faster swings than usual. Give levels more room; the box edges are more reachable today.",
+   "rich_label": "OPTIONS FAIR",
+   "rich_text": "Options are priced about in line with recent moves (1.3x). The box is a fair guide to the day.",
+   "ceiling": 1400.0,
+   "ceiling_pct": "+1.8%",
+   "floor": 1360.0,
+   "floor_pct": "-1.1%",
+   "week_risk": null,
+   "details": [
+    "30-day implied volatility 32.3%",
+    "1.30 puts open per call",
+    "downside puts 0.3 vol points over at-the-money"
+   ],
+   "odds": {
+    "expiry": "Fri Dec 18",
+    "rows": [
+     {
+      "level": "1410",
+      "side": "rs",
+      "finish": "above 29%",
+      "touch": "44%",
+      "w": 29,
+      "tw": 44
+     },
+     {
+      "level": "1400",
+      "side": "rs",
+      "finish": "above 41%",
+      "touch": "56%",
+      "w": 41,
+      "tw": 56
+     },
+     {
+      "level": "1390",
+      "side": "rs",
+      "finish": "above 44%",
+      "touch": "59%",
+      "w": 44,
+      "tw": 59
+     },
+     {
+      "level": "1380",
+      "side": "rs",
+      "finish": "above 47%",
+      "touch": "62%",
+      "w": 47,
+      "tw": 62
+     },
+     {
+      "level": "1370",
+      "side": "rd",
+      "finish": "below 48%",
+      "touch": "63%",
+      "w": 48,
+      "tw": 63
+     },
+     {
+      "level": "1360",
+      "side": "rd",
+      "finish": "below 38%",
+      "touch": "53%",
+      "w": 38,
+      "tw": 53
+     },
+     {
+      "level": "1350",
+      "side": "rd",
+      "finish": "below 31%",
+      "touch": "46%",
+      "w": 31,
+      "tw": 46
+     },
+     {
+      "level": "1340",
+      "side": "rd",
+      "finish": "below 26%",
+      "touch": "41%",
+      "w": 26,
+      "tw": 41
+     },
+     {
+      "level": "1330",
+      "side": "rd",
+      "finish": "below 24%",
+      "touch": "39%",
+      "w": 24,
+      "tw": 39
+     }
+    ]
+   },
+   "ovn": {
+    "calls": "+1,624",
+    "puts": "+11,306",
+    "lean": "far more puts than calls",
+    "cb": [
+     {
+      "k": "1300",
+      "n": "+725"
+     },
+     {
+      "k": "1260",
+      "n": "+553"
+     },
+     {
+      "k": "1240",
+      "n": "+521"
+     }
+    ],
+    "pb": [
+     {
+      "k": "1300",
+      "n": "+1,367"
+     },
+     {
+      "k": "1320",
+      "n": "+1,283"
+     },
+     {
+      "k": "1250",
+      "n": "+1,137"
+     }
+    ],
+    "since": "20261207"
    }
   }
  ],
