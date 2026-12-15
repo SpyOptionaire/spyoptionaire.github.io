@@ -41,8 +41,8 @@ permalink: /levels/
     </div>
     <div class="l2l-side">
       <div class="l2l-card">
-        {% if lastr %}<p class="l2l-mono">{{ D.last.date | upcase }}</p>
-        <p style="margin:6px 0 0">Level of the Day <b class="{% if lastr.side == 'S' %}s{% else %}m{% endif %}">{{ lastr.price }}</b> ({{ lastr.odds }}%):</p>
+        {% if lastr %}<p class="l2l-mono">LAST SESSION &middot; {{ D.last.date | upcase }}</p>
+        <p style="margin:6px 0 0">Its Level of the Day was <b class="{% if lastr.side == 'S' %}s{% else %}m{% endif %}">{{ lastr.price }}</b> ({{ lastr.odds }}%):</p>
         <p style="margin:6px 0 16px">{% if lastr.hit %}<span class="l2l-chip hit">Reached{% if lastr.time != '' %} {{ lastr.time }}{% endif %}</span>{% else %}<span class="l2l-chip miss">Not reached</span>{% endif %}</p>{% endif %}
         {% if rec %}<p class="l2l-mono">SINCE {{ D.since | upcase }}</p><p class="l2l-big">{{ rec.hits }} <span>of {{ rec.n }}</span></p>
         <p class="l2l-sub" style="font-size:14px">Levels of the Day reached; odds averaged {{ rec.avg }}%</p>{% endif %}
