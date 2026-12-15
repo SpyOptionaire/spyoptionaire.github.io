@@ -3,101 +3,135 @@ layout: default
 title: Earnings
 description: When the big stocks report, how much they usually move on earnings, and the earnings plays that held up in testing, with their history. Zero-or-hero lottos are marked as such. Education only, not financial advice.
 permalink: /earnings/
+wide: true
 ---
 {% assign E = site.data.earnings %}
 {% assign EO = site.data.earnings_options %}
 <section class="hero">
   <h1>Earnings</h1>
-  <p>Who reports next, how much each stock usually moves on its report, and the earnings plays that held up in our tests, with every past result. Prices as of {{ E.asof }}.</p>
+  <p>Who reports next, how much each stock usually moves on its report, and every past result. Prices as of {{ E.asof }}.</p>
 </section>
-<p class="pre"><span class="tag warn">ZERO OR HERO</span> Earnings options are lottos. Option prices jump before a report and collapse right after it, so a bet placed before the report can lose most of its value even when the stock moves your way. Only the Earnings Swing has held up in testing.</p>
+<p class="pre"><span class="tag warn">ZERO OR HERO</span> Earnings options are lottos: prices jump before a report and collapse right after it. Only the Earnings Swing has held up in testing.</p>
 
-<div class="board one">
+<div class="e-top">
 <div class="card">
-  <div class="sh"><span class="k">Reporting in the next 7 days</span>{% if E.week.size > 0 %}<span class="wr">{{ E.week.size }} report{% if E.week.size != 1 %}s{% endif %}</span>{% endif %}</div>
+  <div class="sh"><span class="k">Next 7 days</span>{% if E.week.size > 0 %}<span class="wr">{{ E.week.size }} report{% if E.week.size != 1 %}s{% endif %}</span>{% endif %}</div>
   {% if E.week.size > 0 %}
-  <table class="lad swt ewk">
-    <thead><tr><th>Stock</th><th>When</th><th>Usual move</th><th>Up after</th></tr></thead>
-    <tbody>
-    {% assign prev = "" %}{% for u in E.week %}{% assign T = nil %}{% for x in E.tickers %}{% if x.sym == u.sym %}{% assign T = x %}{% endif %}{% endfor %}
-    {% if u.date != prev %}{% assign n = 0 %}{% for v in E.week %}{% if v.date == u.date %}{% assign n = n | plus: 1 %}{% endif %}{% endfor %}<tr class="eday"><td colspan="4">{{ u.date }}{% if n > 1 %} <span class="muted">&middot; {{ n }} reports</span>{% endif %}</td></tr>{% assign prev = u.date %}{% endif %}
-    <tr><td><a class="epick" href="#{{ u.sym }}" data-s="{{ u.sym }}"><b>{{ u.sym }}</b></a> <span class="enm">{{ u.name }}</span></td><td>{% if u.time contains "after" %}After close{% elsif u.time contains "before" %}Before open{% else %}{{ u.time }}{% endif %}</td><td>&plusmn;{{ u.usual }}</td><td>{% if T %}{{ T.up8 }}{% else %}-{% endif %}</td></tr>
-    {% endfor %}
-    </tbody>
-  </table>
-  <p class="asof">Tap a stock for its full earnings history. Dates are estimated from the same week last year until the company confirms. If one sets up, the Earnings Swing posts here on its reaction day. Up after = how many of its last reports the stock closed up on.</p>
-  {% else %}<p class="empty">None of our stocks reports in the next 7 days.</p>{% endif %}
-</div>
-
-<div class="card">
-  <span class="k">Coming up</span>
-  <table class="lad swt">
-    <thead><tr><th>Date</th><th>Stock</th><th>When</th><th>Usual move</th></tr></thead>
-    <tbody>{% for u in E.upcoming %}<tr><td>{{ u.date }}</td><td><b>{{ u.sym }}</b></td><td>{{ u.time }}</td><td>&plusmn;{{ u.usual }}</td></tr>{% endfor %}</tbody>
-  </table>
-  <p class="asof">Dates are estimated from the same week last year until the company confirms. Usual move = the median earnings-day move over the last 3 years, close to close.</p>
-</div>
-
-<div class="card">
-  <div class="sh"><span class="k">Earnings Swing: how it has done</span><span class="wr">{{ E.record.cont.next_up_test }}% win rate</span></div>
-  <table class="lad">
-    <thead><tr><th>30 stocks</th><th>Up next day</th><th>Avg 5 days</th><th>Normal 5 days</th></tr></thead>
-    <tbody>
-      <tr><td>2017 - 2022</td><td>{{ E.record.cont.next_up_train }}%</td><td class="up">{{ E.record.cont.train }}</td><td class="muted">{{ E.record.cont.normal_train }}</td></tr>
-      <tr><td>2023 - 2026</td><td>{{ E.record.cont.next_up_test }}%</td><td class="up">{{ E.record.cont.test }}</td><td class="muted">{{ E.record.cont.normal_test }}</td></tr>
-    </tbody>
-  </table>
-  <p class="asof">The stock after each Earnings Swing, against a normal 5 days for the same stocks. Positive {{ E.record.cont.years }}. Guessing the report's direction before it comes out has been a coin flip ({{ E.record.coin.up_test }}% up lately).</p>
-</div>
-
-<div class="card">
-  <div class="sh"><span class="k">Earnings Swing on real option prices</span><span class="wr">{{ EO.near.win }}% win rate</span></div>
-  <table class="lad">
-    <thead><tr><th>{{ EO.period }}</th><th>Nearest expiry</th><th>Calmer <i>3+ days out</i></th><th>Stock <i>5 days</i></th></tr></thead>
-    <tbody>
-      <tr class="tot"><td><b>Avg a trade</b> <i>{{ EO.n_near }} / {{ EO.n_calm }} / {{ EO.n_stock }} trades</i></td><td class="up">+{{ EO.near.avg }}%</td><td class="up">+{{ EO.calm.avg }}%</td><td class="up">+{{ EO.stock.avg }}%</td></tr>
-      <tr><td>Winners</td><td>{{ EO.near.win }}%</td><td>{{ EO.calm.win }}%</td><td>{{ EO.stock.win }}%</td></tr>
-      <tr><td>Worst trade</td><td class="dn">-{{ EO.near.worst }}%</td><td class="dn">-{{ EO.calm.worst }}%</td><td class="dn">-{{ EO.stock.worst }}%</td></tr>
-      {% for y in EO.years %}<tr><td>{{ y.y }}</td><td class="{% if y.v >= 0 %}up{% else %}dn{% endif %}">{% if y.v >= 0 %}+{% endif %}{{ y.v }}%</td><td class="{% if y.c >= 0 %}up{% else %}dn{% endif %}">{% if y.c >= 0 %}+{% endif %}{{ y.c }}%</td><td class="{% if y.s >= 0 %}up{% else %}dn{% endif %}">{% if y.s >= 0 %}+{% endif %}{{ y.s }}%</td></tr>{% endfor %}
-    </tbody>
-  </table>
-  <p class="asof">Calls bought at the ask near the close on the reaction day, sold at the bid within 5 days, $0.65 a contract each way; the stock is bought at the same close and held 5 days. A thin edge: 2023 carried it, 2025 was mixed and 2026 has been negative so far on the options; the stock stayed positive every year. Every trade uses the same risk; the whole premium is the risk.</p>
-</div>
-
-<div class="card">
-  <span class="k">Each stock's earnings history</span>
-  <div class="picker">{% for t in E.tickers %}<button data-s="{{ t.sym }}">{{ t.sym }}</button>{% endfor %}</div>
-  {% for t in E.tickers %}
-  <div class="ehist" data-s="{{ t.sym }}" hidden>
-    <div class="ch"><span class="sym">{{ t.sym }}</span><span class="nm">{{ t.name }}</span>{% if t.next %}<span class="px">next: {{ t.next }}</span>{% endif %}</div>
-    <p>Usual earnings move <b>&plusmn;{{ t.usual }}</b>; up after {{ t.up8 }} of its last reports; biggest {{ t.best }} / {{ t.worst }}.</p>
-    <table class="lad swt">
-      <thead><tr><th>Reaction day</th><th>Move</th><th>Next day</th><th>5 days</th></tr></thead>
-      <tbody>{% for h in t.history %}<tr><td>{{ h.date }}{% if h.cont %} <span class="tag bull">swing</span>{% endif %}</td><td class="{% if h.up %}up{% else %}dn{% endif %}">{{ h.move }}</td><td>{{ h.n1 }}</td><td>{{ h.n5 }}</td></tr>{% endfor %}</tbody>
-    </table>
-  </div>
+  <div class="e-wk">
+  {% for u in E.week %}{% assign T = nil %}{% for x in E.tickers %}{% if x.sym == u.sym %}{% assign T = x %}{% endif %}{% endfor %}
+    <a class="e-row epick" href="#{{ u.sym }}" data-s="{{ u.sym }}">
+      <span><b>{{ u.sym }}</b><small>{{ u.name }}</small></span>
+      <span>{{ u.date }}<small>{% if u.time contains "after" %}after the close{% elsif u.time contains "before" %}before the open{% else %}{{ u.time }}{% endif %}</small></span>
+      <span class="r">&plusmn;{{ u.usual }}<small>usual move</small></span>
+      <span class="r">{% if T %}{{ T.up8 }}{% else %}-{% endif %}<small>closed up</small></span>
+    </a>
   {% endfor %}
-  <p class="asof"><span class="tag bull">swing</span> = an Earnings Swing day. Next day / 5 days = from the reaction day's close.</p>
+  </div>
+  <p class="asof">Tap a stock for its history. If one sets up, the Earnings Swing posts here on its reaction day.</p>
+  {% else %}
+  <p class="empty">None of our stocks reports in the next 7 days.{% if E.upcoming.size > 0 %} Next: <a class="epick" href="#{{ E.upcoming[0].sym }}" data-s="{{ E.upcoming[0].sym }}"><b>{{ E.upcoming[0].sym }}</b></a> on {{ E.upcoming[0].date }}.{% endif %}</p>
+  {% endif %}
 </div>
 
 <div class="card">
-  <span class="k">Latest earnings reactions</span>
-  <table class="lad swt">
-    <thead><tr><th>Day</th><th>Stock</th><th>Move</th><th>5 days</th></tr></thead>
-    <tbody>{% for r in E.recent %}<tr><td>{{ r.date }}</td><td><b>{{ r.sym }}</b>{% if r.cont %} <span class="tag bull">swing</span>{% endif %}</td><td class="{% if r.up %}up{% else %}dn{% endif %}">{{ r.move }}</td><td>{% if r.n5 %}{{ r.n5 }}{% else %}-{% endif %}</td></tr>{% endfor %}</tbody>
-  </table>
+  <div class="sh"><span class="k">Coming up</span><span class="muted e-cnt">{{ E.upcoming.size }} reports</span></div>
+  <div class="e-grid collapsed" id="e-grid">
+  {% for u in E.upcoming %}
+    <a class="e-chip epick{% if forloop.index > 12 %} more{% elsif forloop.index > 8 %} more8{% endif %}" href="#{{ u.sym }}" data-s="{{ u.sym }}">
+      <span><small>{{ u.date }}</small><b>{{ u.sym }}</b> <i>{% if u.time contains "after" %}AC{% elsif u.time contains "before" %}BO{% endif %}</i></span>
+      <span class="mv">&plusmn;{{ u.usual }}</span>
+    </a>
+  {% endfor %}
+  </div>
+  {% if E.upcoming.size > 12 %}<button class="e-more" id="e-more" type="button">Show all {{ E.upcoming.size }}</button>{% endif %}
+  <p class="asof">BO = before the open, AC = after the close. &plusmn; = its usual earnings move. Dates are estimated from the same week last year until the company confirms.</p>
 </div>
 </div>
-<div class="note">
-  <p><b>Usual move</b> = the median close-to-close move on the day the market reacts to the report (the next day for reports after the close). Dates and timing come from the companies' SEC filings.</p>
+
+<div class="card e-tabs" id="e-tabs">
+  <div class="picker tabs e-tabbar">
+    <button type="button" data-t="hist" class="on">Stock history</button>
+    <button type="button" data-t="recent">Latest<span class="lg"> reactions</span></button>
+    <button type="button" data-t="swing"><span class="lg">Earnings </span>Swing record</button>
+  </div>
+
+  <div class="e-panel" data-t="hist">
+    <div class="e-pick">
+      <label for="e-sel" class="muted">Stock</label>
+      <select id="e-sel" class="e-sel">{% for t in E.tickers %}<option value="{{ t.sym }}">{{ t.sym }} &middot; {{ t.name }}</option>{% endfor %}</select>
+    </div>
+    {% for t in E.tickers %}
+    <div class="ehist" data-s="{{ t.sym }}" hidden>
+      <div class="ch"><span class="sym">{{ t.sym }}</span><span class="nm">{{ t.name }}</span>{% if t.next %}<span class="px">next: {{ t.next }}{% if t.next_time %} <span class="muted">{{ t.next_time }}</span>{% endif %}</span>{% endif %}</div>
+      <div class="e-stats">
+        <div class="e-stat"><small>Usual move</small><b>&plusmn;{{ t.usual }}</b></div>
+        <div class="e-stat"><small>Closed up after</small><b>{{ t.up8 }}</b></div>
+        <div class="e-stat"><small>Biggest up</small><b class="up">{{ t.best }}</b></div>
+        <div class="e-stat"><small>Biggest down</small><b class="dn">{{ t.worst }}</b></div>
+      </div>
+      <table class="lad swt e-hist">
+        <thead><tr><th>Reaction day</th><th>Move</th><th class="e-bh"></th><th>Next day</th><th>5 days</th></tr></thead>
+        <tbody>{% for h in t.history %}<tr><td>{{ h.date }}{% if h.cont %} <span class="tag bull">swing</span>{% endif %}</td><td class="{% if h.up %}up{% else %}dn{% endif %}">{{ h.move }}</td><td class="e-bc"><span class="e-trk" data-v="{{ h.move }}"><span class="e-b"></span></span></td><td>{{ h.n1 }}</td><td>{{ h.n5 }}</td></tr>{% endfor %}</tbody>
+      </table>
+    </div>
+    {% endfor %}
+    <p class="asof">Usual move = the median close-to-close move on the day the market reacts to the report (the next day for reports after the close), last 3 years. Next day / 5 days = from that day's close. <span class="tag bull">swing</span> = an Earnings Swing day.</p>
+  </div>
+
+  <div class="e-panel" data-t="recent" hidden>
+    <table class="lad swt">
+      <thead><tr><th>Reaction day</th><th>Stock</th><th>Move</th><th>Next day</th><th>5 days</th></tr></thead>
+      <tbody>{% for r in E.recent %}<tr><td>{{ r.date }}</td><td><a class="epick" href="#{{ r.sym }}" data-s="{{ r.sym }}"><b>{{ r.sym }}</b></a>{% if r.cont %} <span class="tag bull">swing</span>{% endif %}</td><td class="{% if r.up %}up{% else %}dn{% endif %}">{{ r.move }}</td><td>{% if r.n1 %}{{ r.n1 }}{% else %}-{% endif %}</td><td>{% if r.n5 %}{{ r.n5 }}{% else %}-{% endif %}</td></tr>{% endfor %}</tbody>
+    </table>
+    <p class="asof">The latest reports from our 30 stocks. Tap one for its full history.</p>
+  </div>
+
+  <div class="e-panel" data-t="swing" hidden>
+    <div class="e-two">
+      <div>
+        <div class="sh"><span class="k">The stock after each Earnings Swing</span><span class="wr">{{ E.record.cont.next_up_test }}% up next day</span></div>
+        <table class="lad">
+          <thead><tr><th>30 stocks</th><th>Up next day</th><th>Avg 5 days</th><th>Normal 5 days</th></tr></thead>
+          <tbody>
+            <tr><td>2017 - 2022</td><td>{{ E.record.cont.next_up_train }}%</td><td class="up">{{ E.record.cont.train }}</td><td class="muted">{{ E.record.cont.normal_train }}</td></tr>
+            <tr><td>2023 - 2026</td><td>{{ E.record.cont.next_up_test }}%</td><td class="up">{{ E.record.cont.test }}</td><td class="muted">{{ E.record.cont.normal_test }}</td></tr>
+          </tbody>
+        </table>
+        <p class="asof">Against a normal 5 days for the same stocks. Positive {{ E.record.cont.years }}. Guessing the report's direction before it comes out has been a coin flip ({{ E.record.coin.up_test }}% up lately).</p>
+      </div>
+      <div>
+        <div class="sh"><span class="k">On real option prices</span><span class="wr">{{ EO.near.win }}% winners</span></div>
+        <table class="lad">
+          <thead><tr><th>{{ EO.period }}</th><th>Nearest expiry</th><th>Calmer <i>3+ days out</i></th><th>Stock <i>5 days</i></th></tr></thead>
+          <tbody>
+            <tr class="tot"><td><b>Avg a trade</b> <i>{{ EO.n_near }} / {{ EO.n_calm }} / {{ EO.n_stock }} trades</i></td><td class="up">+{{ EO.near.avg }}%</td><td class="up">+{{ EO.calm.avg }}%</td><td class="up">+{{ EO.stock.avg }}%</td></tr>
+            <tr><td>Winners</td><td>{{ EO.near.win }}%</td><td>{{ EO.calm.win }}%</td><td>{{ EO.stock.win }}%</td></tr>
+            <tr><td>Worst trade</td><td class="dn">-{{ EO.near.worst }}%</td><td class="dn">-{{ EO.calm.worst }}%</td><td class="dn">-{{ EO.stock.worst }}%</td></tr>
+            {% for y in EO.years %}<tr><td>{{ y.y }}</td><td class="{% if y.v >= 0 %}up{% else %}dn{% endif %}">{% if y.v >= 0 %}+{% endif %}{{ y.v }}%</td><td class="{% if y.c >= 0 %}up{% else %}dn{% endif %}">{% if y.c >= 0 %}+{% endif %}{{ y.c }}%</td><td class="{% if y.s >= 0 %}up{% else %}dn{% endif %}">{% if y.s >= 0 %}+{% endif %}{{ y.s }}%</td></tr>{% endfor %}
+          </tbody>
+        </table>
+        <p class="asof">Calls bought at the ask near the close on the reaction day, sold at the bid within 5 days, $0.65 a contract each way; the stock is bought at the same close and held 5 days. A thin edge: 2023 carried it, 2025 was mixed and 2026 has been negative so far on the options; the stock stayed positive every year. The whole premium is the risk.</p>
+      </div>
+    </div>
+  </div>
 </div>
+<div class="note"><p>Dates and timing come from the companies' SEC filings. Education only, not financial advice.</p></div>
 <script>
 (function(){
-  var bs=document.querySelectorAll('.picker button'), cs=document.querySelectorAll('.ehist[data-s]');
-  function show(s){ bs.forEach(function(b){b.classList.toggle('on',b.dataset.s===s)}); cs.forEach(function(c){c.hidden=c.dataset.s!==s}); }
-  bs.forEach(function(b){ b.addEventListener('click',function(){ show(b.dataset.s); history.replaceState(null,'','#'+b.dataset.s); }); });
-  document.querySelectorAll('.epick').forEach(function(a){ a.addEventListener('click',function(e){ e.preventDefault(); show(a.dataset.s); history.replaceState(null,'','#'+a.dataset.s); var c=document.querySelector('.ehist[data-s="'+a.dataset.s+'"]'); if(c) c.parentNode.scrollIntoView({behavior:'smooth',block:'start'}); }); });
+  var sel=document.getElementById('e-sel'), cs=document.querySelectorAll('.ehist[data-s]');
+  var tb=document.querySelectorAll('.e-tabbar button'), ps=document.querySelectorAll('.e-panel');
+  function tab(t){ tb.forEach(function(b){b.classList.toggle('on',b.dataset.t===t)}); ps.forEach(function(p){p.hidden=p.dataset.t!==t}); }
+  function show(s){ cs.forEach(function(c){c.hidden=c.dataset.s!==s}); if(sel) sel.value=s; }
+  tb.forEach(function(b){ b.addEventListener('click',function(){ tab(b.dataset.t); }); });
+  if(sel) sel.addEventListener('change',function(){ show(sel.value); history.replaceState(null,'','#'+sel.value); });
+  document.querySelectorAll('.epick').forEach(function(a){ a.addEventListener('click',function(e){ e.preventDefault(); show(a.dataset.s); tab('hist'); history.replaceState(null,'','#'+a.dataset.s); document.getElementById('e-tabs').scrollIntoView({behavior:'smooth',block:'start'}); }); });
+  var g=document.getElementById('e-grid'), m=document.getElementById('e-more');
+  if(m) m.addEventListener('click',function(){ var c=g.classList.toggle('collapsed'); m.textContent=c?'Show all {{ E.upcoming.size }}':'Show fewer'; });
+  document.querySelectorAll('.e-hist').forEach(function(t){
+    var tr=t.querySelectorAll('.e-trk'), v=[].map.call(tr,function(x){return parseFloat(x.dataset.v)||0}), mx=Math.max.apply(null,v.map(Math.abs).concat([0.1]));
+    tr.forEach(function(x,i){ var b=x.firstChild, w=Math.abs(v[i])/mx*50; b.style.width=w+'%'; if(v[i]>=0){b.style.left='50%';b.className='e-b up'}else{b.style.right='50%';b.className='e-b dn'} });
+  });
   var h=(location.hash||'').slice(1).toUpperCase(), first='{% if E.week.size > 0 %}{{ E.week[0].sym }}{% elsif E.upcoming.size > 0 %}{{ E.upcoming[0].sym }}{% else %}NVDA{% endif %}';
-  show([].some.call(bs,function(b){return b.dataset.s===h})?h:first);
+  show([].some.call(cs,function(c){return c.dataset.s===h})?h:first);
 })();
 </script>
