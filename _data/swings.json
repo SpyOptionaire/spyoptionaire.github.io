@@ -127,6 +127,101 @@
  },
  "previous": [
   {
+   "date": "Dec 14",
+   "ticker": "XOM",
+   "contract": "152.5 call, exp 12/18",
+   "bought": "3:45 PM at $1.58",
+   "o": -47,
+   "t10": -49,
+   "noon": -81,
+   "close": -89,
+   "best": -44,
+   "plan": -84,
+   "cells": [
+    -47,
+    -49,
+    -81,
+    -89
+   ],
+   "iso": "2026-12-14"
+  },
+  {
+   "date": "Dec 14",
+   "ticker": "XLF",
+   "contract": "54 call, exp 12/16",
+   "bought": "3:45 PM at $0.30",
+   "o": -87,
+   "t10": -68,
+   "noon": -90,
+   "close": -100,
+   "best": -58,
+   "plan": -94,
+   "cells": [
+    -87,
+    -68,
+    -90,
+    -100
+   ],
+   "iso": "2026-12-14"
+  },
+  {
+   "date": "Dec 14",
+   "ticker": "XLE",
+   "contract": "58 call, exp 12/16",
+   "bought": "3:45 PM at $0.83",
+   "o": -91,
+   "t10": -35,
+   "noon": -85,
+   "close": -96,
+   "best": -35,
+   "plan": -92,
+   "cells": [
+    -91,
+    -35,
+    -85,
+    -96
+   ],
+   "iso": "2026-12-14"
+  },
+  {
+   "date": "Dec 14",
+   "ticker": "COST",
+   "contract": "1040 call, exp 12/18",
+   "bought": "3:45 PM at $11.40",
+   "o": -36,
+   "t10": -54,
+   "noon": -78,
+   "close": -92,
+   "best": -36,
+   "plan": -86,
+   "cells": [
+    -36,
+    -54,
+    -78,
+    -92
+   ],
+   "iso": "2026-12-14"
+  },
+  {
+   "date": "Dec 14",
+   "ticker": "AAPL",
+   "contract": "332.5 call, exp 12/16",
+   "bought": "3:45 PM at $3.05",
+   "o": -26,
+   "t10": -48,
+   "noon": -60,
+   "close": -79,
+   "best": -6,
+   "plan": -76,
+   "cells": [
+    -26,
+    -48,
+    -60,
+    -79
+   ],
+   "iso": "2026-12-14"
+  },
+  {
    "date": "Nov 20",
    "ticker": "GLD",
    "contract": "323 call, exp 11/23",
@@ -250,42 +345,6 @@
     73,
     15,
     -1
-   ]
-  },
-  {
-   "date": "Nov 3",
-   "ticker": "INTC",
-   "contract": "61 call, exp 11/6",
-   "bought": "3:45 PM at $1.88",
-   "o": -61,
-   "t10": -53,
-   "noon": -70,
-   "close": -76,
-   "best": -36,
-   "plan": -70,
-   "cells": [
-    -61,
-    -53,
-    -70,
-    -76
-   ]
-  },
-  {
-   "date": "Nov 2",
-   "ticker": "QQQ",
-   "contract": "681 call, exp 11/3",
-   "bought": "3:45 PM at $5.97",
-   "o": -9,
-   "t10": -15,
-   "noon": 2,
-   "close": -26,
-   "best": 29,
-   "plan": 8,
-   "cells": [
-    -9,
-    -15,
-    2,
-    -26
    ]
   }
  ],
@@ -480,7 +539,7 @@
    "fear_win": 61.5
   }
  },
- "previous_note": "November: 3 of 9 worked, and the average was -13% a trade even with one +314% day. That's how this setup behaves: most days lose, a few pay big.",
+ "previous_note": "December so far: 0 of 5 worked, and the average was -86% a trade.",
  "lotto_recent": [
   {
    "date": "Nov 24",

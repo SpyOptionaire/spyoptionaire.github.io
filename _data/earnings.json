@@ -1,6 +1,6 @@
 {
- "built": "2026-12-15 08:23",
- "asof": "Dec 14 2026",
+ "built": "2026-12-15 17:13",
+ "asof": "Dec 15 2026",
  "week": [
   {
    "sym": "MU",
@@ -250,6 +250,18 @@
  ],
  "recent": [
   {
+   "sym": "ORCL",
+   "date": "Dec 15 2026",
+   "iso": "2026-12-15",
+   "timing": "after the close",
+   "move": "+9.9%",
+   "x": 1.7,
+   "up": true,
+   "n1": null,
+   "n5": null,
+   "cont": false
+  },
+  {
    "sym": "COST",
    "date": "Dec 11 2026",
    "iso": "2026-12-11",
@@ -379,18 +391,6 @@
    "up": false,
    "n1": "+5.3%",
    "n5": "+5.0%",
-   "cont": false
-  },
-  {
-   "sym": "PLTR",
-   "date": "Nov 03 2026",
-   "iso": "2026-11-03",
-   "timing": "after the close",
-   "move": "-1.6%",
-   "x": 0.3,
-   "up": false,
-   "n1": "-2.1%",
-   "n5": "-3.8%",
    "cont": false
   }
  ],
@@ -2540,11 +2540,22 @@
   {
    "sym": "ORCL",
    "name": "Oracle",
-   "usual": "11.1%",
-   "up8": "3 of 8",
+   "usual": "10.3%",
+   "up8": "4 of 8",
    "best": "+35.9%",
    "worst": "-13.5%",
    "history": [
+    {
+     "date": "Dec 15 2026",
+     "iso": "2026-12-15",
+     "timing": "after the close",
+     "move": "+9.9%",
+     "x": 1.7,
+     "up": true,
+     "n1": null,
+     "n5": null,
+     "cont": false
+    },
     {
      "date": "Sep 11 2026",
      "iso": "2026-09-11",
@@ -2620,17 +2631,6 @@
      "up": false,
      "n1": "+4.7%",
      "n5": "+3.7%",
-     "cont": false
-    },
-    {
-     "date": "Dec 10 2024",
-     "iso": "2024-12-10",
-     "timing": "after the close",
-     "move": "-6.7%",
-     "x": 2.4,
-     "up": false,
-     "n1": "+0.5%",
-     "n5": "-4.5%",
      "cont": false
     }
    ],
