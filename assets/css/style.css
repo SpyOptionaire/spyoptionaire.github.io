@@ -374,3 +374,14 @@ main > .ob { margin:14px 0; }
 .sc-day { display:grid; grid-template-columns:56px minmax(0,1fr) 96px; gap:10px; align-items:center; padding:6px 0; border-bottom:1px solid #1d2229; font-size:14px; }
 .sc-dd { color:var(--muted); }
 @media (max-width:520px) { .sc-cal .sc-row { grid-template-columns:62px 44px minmax(0,1fr); gap:8px; } .sc-trkw { grid-template-columns:minmax(0,1fr) 92px; } .sc-big { font-size:52px; } }
+/* Ticker pages (12-15, Level to Level): next level each way on top, then chart + ladder, options + plays */
+.tk-top { display:flex; flex-wrap:wrap; gap:14px; margin:16px 0 14px; } .tk-top > .tk-next { flex:2 1 460px; } .tk-top > .tk-side { flex:1 1 260px; min-width:0; }
+.tk-next .l2l-rr { grid-template-columns:34px minmax(0,1fr) auto; }
+.tk-next .tk-star { background:rgba(34,197,94,.07); border-radius:10px; padding-left:8px; padding-right:8px; }
+.tk-now { display:flex; align-items:baseline; gap:8px; padding:6px 0 6px 46px; border-top:1px dashed #3a414b; color:var(--muted); } .tk-now span { color:var(--text); font-weight:700; }
+.tk-side .k { margin-top:2px; } .tk-res { margin:6px 0 16px; line-height:1.9; } .tk-s { color:var(--sup); } .tk-m { color:var(--dem); }
+.tk-big { font-size:56px; margin:6px 0 0; } .tk-rb { margin:4px 0 12px; font-size:13px; }
+.tk-grid { display:grid; grid-template-columns:minmax(0,1fr); gap:14px; margin:0 0 14px; } .tk-grid > * { min-width:0; }
+@media (min-width:1000px) { .tk-grid { grid-template-columns:minmax(0,1fr) minmax(0,1fr); } }
+.tk-grid .tchart { width:100%; height:auto; border-radius:8px; }
+.tk-next h2 { margin:0; font-size:22px; }
