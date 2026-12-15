@@ -1,84 +1,146 @@
 ---
 layout: default
 title: Scorecard
-description: How SpyOptionaire's odds, range guide and swing ideas have actually done - what we said versus what happened. Education only, not financial advice.
+description: Level to Level scorecard - every level on the board graded every night, misses too. The odds we gave versus what happened, the Level of the Day record, and our older backtests. Education only, not financial advice.
 permalink: /scorecard/
+wide: true
 ---
 {% assign C = site.data.scorecard %}
+{% assign L = site.data.lotd %}
+{% if L.board.new %}{% assign P = L.board.new %}{% else %}{% assign P = L.board.old %}{% endif %}
 <section class="hero">
-  <h1>Scorecard</h1>
-  <p>What we said versus what happened. Every number on this site should earn its place, so we keep score in public, good or bad.</p>
+  <p class="l2l-mono">LEVEL TO LEVEL &middot; SCORECARD</p>
+  <h1>Every level graded. Misses too.</h1>
+  <p>Each night's board gives every level an odds number. The next session grades all of them: did price get there or not. Honest odds hit about as often as they say.</p>
 </section>
 
-<div class="board one">
+<div class="sc-top">
 <div class="card">
-  <span class="k">Daily Levels odds: do they come true?</span>
-  <p>When the board says price has an X% chance to reach a distance, how often did it really get there? Checked on {{ C.odds.tickers }}, {{ C.odds.period }}, with odds built only from the years before each day.</p>
+  <div class="sh"><span class="k">Level of the Day</span><span class="muted sc-since">since {{ L.since }} &middot; {{ L.sessions }} sessions</span></div>
+  <p class="l2l-big sc-big">{{ L.record.hits }}<span> of {{ L.record.n }}</span></p>
+  <p class="sc-lead">reached. Our odds said about <b>{{ L.record.expected }}</b>.</p>
   <table class="lad">
-    <thead><tr><th>Board said</th><th>1 day: said</th><th>happened</th><th>5 days: said</th><th>happened</th></tr></thead>
-    <tbody>
-    {% for r in C.odds.five %}{% assign o = nil %}{% for x in C.odds.one %}{% if x.bucket == r.bucket %}{% assign o = x %}{% endif %}{% endfor %}
-      <tr><td><b>{{ r.bucket }}</b></td><td>{% if o %}{{ o.said }}%{% else %}-{% endif %}</td><td>{% if o %}<span class="odd" style="--w:{{ o.happened }}%">{{ o.happened }}%</span>{% else %}-{% endif %}</td><td>{{ r.said }}%</td><td><span class="odd" style="--w:{{ r.happened }}%">{{ r.happened }}%</span></td></tr>
-    {% endfor %}
-    </tbody>
+    <thead><tr><th>Market</th><th>Days</th><th>Reached</th><th>Avg odds</th></tr></thead>
+    <tbody>{% for b in L.record.by %}<tr><td><b>{{ b.sym }}</b></td><td>{{ b.n }}</td><td><span class="odd" style="--w:{{ b.w }}">{{ b.hits }} &middot; {{ b.w }}</span></td><td>{{ b.avg }}%</td></tr>{% endfor %}</tbody>
   </table>
-  <p class="asof">Close match = honest odds. This checks the odds, not whether a level "worked": a level is where to watch, not a promise it gets hit or holds.</p>
+  <p class="asof">One level a day per market: the more likely of the two closest levels on the 5 PM board. <a href="{{ '/' | relative_url }}">Tonight's levels</a></p>
 </div>
 
 <div class="card">
-  <span class="k">Options odds board: do the odds come true?</span>
-  <p>SPY and QQQ, {{ C.board.days }} days ({{ C.board.period }}): the odds read from option prices for each level, checked against where price actually finished and traded by that expiry.</p>
-  <table class="lad">
-    <thead><tr><th>Odds said</th><th>Finishes past: happened</th><th>Gets there: happened</th></tr></thead>
-    <tbody>
-    {% for r in C.board.finish %}{% assign t = nil %}{% for x in C.board.touch_new %}{% if x.b == r.b %}{% assign t = x %}{% endif %}{% endfor %}
-      <tr><td><b>{{ r.b }}</b></td><td><span class="odd" style="--w:{{ r.happened }}%">{{ r.happened }}%</span> <i>said {{ r.said }}%</i></td><td>{% if t %}<span class="odd" style="--w:{{ t.happened }}%">{{ t.happened }}%</span> <i>said {{ t.said }}%</i>{% else %}-{% endif %}</td></tr>
-    {% endfor %}
-    </tbody>
-  </table>
-  {% if C.board.live %}<p><b>Live</b> since {{ C.board.live.since }}: {{ C.board.live.levels }} levels over {{ C.board.live.days }} day{% if C.board.live.days != 1 %}s{% endif %}, checked once each expiry has closed.</p>
-  <table class="lad">
-    <thead><tr><th>Odds said</th><th>Finishes past: happened</th><th>Gets there: happened</th></tr></thead>
-    <tbody>
-    {% for r in C.board.live.finish %}{% assign t = nil %}{% for x in C.board.live.touch %}{% if x.b == r.b %}{% assign t = x %}{% endif %}{% endfor %}
-      <tr><td><b>{{ r.b }}</b></td><td><span class="odd" style="--w:{{ r.happened }}%">{{ r.happened }}%</span> <i>said {{ r.said }}%, {{ r.n }}</i></td><td>{% if t %}<span class="odd" style="--w:{{ t.happened }}%">{{ t.happened }}%</span> <i>said {{ t.said }}%, {{ t.n }}</i>{% else %}-{% endif %}</td></tr>
-    {% endfor %}
-    </tbody>
-  </table>{% endif %}
-  <p class="asof">The "finishes past" odds came true about as often as they said. The first version of the "gets there" odds ran too high near price (said 87%, happened 61%), so the board now uses a corrected version (shown here). The correction was fitted on this same sample, so the live scorecard will be its real test. Short sample: one wild autumn.</p>
+  <div class="sh"><span class="k">Our odds vs what happened</span><span class="muted sc-since">{{ P.since }} - {{ P.to }}{% unless L.board.new %} &middot; old odds{% endunless %}</span></div>
+  {% unless L.board.new %}<p class="sc-note">New odds from {{ L.board.odds_v2 }}: their own record starts here after the first graded session. Below is Dec 1 - 15 on the old odds, kept as it was.</p>{% endunless %}
+  <div class="picker sc-pick"><button type="button" data-g="all" class="on">All {{ P.n }} levels</button><button type="button" data-g="b5">Big 5 only</button></div>
+  {% assign groups = "all,b5" | split: "," %}
+  {% for g in groups %}{% if g == "all" %}{% assign G = P %}{% else %}{% assign G = P.big5 %}{% endif %}
+  <div class="sc-g" data-g="{{ g }}"{% if g != "all" %} hidden{% endif %}>
+    <div class="sc-cal">
+      <div class="sc-row sc-hd"><span>Odds we gave</span><span>Levels</span><span class="sc-trkh">Reached <i>(tick = what we said)</i></span></div>
+      {% for r in G.bands %}<div class="sc-row"><span><b>{{ r.b }}</b></span><span>{{ r.n }}</span><span class="sc-trkw"><span class="sc-trk"><span class="sc-fill" style="width:{{ r.hit }}%"></span><span class="sc-tick" style="left:{{ r.said }}%"></span></span><span class="sc-num">{{ r.hit }}% <i>said {{ r.said }}%</i></span></span></div>{% endfor %}
+    </div>
+    <p class="sc-tot">{{ G.hits }} of {{ G.n }} levels reached &middot; our odds said about {{ G.said }}</p>
+  </div>
+  {% endfor %}
+  <p class="asof">Close match = honest odds. A 30% level that gets hit isn't a win and a 30% level that doesn't isn't a loss: the score is whether 30% levels get hit about 30% of the time. Every level on the board counts, from the 6 PM open (futures) or the stock open.{% unless L.board.new %} Dec 1 - 15 ran quiet and our 20-39% levels came up short, which is why the odds changed on {{ L.board.odds_v2 }}.{% endunless %}</p>
+</div>
 </div>
 
-<div class="card">
-  <span class="k">Options range guide: did price stay in the box?</span>
-  <table class="lad">
-    <thead><tr><th></th><th>Inside all day</th><th>Closed inside</th></tr></thead>
-    <tbody>
-    {% assign syms = "SPY,QQQ" | split: "," %}{% for s in syms %}{% assign B = C.box[s] %}
-      <tr class="now"><td colspan="3">{{ s }}</td></tr>
-      {% if B.live %}<tr><td><b>Live</b> <i>since {{ B.live.since }}, {{ B.live.n }} day{% if B.live.n != 1 %}s{% endif %}</i></td><td>{{ B.live.inside }}%</td><td>{{ B.live.close_inside }}%</td></tr>{% endif %}
-      <tr><td>Last 20 sessions</td><td>{{ B.last20.inside }}%</td><td>{{ B.last20.close_inside }}%</td></tr>
-      <tr><td>2026</td><td>{{ B.y2026.inside }}%</td><td>{{ B.y2026.close_inside }}%</td></tr>
-      <tr><td>2023 - 2026</td><td>{{ B.all.inside }}%</td><td>{{ B.all.close_inside }}%</td></tr>
-    {% endfor %}
-    </tbody>
-  </table>
-  <p class="muted">The page promises about 6 in 10 inside all day and 8 in 10 closing inside. The last few weeks have been wilder than usual, and the scorecard shows it.</p>
-  <table class="lad swt">
-    <thead><tr><th>SPY day</th><th>Box</th><th>Result</th></tr></thead>
-    <tbody>{% for d in C.box.SPY.last %}<tr><td>{{ d.date }}</td><td>{{ d.box }}</td><td class="{% if d.res == 'inside all day' %}up{% elsif d.res == 'closed inside' %}{% else %}dn{% endif %}">{{ d.res }}{% if d.tag != '' %} <i>(tagged {{ d.tag }})</i>{% endif %}</td></tr>{% endfor %}</tbody>
-  </table>
+{% if P.days.size > 0 %}
+<div class="card sc-days">
+  <div class="sh"><span class="k">Session by session</span><span class="muted sc-since">levels reached vs odds said</span></div>
+  <div class="sc-dgrid">
+  {% for d in P.days %}{% assign pct = d.hits | times: 100 | divided_by: d.n %}{% assign spct = d.said | times: 100 | divided_by: d.n %}
+    <div class="sc-day"><span class="sc-dd">{{ d.date }}</span><span class="sc-trk"><span class="sc-fill" style="width:{{ pct }}%"></span><span class="sc-tick" style="left:{{ spct }}%"></span></span><span class="sc-num">{{ d.hits }} <i>said {{ d.said }}</i></span></div>
+  {% endfor %}
+  </div>
+  <p class="asof">The last {{ P.days.size }} sessions, every level on the board that night. Bar = share of the night's levels reached; tick = what our odds said.</p>
 </div>
+{% endif %}
 
-<div class="card">
-  <span class="k">Swings</span>
-  <table class="lad txt">
-    <tbody>
-      <tr><td><b>Fear Swing</b><i>{{ C.swings.fear.period }}</i></td><td>{{ C.swings.fear.ideas }} ideas on {{ C.swings.fear.days }} days: the stock was higher the next day {{ C.swings.fear.worked }}% of the time (avg {{ C.swings.fear.avg }})</td></tr>
-    </tbody>
-  </table>
-  <p class="asof">Backtests until the live scan starts; from then on every posted swing is logged here with its result. Option results for each swing are on the <a href="{{ '/swings/' | relative_url }}">Swings</a> page.</p>
-</div>
+<div class="card e-tabs sc-tabs" id="sc-tabs">
+  <div class="sh"><span class="k">Older backtests and the other tools</span></div>
+  <div class="picker tabs e-tabbar">
+    <button type="button" data-t="odds" class="on">Levels odds<span class="lg"> backtest</span></button>
+    <button type="button" data-t="board">Options<span class="lg"> odds</span></button>
+    <button type="button" data-t="box">Range<span class="lg"> guide</span></button>
+    <button type="button" data-t="sw">Swings</button>
+  </div>
+
+  <div class="e-panel" data-t="odds">
+    <p>When the board says price has an X% chance to reach a distance, how often did it really get there? Checked on {{ C.odds.tickers }}, {{ C.odds.period }}, with odds built only from the years before each day.</p>
+    <table class="lad">
+      <thead><tr><th>Board said</th><th>1 day: said</th><th>happened</th><th>5 days: said</th><th>happened</th></tr></thead>
+      <tbody>
+      {% for r in C.odds.five %}{% assign o = nil %}{% for x in C.odds.one %}{% if x.bucket == r.bucket %}{% assign o = x %}{% endif %}{% endfor %}
+        <tr><td><b>{{ r.bucket }}</b></td><td>{% if o %}{{ o.said }}%{% else %}-{% endif %}</td><td>{% if o %}<span class="odd" style="--w:{{ o.happened }}%">{{ o.happened }}%</span>{% else %}-{% endif %}</td><td>{{ r.said }}%</td><td><span class="odd" style="--w:{{ r.happened }}%">{{ r.happened }}%</span></td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    <p class="asof">The backtest behind the board's odds (built {{ C.built }}). The live record above is the real test.</p>
+  </div>
+
+  <div class="e-panel" data-t="board" hidden>
+    <p>SPY and QQQ, {{ C.board.days }} days ({{ C.board.period }}): the odds read from option prices for each level, checked against where price actually finished and traded by that expiry.</p>
+    <table class="lad">
+      <thead><tr><th>Odds said</th><th>Finishes past: happened</th><th>Gets there: happened</th></tr></thead>
+      <tbody>
+      {% for r in C.board.finish %}{% assign t = nil %}{% for x in C.board.touch_new %}{% if x.b == r.b %}{% assign t = x %}{% endif %}{% endfor %}
+        <tr><td><b>{{ r.b }}</b></td><td><span class="odd" style="--w:{{ r.happened }}%">{{ r.happened }}%</span> <i>said {{ r.said }}%</i></td><td>{% if t %}<span class="odd" style="--w:{{ t.happened }}%">{{ t.happened }}%</span> <i>said {{ t.said }}%</i>{% else %}-{% endif %}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    {% if C.board.live %}<p><b>Live</b> since {{ C.board.live.since }}: {{ C.board.live.levels }} levels over {{ C.board.live.days }} day{% if C.board.live.days != 1 %}s{% endif %}, checked once each expiry has closed.</p>
+    <table class="lad">
+      <thead><tr><th>Odds said</th><th>Finishes past: happened</th><th>Gets there: happened</th></tr></thead>
+      <tbody>
+      {% for r in C.board.live.finish %}{% assign t = nil %}{% for x in C.board.live.touch %}{% if x.b == r.b %}{% assign t = x %}{% endif %}{% endfor %}
+        <tr><td><b>{{ r.b }}</b></td><td><span class="odd" style="--w:{{ r.happened }}%">{{ r.happened }}%</span> <i>said {{ r.said }}%, {{ r.n }}</i></td><td>{% if t %}<span class="odd" style="--w:{{ t.happened }}%">{{ t.happened }}%</span> <i>said {{ t.said }}%, {{ t.n }}</i>{% else %}-{% endif %}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>{% endif %}
+    <p class="asof">The "finishes past" odds came true about as often as they said. The first version of the "gets there" odds ran too high near price (said 87%, happened 61%), so the board now uses a corrected version (shown here), fitted on this same sample; the live rows are its real test.</p>
+  </div>
+
+  <div class="e-panel" data-t="box" hidden>
+    <div class="e-two">
+      <table class="lad">
+        <thead><tr><th></th><th>Inside all day</th><th>Closed inside</th></tr></thead>
+        <tbody>
+        {% assign syms = "SPY,QQQ" | split: "," %}{% for s in syms %}{% assign B = C.box[s] %}
+          <tr class="now"><td colspan="3">{{ s }}</td></tr>
+          {% if B.live %}<tr><td><b>Live</b> <i>since {{ B.live.since }}, {{ B.live.n }} day{% if B.live.n != 1 %}s{% endif %}</i></td><td>{{ B.live.inside }}%</td><td>{{ B.live.close_inside }}%</td></tr>{% endif %}
+          <tr><td>Last 20 sessions</td><td>{{ B.last20.inside }}%</td><td>{{ B.last20.close_inside }}%</td></tr>
+          <tr><td>2026</td><td>{{ B.y2026.inside }}%</td><td>{{ B.y2026.close_inside }}%</td></tr>
+          <tr><td>2023 - 2026</td><td>{{ B.all.inside }}%</td><td>{{ B.all.close_inside }}%</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+      <table class="lad swt">
+        <thead><tr><th>SPY day</th><th>Box</th><th>Result</th></tr></thead>
+        <tbody>{% for d in C.box.SPY.last %}<tr><td>{{ d.date }}</td><td>{{ d.box }}</td><td class="{% if d.res == 'inside all day' %}up{% elsif d.res == 'closed inside' %}{% else %}dn{% endif %}">{{ d.res }}{% if d.tag != '' %} <i>(tagged {{ d.tag }})</i>{% endif %}</td></tr>{% endfor %}</tbody>
+      </table>
+    </div>
+    <p class="asof">The Options page's range guide promises about 6 in 10 inside all day and 8 in 10 closing inside.</p>
+  </div>
+
+  <div class="e-panel" data-t="sw" hidden>
+    <table class="lad txt">
+      <tbody>
+        <tr><td><b>Fear Swing</b><i>{{ C.swings.fear.period }}</i></td><td>{{ C.swings.fear.ideas }} ideas on {{ C.swings.fear.days }} days: the stock was higher the next day {{ C.swings.fear.worked }}% of the time (avg {{ C.swings.fear.avg }})</td></tr>
+      </tbody>
+    </table>
+    <p class="asof">Backtests until the live scan starts; from then on every posted swing is logged with its result. Option results for each swing are on the <a href="{{ '/swings/' | relative_url }}">Swings</a> page.</p>
+  </div>
 </div>
 <div class="note">
-  <p>Backtest numbers built {{ C.built }}. Live rows come from the live options feed every trading day (from Dec 3){% if C.live_built %}, last updated {{ C.live_built }}{% endif %}; backtest rows stay marked as backtests. Every call is counted, good or bad.</p>
+  <p>The live record updates after the 4:14 PM roundup every session{% if L.built %} (last {{ L.built }}){% endif %}. Backtest numbers built {{ C.built }}. Every call is counted, good or bad. Education only, not financial advice.</p>
 </div>
+<script>
+(function(){
+  function group(root, btnSel, attr, panelSel){
+    var bs=root.querySelectorAll(btnSel), ps=root.querySelectorAll(panelSel);
+    bs.forEach(function(b){ b.addEventListener('click',function(){ bs.forEach(function(x){x.classList.toggle('on',x===b)}); ps.forEach(function(p){p.hidden=p.dataset[attr]!==b.dataset[attr]}); }); });
+  }
+  group(document, '.sc-pick button', 'g', '.sc-g');
+  var t=document.getElementById('sc-tabs'); if(t) group(t, '.e-tabbar button', 't', '.e-panel');
+})();
+</script>

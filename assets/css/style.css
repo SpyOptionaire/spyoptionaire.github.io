@@ -354,3 +354,23 @@ main > .ob { margin:14px 0; }
 @media (max-width:520px) { .e-grid.collapsed .e-chip.more8 { display:none; } .e-tabs .e-tabbar { flex-wrap:nowrap; gap:5px; } .e-tabs .e-tabbar button { font-size:13px; padding:6px 8px; white-space:nowrap; } }
 #e-tabs { scroll-margin-top:72px; }
 @media (max-width:520px) { .e-tabs .e-tabbar .lg { display:none; } }
+/* Scorecard (12-15, Level to Level record) */
+.sc-top { display:grid; grid-template-columns:minmax(0,1fr); gap:14px; margin:16px 0 14px; } .sc-top > * { min-width:0; }
+@media (min-width:960px) { .sc-top { grid-template-columns:minmax(0,1fr) minmax(0,1.35fr); } }
+.sc-since { font-size:12px; } .sc-big { margin:6px 0 0; font-size:64px; } .sc-lead { margin:4px 0 10px; color:#c3c9d0; font-size:16px; } .sc-lead b { color:var(--text); }
+.sc-note { color:#c3c9d0; font-size:14px; margin:2px 0 8px; } .sc-pick { margin:6px 0 8px; }
+.sc-g[hidden] { display:none; }
+.sc-cal .sc-row { display:grid; grid-template-columns:88px 60px minmax(0,1fr); gap:10px; align-items:center; padding:7px 2px; border-bottom:1px solid #1d2229; font-size:14px; }
+.sc-cal .sc-hd { color:var(--muted); font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:.4px; border-bottom:1px solid var(--line); }
+.sc-cal .sc-hd i { text-transform:none; font-style:normal; letter-spacing:0; }
+.sc-trkw { display:grid; grid-template-columns:minmax(0,1fr) 108px; gap:10px; align-items:center; }
+.sc-trk { position:relative; display:block; height:10px; background:#1f242c; border-radius:5px; }
+.sc-fill { position:absolute; left:0; top:0; bottom:0; background:var(--accent); border-radius:5px; max-width:100%; }
+.sc-tick { position:absolute; top:-4px; width:2px; height:18px; margin-left:-1px; background:var(--text); border-radius:1px; }
+.sc-num { text-align:right; font-weight:650; white-space:nowrap; } .sc-num i { color:var(--muted); font-style:normal; font-weight:400; font-size:12px; margin-left:4px; }
+.sc-tot { margin:10px 0 0; font-weight:650; }
+.sc-days { margin-bottom:14px; }
+.sc-dgrid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:4px 26px; margin-top:6px; }
+.sc-day { display:grid; grid-template-columns:56px minmax(0,1fr) 96px; gap:10px; align-items:center; padding:6px 0; border-bottom:1px solid #1d2229; font-size:14px; }
+.sc-dd { color:var(--muted); }
+@media (max-width:520px) { .sc-cal .sc-row { grid-template-columns:62px 44px minmax(0,1fr); gap:8px; } .sc-trkw { grid-template-columns:minmax(0,1fr) 92px; } .sc-big { font-size:52px; } }
