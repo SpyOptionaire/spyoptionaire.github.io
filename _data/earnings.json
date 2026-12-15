@@ -1,5 +1,5 @@
 {
- "built": "2026-12-14 17:13",
+ "built": "2026-12-15 08:23",
  "asof": "Dec 14 2026",
  "week": [
   {
@@ -8,7 +8,7 @@
    "date": "Wed Dec 16",
    "iso": "2026-12-16",
    "time": "after the close",
-   "days": 2,
+   "days": 1,
    "usual": "8.3%"
   }
  ],
@@ -19,7 +19,7 @@
    "date": "Wed Dec 16",
    "iso": "2026-12-16",
    "time": "after the close",
-   "days": 2,
+   "days": 1,
    "usual": "8.3%"
   },
   {
@@ -28,7 +28,7 @@
    "date": "Tue Jan 12",
    "iso": "2027-01-12",
    "time": "before the open",
-   "days": 29,
+   "days": 28,
    "usual": "1.9%"
   },
   {
@@ -37,7 +37,7 @@
    "date": "Tue Jan 19",
    "iso": "2027-01-19",
    "time": "after the close",
-   "days": 36,
+   "days": 35,
    "usual": "8.2%"
   },
   {
@@ -46,7 +46,7 @@
    "date": "Thu Jan 21",
    "iso": "2027-01-21",
    "time": "after the close",
-   "days": 38,
+   "days": 37,
    "usual": "8.9%"
   },
   {
@@ -55,7 +55,7 @@
    "date": "Tue Jan 26",
    "iso": "2027-01-26",
    "time": "before the open",
-   "days": 43,
+   "days": 42,
    "usual": "4.4%"
   },
   {
@@ -64,7 +64,7 @@
    "date": "Tue Jan 26",
    "iso": "2027-01-26",
    "time": "before the open",
-   "days": 43,
+   "days": 42,
    "usual": "6.3%"
   },
   {
@@ -73,7 +73,7 @@
    "date": "Wed Jan 27",
    "iso": "2027-01-27",
    "time": "after the close",
-   "days": 44,
+   "days": 43,
    "usual": "8.3%"
   },
   {
@@ -82,7 +82,7 @@
    "date": "Wed Jan 27",
    "iso": "2027-01-27",
    "time": "after the close",
-   "days": 44,
+   "days": 43,
    "usual": "3.9%"
   },
   {
@@ -91,7 +91,7 @@
    "date": "Wed Jan 27",
    "iso": "2027-01-27",
    "time": "after the close",
-   "days": 44,
+   "days": 43,
    "usual": "6.8%"
   },
   {
@@ -100,7 +100,7 @@
    "date": "Thu Jan 28",
    "iso": "2027-01-28",
    "time": "after the close",
-   "days": 45,
+   "days": 44,
    "usual": "1.6%"
   },
   {
@@ -109,7 +109,7 @@
    "date": "Fri Jan 29",
    "iso": "2027-01-29",
    "time": "before the open",
-   "days": 46,
+   "days": 45,
    "usual": "7.7%"
   },
   {
@@ -118,7 +118,7 @@
    "date": "Mon Feb 01",
    "iso": "2027-02-01",
    "time": "before the open",
-   "days": 49,
+   "days": 48,
    "usual": "6.8%"
   },
   {
@@ -127,7 +127,7 @@
    "date": "Mon Feb 01",
    "iso": "2027-02-01",
    "time": "after the close",
-   "days": 49,
+   "days": 48,
    "usual": "11.2%"
   },
   {
@@ -136,7 +136,7 @@
    "date": "Tue Feb 02",
    "iso": "2027-02-02",
    "time": "after the close",
-   "days": 50,
+   "days": 49,
    "usual": "6.3%"
   },
   {
@@ -145,7 +145,7 @@
    "date": "Tue Feb 02",
    "iso": "2027-02-02",
    "time": "after the close",
-   "days": 50,
+   "days": 49,
    "usual": "13.9%"
   },
   {
@@ -154,7 +154,7 @@
    "date": "Wed Feb 03",
    "iso": "2027-02-03",
    "time": "after the close",
-   "days": 51,
+   "days": 50,
    "usual": "6.1%"
   },
   {
@@ -163,7 +163,7 @@
    "date": "Wed Feb 03",
    "iso": "2027-02-03",
    "time": "before the open",
-   "days": 51,
+   "days": 50,
    "usual": "6.5%"
   },
   {
@@ -172,7 +172,7 @@
    "date": "Wed Feb 03",
    "iso": "2027-02-03",
    "time": "before the open",
-   "days": 51,
+   "days": 50,
    "usual": "5.2%"
   },
   {
@@ -181,7 +181,7 @@
    "date": "Thu Feb 04",
    "iso": "2027-02-04",
    "time": "after the close",
-   "days": 52,
+   "days": 51,
    "usual": "5.9%"
   },
   {
@@ -190,7 +190,7 @@
    "date": "Thu Feb 04",
    "iso": "2027-02-04",
    "time": "after the close",
-   "days": 52,
+   "days": 51,
    "usual": "4.4%"
   },
   {
@@ -199,7 +199,7 @@
    "date": "Tue Feb 09",
    "iso": "2027-02-09",
    "time": "after the close",
-   "days": 57,
+   "days": 56,
    "usual": "7.0%"
   },
   {
@@ -208,7 +208,7 @@
    "date": "Wed Feb 10",
    "iso": "2027-02-10",
    "time": "before the open",
-   "days": 58,
+   "days": 57,
    "usual": "7.8%"
   },
   {
@@ -217,7 +217,7 @@
    "date": "Thu Feb 11",
    "iso": "2027-02-11",
    "time": "after the close",
-   "days": 59,
+   "days": 58,
    "usual": "8.4%"
   },
   {
@@ -226,7 +226,7 @@
    "date": "Thu Feb 18",
    "iso": "2027-02-18",
    "time": "before the open",
-   "days": 66,
+   "days": 65,
    "usual": "5.5%"
   },
   {
@@ -235,7 +235,7 @@
    "date": "Wed Feb 24",
    "iso": "2027-02-24",
    "time": "after the close",
-   "days": 72,
+   "days": 71,
    "usual": "4.0%"
   },
   {
@@ -244,7 +244,7 @@
    "date": "Wed Feb 24",
    "iso": "2027-02-24",
    "time": "after the close",
-   "days": 72,
+   "days": 71,
    "usual": "4.4%"
   }
  ],
@@ -495,7 +495,7 @@
    "next": "Thu Jan 28",
    "next_iso": "2027-01-28",
    "next_time": "after the close",
-   "days": 45
+   "days": 44
   },
   {
    "sym": "ADBE",
@@ -597,7 +597,7 @@
    "next": "Thu Mar 11",
    "next_iso": "2027-03-11",
    "next_time": "after the close",
-   "days": 87
+   "days": 86
   },
   {
    "sym": "AMD",
@@ -699,7 +699,7 @@
    "next": "Tue Feb 02",
    "next_iso": "2027-02-02",
    "next_time": "after the close",
-   "days": 50
+   "days": 49
   },
   {
    "sym": "AMZN",
@@ -801,7 +801,7 @@
    "next": "Thu Feb 04",
    "next_iso": "2027-02-04",
    "next_time": "after the close",
-   "days": 52
+   "days": 51
   },
   {
    "sym": "AVGO",
@@ -903,7 +903,7 @@
    "next": "Wed Mar 03",
    "next_iso": "2027-03-03",
    "next_time": "after the close",
-   "days": 79
+   "days": 78
   },
   {
    "sym": "BA",
@@ -1005,7 +1005,7 @@
    "next": "Tue Jan 26",
    "next_iso": "2027-01-26",
    "next_time": "before the open",
-   "days": 43
+   "days": 42
   },
   {
    "sym": "COIN",
@@ -1107,7 +1107,7 @@
    "next": "Thu Feb 11",
    "next_iso": "2027-02-11",
    "next_time": "after the close",
-   "days": 59
+   "days": 58
   },
   {
    "sym": "COST",
@@ -1209,7 +1209,7 @@
    "next": "Thu Mar 04",
    "next_iso": "2027-03-04",
    "next_time": "after the close",
-   "days": 80
+   "days": 79
   },
   {
    "sym": "CRM",
@@ -1311,7 +1311,7 @@
    "next": "Wed Feb 24",
    "next_iso": "2027-02-24",
    "next_time": "after the close",
-   "days": 72
+   "days": 71
   },
   {
    "sym": "DIS",
@@ -1413,7 +1413,7 @@
    "next": "Mon Feb 01",
    "next_iso": "2027-02-01",
    "next_time": "before the open",
-   "days": 49
+   "days": 48
   },
   {
    "sym": "GOOGL",
@@ -1515,7 +1515,7 @@
    "next": "Wed Feb 03",
    "next_iso": "2027-02-03",
    "next_time": "after the close",
-   "days": 51
+   "days": 50
   },
   {
    "sym": "HOOD",
@@ -1617,7 +1617,7 @@
    "next": "Tue Feb 09",
    "next_iso": "2027-02-09",
    "next_time": "after the close",
-   "days": 57
+   "days": 56
   },
   {
    "sym": "INTC",
@@ -1719,7 +1719,7 @@
    "next": "Thu Jan 21",
    "next_iso": "2027-01-21",
    "next_time": "after the close",
-   "days": 38
+   "days": 37
   },
   {
    "sym": "JPM",
@@ -1821,7 +1821,7 @@
    "next": "Tue Jan 12",
    "next_iso": "2027-01-12",
    "next_time": "before the open",
-   "days": 29
+   "days": 28
   },
   {
    "sym": "LLY",
@@ -1923,7 +1923,7 @@
    "next": "Wed Feb 03",
    "next_iso": "2027-02-03",
    "next_time": "before the open",
-   "days": 51
+   "days": 50
   },
   {
    "sym": "META",
@@ -2025,7 +2025,7 @@
    "next": "Wed Jan 27",
    "next_iso": "2027-01-27",
    "next_time": "after the close",
-   "days": 44
+   "days": 43
   },
   {
    "sym": "MSFT",
@@ -2127,7 +2127,7 @@
    "next": "Wed Jan 27",
    "next_iso": "2027-01-27",
    "next_time": "after the close",
-   "days": 44
+   "days": 43
   },
   {
    "sym": "MSTR",
@@ -2229,7 +2229,7 @@
    "next": "Thu Feb 04",
    "next_iso": "2027-02-04",
    "next_time": "after the close",
-   "days": 52
+   "days": 51
   },
   {
    "sym": "MU",
@@ -2331,7 +2331,7 @@
    "next": "Wed Dec 16",
    "next_iso": "2026-12-16",
    "next_time": "after the close",
-   "days": 2
+   "days": 1
   },
   {
    "sym": "NFLX",
@@ -2433,7 +2433,7 @@
    "next": "Tue Jan 19",
    "next_iso": "2027-01-19",
    "next_time": "after the close",
-   "days": 36
+   "days": 35
   },
   {
    "sym": "NVDA",
@@ -2535,7 +2535,7 @@
    "next": "Wed Feb 24",
    "next_iso": "2027-02-24",
    "next_time": "after the close",
-   "days": 72
+   "days": 71
   },
   {
    "sym": "ORCL",
@@ -2637,7 +2637,7 @@
    "next": "Tue Mar 09",
    "next_iso": "2027-03-09",
    "next_time": "after the close",
-   "days": 85
+   "days": 84
   },
   {
    "sym": "PLTR",
@@ -2739,7 +2739,7 @@
    "next": "Mon Feb 01",
    "next_iso": "2027-02-01",
    "next_time": "after the close",
-   "days": 49
+   "days": 48
   },
   {
    "sym": "SHOP",
@@ -2841,7 +2841,7 @@
    "next": "Wed Feb 10",
    "next_iso": "2027-02-10",
    "next_time": "before the open",
-   "days": 58
+   "days": 57
   },
   {
    "sym": "SMCI",
@@ -2943,7 +2943,7 @@
    "next": "Tue Feb 02",
    "next_iso": "2027-02-02",
    "next_time": "after the close",
-   "days": 50
+   "days": 49
   },
   {
    "sym": "SOFI",
@@ -3045,7 +3045,7 @@
    "next": "Fri Jan 29",
    "next_iso": "2027-01-29",
    "next_time": "before the open",
-   "days": 46
+   "days": 45
   },
   {
    "sym": "TSLA",
@@ -3147,7 +3147,7 @@
    "next": "Wed Jan 27",
    "next_iso": "2027-01-27",
    "next_time": "after the close",
-   "days": 44
+   "days": 43
   },
   {
    "sym": "UBER",
@@ -3249,7 +3249,7 @@
    "next": "Wed Feb 03",
    "next_iso": "2027-02-03",
    "next_time": "before the open",
-   "days": 51
+   "days": 50
   },
   {
    "sym": "UNH",
@@ -3351,7 +3351,7 @@
    "next": "Tue Jan 26",
    "next_iso": "2027-01-26",
    "next_time": "before the open",
-   "days": 43
+   "days": 42
   },
   {
    "sym": "WMT",
@@ -3453,7 +3453,7 @@
    "next": "Thu Feb 18",
    "next_iso": "2027-02-18",
    "next_time": "before the open",
-   "days": 66
+   "days": 65
   }
  ],
  "record": {
