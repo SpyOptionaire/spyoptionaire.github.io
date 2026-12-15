@@ -642,5 +642,42 @@
    "best": -15,
    "res": -30
   }
+ ],
+ "recent_live": [
+  {
+   "date": "2026-12-14",
+   "ticker": "XLE",
+   "direction": "call",
+   "price": 58.47,
+   "result": "pending"
+  },
+  {
+   "date": "2026-12-14",
+   "ticker": "XLF",
+   "direction": "call",
+   "price": 53.82,
+   "result": "pending"
+  },
+  {
+   "date": "2026-12-14",
+   "ticker": "AAPL",
+   "direction": "call",
+   "price": 331.69,
+   "result": "pending"
+  },
+  {
+   "date": "2026-12-14",
+   "ticker": "XOM",
+   "direction": "call",
+   "price": 151.43,
+   "result": "pending"
+  },
+  {
+   "date": "2026-12-14",
+   "ticker": "COST",
+   "direction": "call",
+   "price": 1038.86,
+   "result": "pending"
+  }
  ]
 }

@@ -62,6 +62,19 @@ permalink: /swings/
 
 <div class="card" data-s="fear">
   <span class="k">Recent Fear Swings</span>
+  {% if S.recent_live.size > 0 %}
+  <table class="lad swt">
+    <thead><tr><th>Play</th><th>Next day</th><th>Best move</th><th>Result</th></tr></thead>
+    <tbody>{% for r in S.recent_live %}
+      <tr><td><b>{{ r.ticker }} {% if r.direction == "put" %}put{% else %}call{% endif %}</b><i>{{ r.date | date: "%b %-d" }} &middot; stock at {{ r.price }}</i></td>
+        {% if r.result == "pending" %}<td class="muted" colspan="3">result after the next close</td>{% else %}
+        <td class="{% if r.next_day_move_pct >= 0 %}up{% else %}dn{% endif %}">{% if r.next_day_move_pct >= 0 %}+{% endif %}{{ r.next_day_move_pct }}%</td>
+        <td class="{% if r.best_move_pct >= 0 %}up{% else %}dn{% endif %}">{% if r.best_move_pct >= 0 %}+{% endif %}{{ r.best_move_pct }}%</td>
+        <td class="{% if r.result == "up" %}up{% else %}dn{% endif %}">{{ r.result }}</td>{% endif %}</tr>{% endfor %}</tbody>
+  </table>
+  <p class="asof">Every Fear Swing since Dec 14, as it showed up at the 3:40 PM check. Next day = the stock's move to the next day's close; best move = the farthest it got the next day. Results fill in after the next trading day closes.</p>
+  <p class="muted">November, with real option prices:</p>
+  {% endif %}
   <table class="lad swt">
     <thead><tr><th>Play</th><th>9:31</th><th>10:00</th><th>Noon</th><th>Close</th><th>Our exit</th></tr></thead>
     <tbody>
