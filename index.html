@@ -1,11 +1,96 @@
 ---
 layout: default
-title: SpyOptionaire
+title: Level to Level by DaddyDersch
+description: One level a day for ES, NQ, SPY, SPX and QQQ, with the odds of getting there, graded every night. Misses stay on the record. Free daily levels by DaddyDersch. Opinion, not financial advice.
 wide: true
 ---
-{% include dashboard.html %}
+{% assign L = site.data.levels %}{% assign D = site.data.lotd %}
+{% assign five = "ES,NQ,SPY,SPX,QQQ" | split: "," %}
+{% assign SUB = "https://daddydersch.substack.com/subscribe" %}
+<div class="l2l">
 
-<section class="about-strip">
-  <p><b>The levels to watch, every trading day.</b> Free daily levels and market breakdowns for SPY/ ES, QQQ/ NQ, VIX and Bitcoin, by DaddyDersch and built with DaddyAI. We map the levels and explain why they matter; the trades are yours to make. Education only, not financial advice.</p>
-  <p class="follow-links">Follow along: {% for f in site.follow_links %}<a href="{{ f.url }}" rel="noopener">{% if f.name == "Posts by email" %}Substack{% else %}{{ f.name }}{% endif %}</a>{% unless forloop.last %} &middot; {% endunless %}{% endfor %}<br><span class="fl-note">New: quick Shorts with the levels every morning and evening on YouTube, Instagram, TikTok and X.</span></p>
+<section class="l2l-hero">
+  <div class="l2l-hero-txt">
+    <p class="l2l-eye">ES &middot; NQ &middot; SPY &middot; SPX &middot; QQQ</p>
+    <h1>One level a day.<br><span>Graded every night.</span></h1>
+    <p class="l2l-lead">Every evening DaddyDersch marks supply and demand for the next session and picks the one level most likely to get hit. You get the odds before the open and the result after the close. Misses stay on the record.</p>
+    <div class="l2l-cta">
+      <a class="l2l-btn" href="{{ SUB }}">Get tomorrow's levels free &rarr;</a>
+      <a class="l2l-link" href="#record">See the record</a>
+    </div>
+    <p class="l2l-fine">By email on trading days. No card, no login.</p>
+  </div>
+
+  <div class="l2l-card" aria-label="Level of the Day">
+    <div class="l2l-card-h"><h2>Level of the Day</h2><span class="l2l-mono">NEXT SESSION</span></div>
+    <p class="l2l-sub">Built {{ L.built_et | date: '%a %b %-d, %-I:%M %p' }} ET &middot; the more likely of the two closest levels</p>
+    {% for s in five %}{% assign t = L.tickers | where: "sym", s | first %}{% if t %}
+      {% assign up1 = t.supply | first %}{% assign dn1 = t.demand | first %}
+      {% assign pu = -1 %}{% assign pd = -1 %}
+      {% if up1 and up1.p1 != '-' %}{% assign pu = up1.p1 | remove: '%' | plus: 0 %}{% endif %}
+      {% if dn1 and dn1.p1 != '-' %}{% assign pd = dn1.p1 | remove: '%' | plus: 0 %}{% endif %}
+      {% if pu > pd %}{% assign x = up1 %}{% assign sd = 'S' %}{% else %}{% assign x = dn1 %}{% assign sd = 'D' %}{% endif %}
+      {% if x %}
+      {% assign pv = D.prev[s] %}{% assign carry = false %}
+      {% if pv and pv.hit == false %}{% assign xp = x.price | remove: ',' | plus: 0 %}{% assign df = xp | minus: pv.price | abs %}{% if df < 0.02 %}{% assign carry = true %}{% assign dayn = pv.streak | plus: 1 %}{% endif %}{% endif %}
+      <a class="l2l-row" href="{{ '/levels/' | relative_url }}#{{ s | downcase }}">
+        <b class="l2l-sym">{{ s }}</b>
+        <span class="l2l-lv"><span class="l2l-px {% if sd == 'S' %}s{% else %}m{% endif %}">{{ x.price }}</span>
+          <small>{% if sd == 'S' %}above{% else %}below{% endif %} &middot; {{ x.tag }}{% if carry %} &middot; <em>day {{ dayn }}, {{ pv.odds }}% last session</em>{% endif %}</small></span>
+        <span class="l2l-odds">{{ x.p1 }}<small>odds</small></span>
+      </a>
+      {% endif %}
+    {% endif %}{% endfor %}
+    <p class="l2l-sub l2l-foot">Odds = how often price has traveled that far in one session before. History, not a prediction.</p>
+  </div>
 </section>
+
+{% if D.last %}
+<section class="l2l-sec">
+  <div class="l2l-sec-h"><h2>{{ D.last.date }}: {{ D.last.hits }} of {{ D.last.n }} reached</h2><span class="muted">The odds pointed to about {{ D.last.odds_sum }}</span></div>
+  <div class="l2l-res">
+  {% for r in D.last.rows %}
+    <div class="l2l-rr">
+      <b class="l2l-sym">{{ r.sym }}</b>
+      <span class="l2l-lv"><span class="l2l-px {% if r.side == 'S' %}s{% else %}m{% endif %}">{{ r.price }}</span><small>{{ r.kind }} &middot; {{ r.odds }}% odds</small></span>
+      {% if r.hit %}<span class="l2l-chip hit">Reached{% if r.time != '' %} {{ r.time }}{% endif %}</span>{% else %}<span class="l2l-chip miss">Not reached</span>{% endif %}
+    </div>
+  {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<section class="l2l-sec" id="how">
+  <h2>One loop, every trading day</h2>
+  <div class="l2l-steps">
+    <div><p class="l2l-mono">01 &middot; EVENING, 5 PM ET</p><h3>The map</h3><p>The nearest supply and demand for each market, the odds of reaching each one, and the Level of the Day.</p></div>
+    <div><p class="l2l-mono">02 &middot; DURING THE SESSION</p><h3>The hits</h3><p>When price reaches a level, the alert says where the next level sits in each direction.</p></div>
+    <div><p class="l2l-mono">03 &middot; AFTER THE CLOSE</p><h3>The receipt</h3><p>Every level graded, reached or not, next to the odds it had the night before.</p></div>
+  </div>
+</section>
+
+{% if D.record %}
+<section class="l2l-sec l2l-rec" id="record">
+  <div>
+    <p class="l2l-mono">SINCE {{ D.since | upcase }} &middot; {{ D.sessions }} SESSIONS</p>
+    <p class="l2l-big">{{ D.record.hits }} <span>of {{ D.record.n }}</span></p>
+    <p class="l2l-lead">Levels of the Day reached. The odds posted the night before added up to about {{ D.record.expected }}.</p>
+    <a class="l2l-link" href="{{ '/scorecard/' | relative_url }}">Every level, every day &rarr;</a>
+  </div>
+  <div class="l2l-bars">
+  {% for m in D.record.by %}
+    <div class="l2l-bar"><div class="l2l-bar-h"><b>{{ m.sym }}</b><span class="muted">{{ m.hits }} of {{ m.n }} &middot; odds averaged {{ m.avg }}%</span></div>
+      <div class="l2l-track"><span style="width:{{ m.w }}"></span></div></div>
+  {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<section class="l2l-sec">
+  <h2>Levels don't reset at midnight</h2>
+  <p class="l2l-lead">A level that isn't reached stays on the map until price gets there or a new level replaces it. The odds update every evening, so you can follow a level for days.</p>
+  <p class="l2l-links"><a href="{{ '/levels/' | relative_url }}">All five markets &rarr;</a> <a href="{{ '/today/' | relative_url }}">Today's dashboard &rarr;</a> <a href="{{ '/posts/' | relative_url }}">Daily analysis &rarr;</a></p>
+</section>
+
+<p class="note">Odds are estimates of how often price has traveled that far in the past. A level being reached is not a trade and says nothing on its own about what happens next. Opinion, not financial advice.</p>
+</div>

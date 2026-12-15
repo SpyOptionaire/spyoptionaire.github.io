@@ -9,6 +9,75 @@ permalink: /levels/
   <h1>Daily Levels</h1>
   <p>The next levels above and below price, how far away each one is, and how often price has reached that far before. Updated {{ L.built_et }} ET, before the open and after the close.</p>
 </section>
+{% assign D = site.data.lotd %}{% assign five = "ES,NQ,SPY,SPX,QQQ" | split: "," %}
+<section class="l2l" id="five">
+  <div class="l2l-pick" role="tablist" aria-label="Market">
+  {% for s in five %}{% assign t = L.tickers | where: "sym", s | first %}{% if t %}<button type="button" role="tab" data-f="{{ s }}"><b>{{ s }}</b><span>{{ t.name }}</span></button>{% endif %}{% endfor %}
+  </div>
+  {% for s in five %}{% assign t = L.tickers | where: "sym", s | first %}{% if t %}
+  {% assign up1 = t.supply | first %}{% assign dn1 = t.demand | first %}{% assign up2 = t.supply[1] %}{% assign dn2 = t.demand[1] %}
+  {% assign pu = -1 %}{% assign pd = -1 %}
+  {% if up1 and up1.p1 != '-' %}{% assign pu = up1.p1 | remove: '%' | plus: 0 %}{% endif %}
+  {% if dn1 and dn1.p1 != '-' %}{% assign pd = dn1.p1 | remove: '%' | plus: 0 %}{% endif %}
+  {% assign rec = D.record.by | where: "sym", s | first %}{% assign lastr = D.last.rows | where: "sym", s | first %}
+  <div class="l2l-five l2l-panel" data-f="{{ s }}">
+    <div class="l2l-card l2l-lad">
+      <div class="l2l-card-h"><h2>{{ s }} &middot; {{ t.name }}</h2><span class="l2l-sub">Built {{ L.built_et | date: '%a %-I:%M %p' }} ET</span></div>
+      <div class="l2l-band">
+        <div class="l2l-top"><span class="l2l-k s">ABOVE &middot; {{ up1.tag | upcase }}</span>{% if up1 and pu > pd %}<span class="l2l-star">&#9733; Level of the Day</span>{% endif %}</div>
+        {% if up1 %}<div class="l2l-mid"><span class="l2l-px s">{{ up1.price }}</span><span class="l2l-odds">{{ up1.p1 }}</span></div>
+        <div class="l2l-odbar"><span class="s" style="width:{{ up1.p1 }}"></span></div>
+        <div class="l2l-nx">{{ up1.away }} away{% if up2 %} &middot; next above {{ up2.price }} ({{ up2.tag }}, {{ up2.p1 }}){% endif %}</div>
+        {% else %}<p class="l2l-nx">No level above within range.</p>{% endif %}
+      </div>
+      <div class="l2l-ref"><span>Last close {{ t.asof | date: '%a %b %-d' }}</span><b>{{ t.close }}</b></div>
+      <div class="l2l-band">
+        <div class="l2l-top"><span class="l2l-k m">BELOW &middot; {{ dn1.tag | upcase }}</span>{% if dn1 and pu <= pd %}<span class="l2l-star">&#9733; Level of the Day</span>{% endif %}</div>
+        {% if dn1 %}<div class="l2l-mid"><span class="l2l-px m">{{ dn1.price }}</span><span class="l2l-odds">{{ dn1.p1 }}</span></div>
+        <div class="l2l-odbar"><span class="m" style="width:{{ dn1.p1 }}"></span></div>
+        <div class="l2l-nx">{{ dn1.away }} away{% if dn2 %} &middot; next below {{ dn2.price }} ({{ dn2.tag }}, {{ dn2.p1 }}){% endif %}</div>
+        {% else %}<p class="l2l-nx">No level below within range.</p>{% endif %}
+      </div>
+    </div>
+    <div class="l2l-side">
+      <div class="l2l-card">
+        {% if lastr %}<p class="l2l-mono">{{ D.last.date | upcase }}</p>
+        <p style="margin:6px 0 0">Level of the Day <b class="{% if lastr.side == 'S' %}s{% else %}m{% endif %}">{{ lastr.price }}</b> ({{ lastr.odds }}%):</p>
+        <p style="margin:6px 0 16px">{% if lastr.hit %}<span class="l2l-chip hit">Reached{% if lastr.time != '' %} {{ lastr.time }}{% endif %}</span>{% else %}<span class="l2l-chip miss">Not reached</span>{% endif %}</p>{% endif %}
+        {% if rec %}<p class="l2l-mono">SINCE {{ D.since | upcase }}</p><p class="l2l-big">{{ rec.hits }} <span>of {{ rec.n }}</span></p>
+        <p class="l2l-sub" style="font-size:14px">Levels of the Day reached; odds averaged {{ rec.avg }}%</p>{% endif %}
+      </div>
+    </div>
+  </div>
+  {% endif %}{% endfor %}
+  <h2 style="margin:26px 0 10px">All five at a glance</h2>
+  <div style="overflow-x:auto">
+  <table class="l2l-tbl">
+    <thead><tr><th scope="col">Market</th><th scope="col">Closest above</th><th scope="col">Closest below</th><th scope="col">Level of the Day</th></tr></thead>
+    <tbody>
+    {% for s in five %}{% assign t = L.tickers | where: "sym", s | first %}{% if t %}
+      {% assign up1 = t.supply | first %}{% assign dn1 = t.demand | first %}
+      {% assign pu = -1 %}{% assign pd = -1 %}
+      {% if up1 and up1.p1 != '-' %}{% assign pu = up1.p1 | remove: '%' | plus: 0 %}{% endif %}
+      {% if dn1 and dn1.p1 != '-' %}{% assign pd = dn1.p1 | remove: '%' | plus: 0 %}{% endif %}
+      <tr><th scope="row">{{ s }}</th>
+        <td class="s">{% if up1 %}{{ up1.price }} &middot; {{ up1.p1 }}{% else %}&ndash;{% endif %}</td>
+        <td class="m">{% if dn1 %}{{ dn1.price }} &middot; {{ dn1.p1 }}{% else %}&ndash;{% endif %}</td>
+        <td>{% if up1 and pu > pd %}<span class="s">{{ up1.price }}</span>{% elsif dn1 %}<span class="m">{{ dn1.price }}</span>{% endif %}</td></tr>
+    {% endif %}{% endfor %}
+    </tbody>
+  </table>
+  </div>
+</section>
+<h2 style="margin:34px 0 0">Every ticker</h2>
+<script>
+(function(){
+  var bs=document.querySelectorAll('.l2l-pick button'), ps=document.querySelectorAll('.l2l-panel');
+  function f(s){ bs.forEach(function(b){var on=b.dataset.f===s; b.classList.toggle('on',on); b.setAttribute('aria-selected',on?'true':'false');}); ps.forEach(function(p){p.hidden=p.dataset.f!==s;}); }
+  bs.forEach(function(b){ b.addEventListener('click',function(){ f(b.dataset.f); }); });
+  var h=(location.hash||'').slice(1).toUpperCase(); f(['ES','NQ','SPY','SPX','QQQ'].indexOf(h)>=0?h:'ES');
+})();
+</script>
 <div class="tabs" role="tablist">
   <button data-g="futures">Futures</button><button data-g="etfs">ETFs</button><button data-g="stocks">Stocks</button><button data-g="crypto">Crypto</button>
 </div>

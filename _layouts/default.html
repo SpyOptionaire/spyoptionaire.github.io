@@ -19,11 +19,11 @@
     <aside class="side" id="side">
       <a class="brand slogo" href="{{ '/' | relative_url }}" aria-label="SpyOptionaire home"><img src="{{ '/assets/img/logo-320.png' | relative_url }}" alt="SpyOptionaire" width="128" height="125"></a>
       <nav aria-label="Site">
-        {% assign G = "Markets:Today|/,Analysis|/posts/,Levels|/levels/,Options|/options/;Plays:Swings|/swings/,Earnings|/earnings/,Scorecard|/scorecard/;You:Trade Diary|/diary/,Learn|/education/,Prop discounts|/discounts/" | split: ";" %}
+        {% assign G = "Markets:Home|/,Today|/today/,Analysis|/posts/,Levels|/levels/,Options|/options/;Plays:Swings|/swings/,Earnings|/earnings/,Scorecard|/scorecard/;You:Trade Diary|/diary/,Learn|/education/,Prop discounts|/discounts/" | split: ";" %}
         {% for grp in G %}{% assign gp = grp | split: ":" %}
         <div class="grp"><span class="g">{{ gp[0] }}</span>
           {% assign items = gp[1] | split: "," %}{% for it in items %}{% assign kv = it | split: "|" %}
-          {% assign on = false %}{% if kv[1] == "/" %}{% if u == "/" or u == "/today/" %}{% assign on = true %}{% endif %}{% elsif u contains kv[1] %}{% assign on = true %}{% endif %}
+          {% assign on = false %}{% if kv[1] == "/" %}{% if u == "/" %}{% assign on = true %}{% endif %}{% elsif u contains kv[1] %}{% assign on = true %}{% endif %}
           {% if kv[1] == "/posts/" and page.layout == "post" %}{% assign on = true %}{% endif %}
           {% if kv[1] == "/levels/" and page.layout == "ticker" %}{% assign on = true %}{% endif %}
           <a href="{{ kv[1] | relative_url }}"{% if on %} class="on" aria-current="page"{% endif %}>{{ kv[0] }}</a>{% endfor %}
