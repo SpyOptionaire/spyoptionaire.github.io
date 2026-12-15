@@ -385,3 +385,15 @@ main > .ob { margin:14px 0; }
 @media (min-width:1000px) { .tk-grid { grid-template-columns:minmax(0,1fr) minmax(0,1fr); } }
 .tk-grid .tchart { width:100%; height:auto; border-radius:8px; }
 .tk-next h2 { margin:0; font-size:22px; }
+.dt .lv.lotd { color:var(--text); font-weight:650; }
+/* Options (12-15 visual pass): two columns inside each ticker card on wide screens */
+.op-grid { display:grid; grid-template-columns:minmax(0,1fr); gap:0 28px; } .op-col { min-width:0; }
+@media (min-width:1000px) { .op-grid { grid-template-columns:minmax(0,1fr) minmax(0,1fr); } .op-grid .op-col > .ob:first-child { border-top:0; margin-top:0; } }
+.op-note summary { cursor:pointer; color:var(--text); font-weight:650; margin:4px 0 8px; }
+/* Swings (12-15 visual pass): tonight's plays side by side, record cards in two columns on wide screens */
+@media (min-width:1100px) {
+  .sw-board { grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:start; }
+  .sw-board > .card:has(> .play), .sw-board > .card:has(> .big) { grid-column:1 / -1; display:grid; grid-template-columns:repeat(auto-fill,minmax(330px,1fr)); gap:0 22px; }
+  .sw-board > .card:has(> .play) > :not(.play) { grid-column:1 / -1; }
+  .sw-board > .card[hidden] { display:none; }
+}

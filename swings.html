@@ -3,6 +3,7 @@ layout: default
 title: Swings
 description: One-night plays near the close, checked every day at 3:45 PM, with how each did on real option prices. Education only, never a trade call.
 permalink: /swings/
+wide: true
 ---
 {% assign S = site.data.swings %}
 {% assign O = site.data.swing_options %}
@@ -21,7 +22,7 @@ permalink: /swings/
 <p class="muted tabnote"><span class="bang">!</span> = that swing has a play tonight. Not every swing fires every day.</p>
 <p class="alerts-note"><b>Swing alerts are coming:</b> a ping on your phone or in Discord the moment a swing shows up at 3:45. Part of the premium plan after the free beta.</p>
 
-<div class="board one">
+<div class="board one sw-board">
 
 <div class="card" data-s="fear">
   <div class="sh"><span class="k">Fear Swing &middot; {{ S.today.label }}</span><span class="wr">{{ O.fear.winrate }} win rate</span></div>

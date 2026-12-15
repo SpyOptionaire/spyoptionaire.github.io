@@ -7,19 +7,21 @@
 </div>
 
 <div class="dtick">
-{% assign six = "SPY,QQQ,ES,NQ,VIX,BTC" | split: "," %}
+{% assign six = "ES,NQ,SPY,SPX,QQQ,BTC" | split: "," %}{% assign five = "ES,NQ,SPY,SPX,QQQ" | split: "," %}
 {% for s in six %}{% assign t = L.tickers | where: "sym", s | first %}
 {% if t %}{% assign up1 = t.supply | first %}{% assign dn1 = t.demand | first %}
+  {% assign pu = -1 %}{% assign pd = -1 %}{% if up1 and up1.p1 != '-' %}{% assign pu = up1.p1 | remove: '%' | plus: 0 %}{% endif %}{% if dn1 and dn1.p1 != '-' %}{% assign pd = dn1.p1 | remove: '%' | plus: 0 %}{% endif %}
+  {% assign star = '' %}{% if five contains s %}{% if pu > pd %}{% assign star = 'S' %}{% else %}{% assign star = 'D' %}{% endif %}{% endif %}
   {% capture href %}{{ '/ticker/' | append: s | downcase | append: '/' | relative_url }}{% endcapture %}
   <a class="dt" href="{{ href }}">
     <span class="h"><b>{{ s }}</b><span class="{% if t.chg_pct >= 0 %}up{% else %}dn{% endif %}">{% if t.chg_pct >= 0 %}+{% endif %}{{ t.chg_pct }}%</span></span>
     <span class="px">{{ t.close }}</span>
-    {% if up1 %}<span class="lv">Above <b class="s">{{ up1.price }}</b> &middot; {{ up1.p1 }}</span>{% endif %}
-    {% if dn1 %}<span class="lv">Below <b class="m">{{ dn1.price }}</b> &middot; {{ dn1.p1 }}</span>{% endif %}
+    {% if up1 %}<span class="lv{% if star == 'S' %} lotd{% endif %}">&#9650; <b class="s">{{ up1.price }}</b> &middot; {{ up1.p1 }}{% if star == 'S' %} &#9733;{% endif %}</span>{% endif %}
+    {% if dn1 %}<span class="lv{% if star == 'D' %} lotd{% endif %}">&#9660; <b class="m">{{ dn1.price }}</b> &middot; {{ dn1.p1 }}{% if star == 'D' %} &#9733;{% endif %}</span>{% endif %}
   </a>
 {% endif %}{% endfor %}
 </div>
-<p class="pre">Above / below = the next supply and demand level. The % is how often price reached it by the next close in our history. Tap a ticker for its full ladder.</p>
+<p class="pre">&#9650; &#9660; = the next level each way. The % is how often price reached it next session in our history. &#9733; = the Level of the Day for ES, NQ, SPY, SPX and QQQ. Tap a ticker for its full ladder.</p>
 
 <div class="dgrid">
   <div class="dmain">
@@ -52,10 +54,10 @@
       <span class="k">Next earnings</span>
       <ul class="elist">{% for u in E.upcoming limit: 4 %}<li><span><b>{{ u.sym }}</b> <i>{{ u.date }}</i></span><span class="muted">moves ~{{ u.usual }}</span></li>{% endfor %}</ul>
     </div>
-    {% assign b60 = SC.odds.one | where: "bucket", "60-80%" | first %}
+    {% assign LD = site.data.lotd %}
     <a class="tile" href="{{ '/scorecard/' | relative_url }}">
-      <span class="k">Scorecard</span>
-      {% if b60 %}<span>When our odds said 60-80%, price got there {{ b60.happened }}% of the time. Every call is checked, good or bad.</span>{% else %}<span>Every call we make is checked against the market, good or bad.</span>{% endif %}
+      <span class="k">Level to Level record</span>
+      {% if LD.record %}<b>{{ LD.record.hits }} of {{ LD.record.n }} Levels of the Day reached</b><span>Since {{ LD.since }}; our odds said about {{ LD.record.expected }}. Every level is graded every night, misses too.</span>{% else %}<span>Every level is graded every night, misses too.</span>{% endif %}
     </a>
     <nav class="qlinks" aria-label="Quick links">
       <a href="{{ '/diary/' | relative_url }}">Trade Diary</a>
