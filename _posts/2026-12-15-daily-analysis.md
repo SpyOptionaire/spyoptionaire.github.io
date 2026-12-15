@@ -2,11 +2,11 @@
 layout: post
 title: "12-15-26 SPY/ ES, QQQ/ NQ, VIX and Bitcoin Daily Market Analysis"
 kind: Daily TA
-description: "SPY and ES closed under the November low, the line we flagged last night. Tech held up better, but NQ lost Thursday's demand. Old March supply is the next floor. Every level for Wednesday."
+description: "SPY and ES closed under the November low, the line we flagged last night. Tech held up better, and NQ is still over Thursday's demand. Every level for Wednesday."
 image: /assets/og/2026-12-15-daily-analysis.png
 ---
 
-The overnight bounce stalled under last Thursday's supply, and sellers took it from there. SPY closed on its lows for the second day in a row.
+The overnight bounce stalled before it ever got back to Monday's supply, and sellers took it from there. SPY closed on its lows for the second day in a row.
 
 Last night the November low was the line. Today SPY and ES closed under it. That's daily and weekly demand from 11/20, and now it's resistance. Sellers have the delta on ES and NQ, the 8ema is under the 20ema on all four, and daily momentum is sliding toward the extreme bear zone. Retail sales hit tomorrow morning, and quad witching is Friday.
 
@@ -14,11 +14,11 @@ Last night the November low was the line. Today SPY and ES closed under it. That
 
 SPY opened green and sold almost from the first minute. It closed at 688.57, down 1.27%, right on its low. That's just under the November low at 689.81.
 
-ES never even reached the 7146.50 supply overnight. It topped at 7126, flushed through the November low at 7030.25, and closed at 6963.75, down 1.6%. Now ES sits just over the old March supply at 6946.75-6948. That's old supply that flipped to support, and it's the first floor for Wednesday.
+ES never even reached the 7163.50 supply overnight. It topped at 7126, flushed through Thursday's demand at 7040.25, and closed at 6963.75, down 1.6%. That's 3 points under the November low at 6966.75. Same story as SPY, which closed just under its own. Under that, the next floor is the old March supply at 6883.25-6884.50.
 
-Bulls need a CLOSE back over the November low first (ES 7030.25). That would make today a shakeout. Then the 7146.50 supply with the 8ema right on top at 7168 (SPY 708). Until then every pop is a backtest of broken demand.
+Bulls need a CLOSE back over the November low first (ES 6966.75). It's right there, and that would make today a shakeout. Then Thursday's broken demand at 7040.25, the 8ema at 7129, and the 7163.50 supply (SPY 708). Until then every pop is a backtest of broken demand.
 
-Bears want a CLOSE under that old March supply at 6946.75 (SPY 682). Under that, the next old supply is 6860 (SPY 677.58). The real weekly demand is way down at 6461.50 (SPY 634).
+Bears got their CLOSE under the November low, but only by 3 points. Now they want ES to stay under it and head for the old March supply at 6883.25 (SPY 682). Under that, the next old supply is 6796.75 (SPY 672.39). The real weekly demand is way down at 6398 (SPY 634).
 
 <div class="charts" markdown="1">
 ![SPY daily chart with EMAs and supply/ demand levels](/assets/charts/2026-12-15/SPY_daily.png)
@@ -36,20 +36,20 @@ Bears want a CLOSE under that old March supply at 6946.75 (SPY 682). Under that,
 <div class="levels" markdown="1">
 **ES DAILY LEVELS**
 
-<span class="s">Supply-</span> 7030.25 (November low, broken daily + weekly demand) -> 7038.75 (Monday's low) -> 7126 (today's high) -> 7146.50 (supply from 12/11) -> 7167.92 (8ema) -> 7197.75 (Monday's high) -> 7302.64 (20ema) -> 7341 (supply from 12/09) -> 7381.50 (weekly supply) -> 7432.89 (200ema) -> 7474.50 (supply from 12/03) -> 7477.05 (50ema) -> 7544.33 (100ema)
+<span class="s">Supply-</span> 6966.75 (November low, broken daily + weekly demand) -> 7038.75 (Monday's low) -> 7040.25 (broken demand from 12/10) -> 7126 (today's high) -> 7129.02 (8ema) -> 7163.50 (supply from 12/14) -> 7197.75 (Monday's high) -> 7250.20 (20ema) -> 7275 (supply from 12/09) -> 7318 (weekly supply) -> 7370.57 (200ema) -> 7411 (supply from 12/03) -> 7418.17 (50ema) -> 7483.17 (100ema)
 
-<span class="m">Demand-</span> 6957.50 (today's low) -> 6946.75-6948 (old supply) -> 6860.25 (old supply) -> 6837.75 (old supply) -> 6710 (old supply) -> 6461.50 (weekly demand) -> 6443.50 (daily demand)
+<span class="m">Demand-</span> 6957.50 (today's low) -> 6883.25-6884.50 (old supply) -> 6796.75 (old supply) -> 6774.25 (old supply) -> 6646.50 (old supply) -> 6398 (weekly demand) -> 6380 (daily demand)
 </div>
 
 ### QQQ/ NQ DAILY
 
 Tech flipped the script from Monday. Yesterday QQQ gave back the most. Today it held up best, down 0.83% against 1.27% for SPY.
 
-That doesn't make tech strong. NQ closed under Thursday's demand at 26201.75, so the floor it stood on yesterday is gone. The difference is room. SPY and ES already lost the November low, while NQ still has about 500 points of air above its own at 25564.50.
+That doesn't make tech strong. NQ lost Monday's low too and closed at 26055.25. The difference is where it closed. SPY and ES already lost the November low, while NQ is still over Thursday's demand at 25933.75. Today's low at 26001 never even tagged it, and NQ's own November low is way down at 25291.
 
-Bulls need a CLOSE back over 26201.75 first. Then the 26633 supply with the 8ema stacked right on it (QQQ 640).
+Bulls need a CLOSE back over the 8ema at 26449.60 first. Then the 26749.25 supply with the 20ema right behind it at 26857.
 
-Bears want a CLOSE under the November low at 25564.50 (QQQ 608.45), daily and weekly demand. That's the line for tech, the same way it was for SPY today.
+Bears want a CLOSE under Thursday's demand at 25933.75 first. Under that, the November low at 25291 (QQQ 608.45), daily and weekly demand. That's the line for tech, the same way it was for SPY today.
 
 <div class="charts" markdown="1">
 ![QQQ daily chart with EMAs and supply/ demand levels](/assets/charts/2026-12-15/QQQ_daily.png)
@@ -67,9 +67,9 @@ Bears want a CLOSE under the November low at 25564.50 (QQQ 608.45), daily and we
 <div class="levels" markdown="1">
 **NQ DAILY LEVELS**
 
-<span class="s">Supply-</span> 26179.25 (Monday's low) -> 26201.75 (broken demand from 12/10) -> 26579 (today's high) -> 26615.42 (8ema) -> 26633 (supply from 12/11) -> 26999.50 (Monday's high) -> 27081.08 (20ema) -> 27195 (supply from 12/09) -> 27198.50 (weekly supply) -> 27929.25 (supply from 12/03) -> 28040.04 (50ema) -> 28200.75 (weekly supply) -> 28246.36 (200ema) -> 28603.99 (100ema)
+<span class="s">Supply-</span> 26179.25 (Monday's low) -> 26449.60 (8ema) -> 26579 (today's high) -> 26749.25 (supply from 12/14) -> 26857.14 (20ema) -> 26925 (weekly supply) -> 26928 (supply from 12/09) -> 26999.50 (Monday's high) -> 27655.75 (supply from 12/03) -> 27787.58 (50ema) -> 27927.25 (weekly supply) -> 27978.28 (200ema) -> 28341.22 (100ema) -> 28401.50 (supply from 11/12)
 
-<span class="m">Demand-</span> 26001 (today's low) -> 25564.50 (daily + weekly demand from 11/20) -> 24693.50 (old supply) -> 23527.75 (weekly demand) -> 23379.75 (daily demand)
+<span class="m">Demand-</span> 26001 (today's low) -> 25933.75 (demand from 12/10) -> 25291 (daily + weekly demand from 11/20) -> 24420 (old supply) -> 23254.25 (weekly demand) -> 23106.25 (daily demand)
 </div>
 
 ### VIX
