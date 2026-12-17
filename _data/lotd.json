@@ -1,81 +1,81 @@
 {
- "built": "2026-12-16 21:15",
+ "built": "2026-12-17 21:15",
  "since": "Tue Dec 1",
- "sessions": 12,
+ "sessions": 13,
  "board": {
   "new": {
    "since": "Dec 16",
-   "to": "Dec 16",
-   "sessions": 1,
-   "n": 183,
-   "hits": 35,
-   "said": 38,
+   "to": "Dec 17",
+   "sessions": 2,
+   "n": 367,
+   "hits": 84,
+   "said": 76,
    "bands": [
     {
      "b": "0-19%",
-     "n": 115,
+     "n": 229,
      "said": 6,
-     "hit": 5
+     "hit": 8
     },
     {
      "b": "20-39%",
-     "n": 32,
+     "n": 63,
      "said": 29,
-     "hit": 31
+     "hit": 37
     },
     {
      "b": "40-59%",
-     "n": 16,
-     "said": 50,
-     "hit": 38
+     "n": 38,
+     "said": 49,
+     "hit": 39
     },
     {
      "b": "60-79%",
-     "n": 16,
-     "said": 70,
-     "hit": 56
+     "n": 29,
+     "said": 69,
+     "hit": 69
     },
     {
      "b": "80%+",
-     "n": 4,
-     "said": 84,
-     "hit": 100
+     "n": 8,
+     "said": 82,
+     "hit": 88
     }
    ],
    "big5": {
-    "n": 39,
-    "hits": 8,
-    "said": 8,
+    "n": 78,
+    "hits": 22,
+    "said": 16,
     "bands": [
      {
       "b": "0-19%",
-      "n": 26,
+      "n": 49,
       "said": 5,
-      "hit": 0
+      "hit": 10
      },
      {
       "b": "20-39%",
-      "n": 6,
-      "said": 27,
-      "hit": 50
+      "n": 15,
+      "said": 29,
+      "hit": 40
      },
      {
       "b": "40-59%",
-      "n": 3,
-      "said": 44,
-      "hit": 33
+      "n": 5,
+      "said": 45,
+      "hit": 60
      },
      {
       "b": "60-79%",
-      "n": 3,
-      "said": 76,
+      "n": 6,
+      "said": 74,
       "hit": 100
      },
      {
       "b": "80%+",
-      "n": 1,
-      "said": 94,
-      "hit": 100
+      "n": 3,
+      "said": 86,
+      "hit": 67
      }
     ]
    },
@@ -84,6 +84,12 @@
      "date": "Dec 16",
      "n": 183,
      "hits": 35,
+     "said": 38
+    },
+    {
+     "date": "Dec 17",
+     "n": 184,
+     "hits": 49,
      "said": 38
     }
    ]
@@ -230,133 +236,133 @@
   "odds_v2": "Dec 16"
  },
  "last": {
-  "date": "Wed Dec 16",
+  "date": "Thu Dec 17",
   "rows": [
    {
     "sym": "ES",
     "name": "S&P 500 futures",
-    "price": "6,966.75",
+    "price": "7,109.46",
     "side": "S",
     "kind": "supply above",
-    "odds": 94,
+    "odds": 45,
     "hit": true,
-    "time": "Tue 6:00 PM"
+    "time": "4:32 AM"
    },
    {
     "sym": "NQ",
     "name": "Nasdaq-100 futures",
-    "price": "25,933.75",
+    "price": "26,475.02",
     "side": "D",
     "kind": "demand below",
-    "odds": 76,
-    "hit": true,
-    "time": "Tue 7:03 PM"
+    "odds": 83,
+    "hit": false,
+    "time": ""
    },
    {
     "sym": "SPY",
     "name": "S&P 500 ETF",
-    "price": "689.81",
-    "side": "S",
-    "kind": "supply above",
-    "odds": 77,
-    "hit": true,
+    "price": "688.57",
+    "side": "D",
+    "kind": "demand below",
+    "odds": 33,
+    "hit": false,
     "time": ""
    },
    {
     "sym": "SPX",
     "name": "S&P 500 index",
-    "price": "6,910.39",
-    "side": "S",
-    "kind": "supply above",
-    "odds": 75,
-    "hit": true,
+    "price": "6,893.46",
+    "side": "D",
+    "kind": "demand below",
+    "odds": 31,
+    "hit": false,
     "time": ""
    },
    {
     "sym": "QQQ",
     "name": "Nasdaq-100 ETF",
-    "price": "640.07",
+    "price": "639.82",
     "side": "S",
     "kind": "supply above",
-    "odds": 21,
+    "odds": 81,
     "hit": true,
     "time": ""
    }
   ],
-  "hits": 5,
+  "hits": 2,
   "n": 5,
   "odds_sum": 3
  },
  "record": {
-  "n": 60,
-  "hits": 36,
-  "expected": 37,
+  "n": 65,
+  "hits": 38,
+  "expected": 40,
   "by": [
    {
     "sym": "NQ",
-    "n": 12,
+    "n": 13,
     "hits": 11,
-    "avg": 73,
-    "w": "92%"
+    "avg": 74,
+    "w": "85%"
    },
    {
     "sym": "ES",
-    "n": 12,
-    "hits": 8,
-    "avg": 71,
-    "w": "67%"
+    "n": 13,
+    "hits": 9,
+    "avg": 69,
+    "w": "69%"
    },
    {
     "sym": "QQQ",
-    "n": 12,
-    "hits": 7,
-    "avg": 54,
-    "w": "58%"
+    "n": 13,
+    "hits": 8,
+    "avg": 56,
+    "w": "62%"
    },
    {
     "sym": "SPY",
-    "n": 12,
+    "n": 13,
     "hits": 5,
-    "avg": 54,
-    "w": "42%"
+    "avg": 53,
+    "w": "38%"
    },
    {
     "sym": "SPX",
-    "n": 12,
+    "n": 13,
     "hits": 5,
-    "avg": 54,
-    "w": "42%"
+    "avg": 52,
+    "w": "38%"
    }
   ]
  },
  "prev": {
   "ES": {
-   "price": 6966.75,
-   "odds": 94,
+   "price": 7109.46,
+   "odds": 45,
    "hit": true,
    "streak": 0
   },
   "NQ": {
-   "price": 25933.75,
-   "odds": 76,
-   "hit": true,
-   "streak": 0
+   "price": 26475.02,
+   "odds": 83,
+   "hit": false,
+   "streak": 1
   },
   "SPY": {
-   "price": 689.81,
-   "odds": 77,
-   "hit": true,
-   "streak": 0
+   "price": 688.57,
+   "odds": 33,
+   "hit": false,
+   "streak": 1
   },
   "SPX": {
-   "price": 6910.39,
-   "odds": 75,
-   "hit": true,
-   "streak": 0
+   "price": 6893.46,
+   "odds": 31,
+   "hit": false,
+   "streak": 1
   },
   "QQQ": {
-   "price": 640.07,
-   "odds": 21,
+   "price": 639.82,
+   "odds": 81,
    "hit": true,
    "streak": 0
   }
