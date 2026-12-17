@@ -1,5 +1,5 @@
 {
- "built": "2026-12-16",
+ "built": "2026-12-17",
  "record": {
   "period": "Apr 2023 - Nov 2026",
   "sample": "about 81% of the signal days (a fair random sample; the download stopped at its cost cap)",
@@ -91,40 +91,32 @@
   }
  },
  "today": {
-  "date": "2026-12-16",
-  "label": "Dec 16, 3:40 PM check",
+  "date": "2026-12-17",
+  "label": "Dec 17, 3:40 PM check",
   "week_end": false,
   "counts": {
-   "trend": 1,
+   "trend": 0,
    "breakout": 0,
    "dip": 0
   },
-  "plays": [
-   {
-    "type": "trend",
-    "ticker": "MU",
-    "price": 805.58,
-    "reason": "MU: its short-term trend just turned up today.",
-    "contract": "Call at the money (about $805), the nearest expiry (within a week).",
-    "etf": false,
-    "option": null,
-    "option_contract": null,
-    "option_cost": null,
-    "option_bid": null,
-    "option_spread_pct": null,
-    "option_at": null,
-    "why": "Its short-term trend just turned up today."
-   }
-  ]
+  "plays": []
  },
  "recent": {
   "trend": [
    {
     "type": "trend",
+    "date": "2026-12-16",
+    "ticker": "MU",
+    "entry_price": 805.58,
+    "result": "pending"
+   },
+   {
     "date": "2026-12-15",
     "ticker": "MU",
     "entry_price": 753.37,
-    "result": "pending"
+    "next_day_move_pct": 6.43,
+    "best_move_pct": 7.66,
+    "result": "up"
    },
    {
     "date": "2026-12-10",
@@ -213,14 +205,6 @@
     "next_day_move_pct": -4.76,
     "best_move_pct": -1.62,
     "result": "down"
-   },
-   {
-    "date": "2026-11-11",
-    "ticker": "TSLA",
-    "entry_price": 390.84,
-    "next_day_move_pct": 1.69,
-    "best_move_pct": 2.66,
-    "result": "up"
    }
   ],
   "breakout": [
@@ -323,18 +307,20 @@
   ],
   "dip": [
    {
-    "type": "dip",
     "date": "2026-12-15",
     "ticker": "IWM",
     "entry_price": 257.43,
-    "result": "pending"
+    "next_day_move_pct": 0.43,
+    "best_move_pct": 0.77,
+    "result": "up"
    },
    {
-    "type": "dip",
     "date": "2026-12-15",
     "ticker": "SPY",
     "entry_price": 692.03,
-    "result": "pending"
+    "next_day_move_pct": 0.6,
+    "best_move_pct": 0.95,
+    "result": "up"
    },
    {
     "date": "2026-12-09",
@@ -414,22 +400,6 @@
     "entry_price": 271.37,
     "next_day_move_pct": 1.37,
     "best_move_pct": 1.41,
-    "result": "up"
-   },
-   {
-    "date": "2026-10-14",
-    "ticker": "QQQ",
-    "entry_price": 728.95,
-    "next_day_move_pct": -0.13,
-    "best_move_pct": 0.07,
-    "result": "down"
-   },
-   {
-    "date": "2026-09-30",
-    "ticker": "IWM",
-    "entry_price": 277.89,
-    "next_day_move_pct": 0.41,
-    "best_move_pct": 0.98,
     "result": "up"
    }
   ]
@@ -734,8 +704,8 @@
   ]
  },
  "longer": {
-  "date": "2026-12-16",
-  "label": "Dec 16, 3:40 PM check",
+  "date": "2026-12-17",
+  "label": "Dec 17, 3:40 PM check",
   "plays": [],
   "open": [],
   "recent": [
@@ -923,24 +893,10 @@
  },
  "recent_pending": [
   {
-   "type": "dip",
-   "date": "2026-12-15",
-   "ticker": "IWM",
-   "entry_price": 257.43,
-   "result": "pending"
-  },
-  {
-   "type": "dip",
-   "date": "2026-12-15",
-   "ticker": "SPY",
-   "entry_price": 692.03,
-   "result": "pending"
-  },
-  {
    "type": "trend",
-   "date": "2026-12-15",
+   "date": "2026-12-16",
    "ticker": "MU",
-   "entry_price": 753.37,
+   "entry_price": 805.58,
    "result": "pending"
   }
  ]
