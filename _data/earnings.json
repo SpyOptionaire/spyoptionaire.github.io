@@ -1,6 +1,6 @@
 {
- "built": "2026-12-18 08:23",
- "asof": "Dec 17 2026",
+ "built": "2026-12-18 17:13",
+ "asof": "Dec 18 2026",
  "week": [],
  "upcoming": [
   {
@@ -240,6 +240,18 @@
  ],
  "recent": [
   {
+   "sym": "MU",
+   "date": "Dec 18 2026",
+   "iso": "2026-12-18",
+   "timing": "after the close",
+   "move": "-6.2%",
+   "x": 0.9,
+   "up": false,
+   "n1": null,
+   "n5": null,
+   "cont": false
+  },
+  {
    "sym": "ORCL",
    "date": "Dec 15 2026",
    "iso": "2026-12-15",
@@ -260,7 +272,7 @@
    "x": 0.9,
    "up": false,
    "n1": "-1.2%",
-   "n5": null,
+   "n5": "-0.7%",
    "cont": false
   },
   {
@@ -369,18 +381,6 @@
    "up": true,
    "n1": "-1.6%",
    "n5": "+1.2%",
-   "cont": false
-  },
-  {
-   "sym": "AAPL",
-   "date": "Nov 03 2026",
-   "iso": "2026-11-03",
-   "timing": "after the close",
-   "move": "-1.9%",
-   "x": 0.9,
-   "up": false,
-   "n1": "+5.3%",
-   "n5": "+5.0%",
    "cont": false
   }
  ],
@@ -1115,7 +1115,7 @@
      "x": 0.9,
      "up": false,
      "n1": "-1.2%",
-     "n5": null,
+     "n5": "-0.7%",
      "cont": false
     },
     {
@@ -2224,11 +2224,22 @@
   {
    "sym": "MU",
    "name": "Micron",
-   "usual": "8.3%",
+   "usual": "7.6%",
    "up8": "3 of 8",
    "best": "+15.7%",
    "worst": "-16.2%",
    "history": [
+    {
+     "date": "Dec 18 2026",
+     "iso": "2026-12-18",
+     "timing": "after the close",
+     "move": "-6.2%",
+     "x": 0.9,
+     "up": false,
+     "n1": null,
+     "n5": null,
+     "cont": false
+    },
     {
      "date": "Oct 01 2026",
      "iso": "2026-10-01",
@@ -2304,17 +2315,6 @@
      "up": false,
      "n1": "+2.3%",
      "n5": "-6.6%",
-     "cont": false
-    },
-    {
-     "date": "Dec 19 2024",
-     "iso": "2024-12-19",
-     "timing": "after the close",
-     "move": "-16.2%",
-     "x": 3.6,
-     "up": false,
-     "n1": "+3.5%",
-     "n5": "+1.8%",
      "cont": false
     }
    ],
