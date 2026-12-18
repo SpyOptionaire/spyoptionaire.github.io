@@ -1,5 +1,5 @@
 {
- "built": "2026-12-17",
+ "built": "2026-12-18",
  "record": {
   "period": "Apr 2023 - Nov 2026",
   "sample": "about 81% of the signal days (a fair random sample; the download stopped at its cost cap)",
@@ -91,24 +91,71 @@
   }
  },
  "today": {
-  "date": "2026-12-17",
-  "label": "Dec 17, 3:40 PM check",
-  "week_end": false,
+  "date": "2026-12-18",
+  "label": "Dec 18, 3:40 PM check",
+  "week_end": true,
   "counts": {
-   "trend": 0,
+   "trend": 3,
    "breakout": 0,
    "dip": 0
   },
-  "plays": []
+  "plays": [
+   {
+    "type": "trend",
+    "ticker": "AMD",
+    "price": 511.59,
+    "reason": "AMD: its short-term trend just turned up today.",
+    "contract": "Call at the money (about $510), the nearest expiry (within a week).",
+    "etf": false,
+    "option": "$7.95",
+    "option_contract": "512.5 call, exp 12/21",
+    "option_cost": 795,
+    "option_bid": "$7.55",
+    "option_spread_pct": 5.2,
+    "option_at": "3:37 PM",
+    "why": "Its short-term trend just turned up today."
+   },
+   {
+    "type": "trend",
+    "ticker": "AMZN",
+    "price": 264.81,
+    "reason": "AMZN: its short-term trend just turned up today.",
+    "contract": "Call at the money (about $265), the nearest expiry (within a week).",
+    "etf": false,
+    "option": "$2.01",
+    "option_contract": "265 call, exp 12/21",
+    "option_cost": 201,
+    "option_bid": "$1.85",
+    "option_spread_pct": 8.3,
+    "option_at": "3:37 PM",
+    "why": "Its short-term trend just turned up today."
+   },
+   {
+    "type": "trend",
+    "ticker": "ORCL",
+    "price": 120.76,
+    "reason": "ORCL: its short-term trend just turned up today.",
+    "contract": "Call at the money (about $121), the nearest expiry (within a week).",
+    "etf": false,
+    "option": "$3.10",
+    "option_contract": "121 call, exp 12/24",
+    "option_cost": 310,
+    "option_bid": "$3.00",
+    "option_spread_pct": 3.3,
+    "option_at": "3:37 PM",
+    "why": "Its short-term trend just turned up today."
+   }
+  ]
  },
  "recent": {
   "trend": [
    {
-    "type": "trend",
     "date": "2026-12-16",
     "ticker": "MU",
     "entry_price": 805.58,
-    "result": "pending"
+    "next_day_move_pct": 6.73,
+    "best_move_pct": 8.87,
+    "result": "up"
    },
    {
     "date": "2026-12-15",
@@ -196,14 +243,6 @@
     "entry_price": 81.69,
     "next_day_move_pct": -0.24,
     "best_move_pct": 0.4,
-    "result": "down"
-   },
-   {
-    "date": "2026-11-12",
-    "ticker": "AVGO",
-    "entry_price": 364.36,
-    "next_day_move_pct": -4.76,
-    "best_move_pct": -1.62,
     "result": "down"
    }
   ],
@@ -704,8 +743,8 @@
   ]
  },
  "longer": {
-  "date": "2026-12-17",
-  "label": "Dec 17, 3:40 PM check",
+  "date": "2026-12-18",
+  "label": "Dec 18, 3:40 PM check",
   "plays": [],
   "open": [],
   "recent": [
@@ -891,13 +930,5 @@
    }
   ]
  },
- "recent_pending": [
-  {
-   "type": "trend",
-   "date": "2026-12-16",
-   "ticker": "MU",
-   "entry_price": 805.58,
-   "result": "pending"
-  }
- ]
+ "recent_pending": []
 }
