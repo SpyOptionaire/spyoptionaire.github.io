@@ -5,13 +5,13 @@ permalink: /posts/
 ---
 <section class="hero">
   <h1>Technical Analysis</h1>
-  <p>Pre-market before the open, the daily after the close, and the weekly every Friday.</p>
+  <p>Pre-market before the open, the daily after the close, the weekly every Friday, and The Strategy Gauntlet every Sunday.</p>
 </section>
 {% assign latest = site.posts | first %}
 <div class="tabs" role="tablist">
-  <button data-g="premarket">Pre-market</button><button data-g="daily">Daily</button><button data-g="weekly">Weekly</button>
+  <button data-g="premarket">Pre-market</button><button data-g="daily">Daily</button><button data-g="weekly">Weekly</button><button data-g="gauntlet">Strategy Gauntlet</button>
 </div>
-{% assign kinds = "premarket:Pre-market TA,daily:Daily TA,weekly:Weekly TA" | split: "," %}
+{% assign kinds = "premarket:Pre-market TA,daily:Daily TA,weekly:Weekly TA,gauntlet:Strategy Gauntlet" | split: "," %}
 {% for kv in kinds %}
 {% assign k = kv | split: ":" %}
 {% assign items = site.posts | where: "kind", k[1] %}
@@ -26,7 +26,7 @@ permalink: /posts/
   </li>
   {% endfor %}
 </ul>{% endif %}
-{% if items.size == 0 %}<p class="empty">{% if k[0] == 'weekly' %}The first weekly post lands Friday evening.{% else %}No posts here yet.{% endif %}</p>{% endif %}
+{% if items.size == 0 %}<p class="empty">{% if k[0] == 'weekly' %}The first weekly post lands Friday evening.{% elsif k[0] == 'gauntlet' %}One strategy a week runs the gauntlet, every Sunday.{% else %}No posts here yet.{% endif %}</p>{% endif %}
 </div>
 {% endfor %}
 <script>
@@ -34,8 +34,8 @@ permalink: /posts/
   var bs=document.querySelectorAll('.tabs button'), ps=document.querySelectorAll('.board[data-g]');
   function show(g){ bs.forEach(function(b){b.classList.toggle('on',b.dataset.g===g)}); ps.forEach(function(p){p.hidden=p.dataset.g!==g}); }
   bs.forEach(function(b){ b.addEventListener('click',function(){ show(b.dataset.g); history.replaceState(null,'','#'+b.dataset.g); }); });
-  var map={'Pre-market TA':'premarket','Daily TA':'daily','Weekly TA':'weekly'};
+  var map={'Pre-market TA':'premarket','Daily TA':'daily','Weekly TA':'weekly','Strategy Gauntlet':'gauntlet'};
   var h=(location.hash||'').slice(1), def=map[{{ latest.kind | jsonify }}]||'daily';
-  show(['premarket','daily','weekly'].indexOf(h)>=0?h:def);
+  show(['premarket','daily','weekly','gauntlet'].indexOf(h)>=0?h:def);
 })();
 </script>

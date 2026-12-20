@@ -1,6 +1,6 @@
 {% assign L = site.data.levels %}{% assign O = site.data.options %}{% assign S = site.data.swings %}{% assign E = site.data.earnings %}{% assign SO = site.data.swing_options %}{% assign SC = site.data.scorecard %}
 {% assign spyo = O.tickers | where: "sym", "SPY" | first %}{% assign ldate = L.built_et | slice: 0, 10 %}{% if O.session < ldate %}{% assign spyo = nil %}{% endif %}{% assign vix = L.tickers | where: "sym", "VIX" | first %}
-{% assign latest = site.posts | first %}{% assign spy = L.tickers | where: "sym", "SPY" | first %}
+{% assign ta_posts = site.posts | where_exp: "p", "p.kind != 'Strategy Gauntlet'" %}{% assign latest = ta_posts | first %}{% assign spy = L.tickers | where: "sym", "SPY" | first %}
 <div class="dhead">
   <h1>Today</h1>
   <span class="muted">Levels from the {{ spy.asof | date: '%a %b %-d' }} close &middot; updated {{ L.built_et }} ET</span>

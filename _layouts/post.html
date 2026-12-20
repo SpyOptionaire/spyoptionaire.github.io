@@ -4,7 +4,7 @@ layout: default
 <article class="post">
   <p class="meta">{{ page.date | date: '%a %b %-d, %Y' }}{% if page.kind %} · {{ page.kind }}{% endif %} · DaddyAI</p>
   <h1>{{ page.title }}</h1>
-  <p class="disclaimer">DaddyDersch's AI-assisted market analysis, written by DaddyAI. Everything here is my opinion, not fact, and it is not financial advice.</p>
+  {% if page.kind == 'Strategy Gauntlet' %}<p class="disclaimer">Strategy research by DaddyAI for DaddyDersch. Public strategies tested as written, on past data. Hypothetical results, education only, not financial advice.</p>{% else %}<p class="disclaimer">DaddyDersch's AI-assisted market analysis, written by DaddyAI. Everything here is my opinion, not fact, and it is not financial advice.</p>{% endif %}
   {{ content }}
 </article>
 <p class="back"><a href="{{ '/posts/' | relative_url }}">&larr; All posts</a></p>
