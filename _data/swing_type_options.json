@@ -1,5 +1,5 @@
 {
- "through": "2026-12-17",
+ "through": "2026-12-21",
  "plays": {
   "trend|2026-11-12|AVGO": {
    "contract": "365 call, exp 11/13",
@@ -713,6 +713,36 @@
     46,
     36,
     72
+   ]
+  },
+  "trend|2026-12-18|AMD": {
+   "contract": "512.5 call, exp 12/21",
+   "bought": "7.85",
+   "cells": [
+    -96,
+    -99,
+    -100,
+    -100
+   ]
+  },
+  "trend|2026-12-18|AMZN": {
+   "contract": "265 call, exp 12/21",
+   "bought": "2.17",
+   "cells": [
+    51,
+    40,
+    51,
+    104
+   ]
+  },
+  "trend|2026-12-18|ORCL": {
+   "contract": "121 call, exp 12/24",
+   "bought": "2.84",
+   "cells": [
+    3,
+    -2,
+    -11,
+    -22
    ]
   }
  }
