@@ -2,7 +2,7 @@
 layout: post
 title: "12-21-26 SPY/ ES, QQQ/ NQ, VIX and Bitcoin Daily Market Analysis"
 kind: Daily TA
-description: "A quiet start to Christmas week. ES held its breakout over 7411, SPY stalled on its 200ema right under the weekly supply, NQ got turned back at its 100ema, and Bitcoin got rejected at 47,435. Every level for Tuesday."
+description: "A quiet start to Christmas week. ES held its 7411 breakout, SPY stalled on its 200ema under the weekly supply, NQ got turned back at its 100ema and Bitcoin got rejected at 47,435."
 image: /assets/og/2026-12-21-daily-analysis.png
 ---
 
