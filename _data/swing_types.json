@@ -1,5 +1,5 @@
 {
- "built": "2026-12-18",
+ "built": "2026-12-21",
  "record": {
   "period": "Apr 2023 - Nov 2026",
   "sample": "about 81% of the signal days (a fair random sample; the download stopped at its cost cap)",
@@ -91,64 +91,70 @@
   }
  },
  "today": {
-  "date": "2026-12-18",
-  "label": "Dec 18, 3:40 PM check",
-  "week_end": true,
+  "date": "2026-12-21",
+  "label": "Dec 21, 3:40 PM check",
+  "week_end": false,
   "counts": {
-   "trend": 3,
+   "trend": 2,
    "breakout": 0,
    "dip": 0
   },
   "plays": [
    {
     "type": "trend",
-    "ticker": "AMD",
-    "price": 511.59,
-    "reason": "AMD: its short-term trend just turned up today.",
-    "contract": "Call at the money (about $510), the nearest expiry (within a week).",
-    "etf": false,
-    "option": "$7.95",
-    "option_contract": "512.5 call, exp 12/21",
-    "option_cost": 795,
-    "option_bid": "$7.55",
-    "option_spread_pct": 5.2,
-    "option_at": "3:37 PM",
+    "ticker": "QQQ",
+    "price": 676.2,
+    "reason": "QQQ: its short-term trend just turned up today.",
+    "contract": "Call at the money (about $676), the nearest expiry (within a week).",
+    "etf": true,
+    "option": "$2.83",
+    "option_contract": "676 call, exp 12/22",
+    "option_cost": 283,
+    "option_bid": "$2.82",
+    "option_spread_pct": 0.4,
+    "option_at": "3:38 PM",
     "why": "Its short-term trend just turned up today."
    },
    {
     "type": "trend",
-    "ticker": "AMZN",
-    "price": 264.81,
-    "reason": "AMZN: its short-term trend just turned up today.",
-    "contract": "Call at the money (about $265), the nearest expiry (within a week).",
+    "ticker": "NFLX",
+    "price": 62.98,
+    "reason": "NFLX: its short-term trend just turned up today.",
+    "contract": "Call at the money (about $63), the nearest expiry (within a week).",
     "etf": false,
-    "option": "$2.01",
-    "option_contract": "265 call, exp 12/21",
-    "option_cost": 201,
-    "option_bid": "$1.85",
-    "option_spread_pct": 8.3,
-    "option_at": "3:37 PM",
-    "why": "Its short-term trend just turned up today."
-   },
-   {
-    "type": "trend",
-    "ticker": "ORCL",
-    "price": 120.76,
-    "reason": "ORCL: its short-term trend just turned up today.",
-    "contract": "Call at the money (about $121), the nearest expiry (within a week).",
-    "etf": false,
-    "option": "$3.10",
-    "option_contract": "121 call, exp 12/24",
-    "option_cost": 310,
-    "option_bid": "$3.00",
-    "option_spread_pct": 3.3,
-    "option_at": "3:37 PM",
+    "option": "$0.79",
+    "option_contract": "63 call, exp 12/24",
+    "option_cost": 79,
+    "option_bid": "$0.76",
+    "option_spread_pct": 3.9,
+    "option_at": "3:38 PM",
     "why": "Its short-term trend just turned up today."
    }
   ]
  },
  "recent": {
   "trend": [
+   {
+    "type": "trend",
+    "date": "2026-12-18",
+    "ticker": "AMD",
+    "entry_price": 511.59,
+    "result": "pending"
+   },
+   {
+    "type": "trend",
+    "date": "2026-12-18",
+    "ticker": "AMZN",
+    "entry_price": 264.81,
+    "result": "pending"
+   },
+   {
+    "type": "trend",
+    "date": "2026-12-18",
+    "ticker": "ORCL",
+    "entry_price": 120.76,
+    "result": "pending"
+   },
    {
     "date": "2026-12-16",
     "ticker": "MU",
@@ -743,8 +749,8 @@
   ]
  },
  "longer": {
-  "date": "2026-12-18",
-  "label": "Dec 18, 3:40 PM check",
+  "date": "2026-12-21",
+  "label": "Dec 21, 3:40 PM check",
   "plays": [],
   "open": [],
   "recent": [
@@ -930,5 +936,27 @@
    }
   ]
  },
- "recent_pending": []
+ "recent_pending": [
+  {
+   "type": "trend",
+   "date": "2026-12-18",
+   "ticker": "AMD",
+   "entry_price": 511.59,
+   "result": "pending"
+  },
+  {
+   "type": "trend",
+   "date": "2026-12-18",
+   "ticker": "AMZN",
+   "entry_price": 264.81,
+   "result": "pending"
+  },
+  {
+   "type": "trend",
+   "date": "2026-12-18",
+   "ticker": "ORCL",
+   "entry_price": 120.76,
+   "result": "pending"
+  }
+ ]
 }
