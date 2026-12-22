@@ -92,6 +92,7 @@ main > .ob { margin:14px 0; }
 @media (max-width:560px) { .bar { height:auto; flex-wrap:wrap; padding:8px 18px 6px; } nav { width:100%; display:flex; gap:16px; overflow-x:auto; padding-top:2px; } nav a { margin-left:0; font-size:14px; white-space:nowrap; } }
 .board .posts { margin:4px 0 30px; }
 .swt td i { white-space:normal; } .swt td:first-child { white-space:normal; } .swt td { font-size:13px; }
+@media (max-width:520px) { .swt th { font-size:10px; letter-spacing:0; padding-left:2px; padding-right:2px; } .swt td { padding-left:2px; padding-right:2px; } }
 .board > .empty { margin:14px 0 30px; }
 .uni { margin:8px 0 2px; border-top:1px solid var(--line); padding-top:8px; }
 .ug { display:block; color:var(--muted); font-size:11px; text-transform:uppercase; letter-spacing:.4px; margin:6px 0 4px; }

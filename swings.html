@@ -63,30 +63,25 @@ wide: true
 
 <div class="card" data-s="fear">
   <span class="k">Recent Fear Swings</span>
-  {% if S.recent_live.size > 0 %}
-  <table class="lad swt">
-    <thead><tr><th>Play</th><th>Next day</th><th>Best move</th><th>Result</th></tr></thead>
-    <tbody>{% for r in S.recent_live %}
-      <tr><td><b>{{ r.ticker }} {% if r.direction == "put" %}put{% else %}call{% endif %}</b><i>{{ r.date | date: "%b %-d" }} &middot; stock at {{ r.price }}</i></td>
-        {% if r.result == "pending" %}<td class="muted" colspan="3">result after the next close</td>{% else %}
-        <td class="{% if r.next_day_move_pct >= 0 %}up{% else %}dn{% endif %}">{% if r.next_day_move_pct >= 0 %}+{% endif %}{{ r.next_day_move_pct }}%</td>
-        <td class="{% if r.best_move_pct >= 0 %}up{% else %}dn{% endif %}">{% if r.best_move_pct >= 0 %}+{% endif %}{{ r.best_move_pct }}%</td>
-        <td class="{% if r.result == "up" %}up{% else %}dn{% endif %}">{{ r.result }}</td>{% endif %}</tr>{% endfor %}</tbody>
-  </table>
-  <p class="asof">Every Fear Swing since Dec 14, as it showed up at the 3:40 PM check. Next day = the stock's move to the next day's close; best move = the farthest it got the next day. Results fill in after the next trading day closes.</p>
-  <p class="muted">November, with real option prices:</p>
-  {% endif %}
   <table class="lad swt">
     <thead><tr><th>Play</th><th>9:31</th><th>10:00</th><th>Noon</th><th>Close</th><th>Our exit</th></tr></thead>
     <tbody>
-    {% for r in S.previous %}
-      <tr><td><b>{{ r.ticker }} {{ r.contract }}</b><i>{{ r.date }} &middot; bought at ${{ r.bought | split: "$" | last }}</i></td>
-        {% for v in r.cells %}{% if v == nil %}<td class="muted">expired</td>{% else %}<td class="{% if v >= 0 %}up{% else %}dn{% endif %}">{% if v >= 0 %}+{% endif %}{{ v }}%</td>{% endif %}{% endfor %}
-        <td class="{% if r.plan >= 0 %}up{% else %}dn{% endif %}"><b>{% if r.plan >= 0 %}+{% endif %}{{ r.plan }}%</b></td></tr>
+    {% comment %}One row a play (owner 12-22: "why are these not showing as options?"): the 3:40 check's plays (recent_live) joined to
+    their real option prices (previous) by day + ticker; the stock's next-day move rides on the small line. Older option rows follow.{% endcomment %}
+    {% for r in S.recent_live %}{% assign p = false %}{% for q in S.previous %}{% if q.iso == r.date and q.ticker == r.ticker %}{% assign p = q %}{% endif %}{% endfor %}
+      <tr><td><b>{{ r.ticker }} {% if p %}{{ p.contract }}{% elsif r.option_contract %}{{ r.option_contract }}{% elsif r.direction == "put" %}put{% else %}call{% endif %}</b><i>{{ r.date | date: "%b %-d" }}{% if p %} &middot; bought at ${{ p.bought | split: "$" | last }}{% elsif r.option %} &middot; {{ r.option }} ask at {{ r.option_at }}{% else %} &middot; stock at {{ r.price }}{% endif %}</i>{% if r.result != "pending" %}<i>stock {% if r.next_day_move_pct >= 0 %}+{% endif %}{{ r.next_day_move_pct }}%</i>{% endif %}</td>
+        {% if p %}{% for v in p.cells %}{% if v == nil %}<td class="muted">expired</td>{% else %}<td class="{% if v >= 0 %}up{% else %}dn{% endif %}">{% if v >= 0 %}+{% endif %}{{ v }}%</td>{% endif %}{% endfor %}
+        <td class="{% if p.plan >= 0 %}up{% else %}dn{% endif %}"><b>{% if p.plan >= 0 %}+{% endif %}{{ p.plan }}%</b></td>{% elsif r.result == "pending" %}<td class="muted" colspan="5">result after the next close</td>{% else %}<td class="muted" colspan="5">option prices not in yet</td>{% endif %}</tr>
+    {% endfor %}
+    {% for p in S.previous %}{% assign seen = false %}{% for r in S.recent_live %}{% if r.date == p.iso and r.ticker == p.ticker %}{% assign seen = true %}{% endif %}{% endfor %}{% unless seen %}
+      <tr><td><b>{{ p.ticker }} {{ p.contract }}</b><i>{{ p.date }} &middot; bought at ${{ p.bought | split: "$" | last }}</i></td>
+        {% for v in p.cells %}{% if v == nil %}<td class="muted">expired</td>{% else %}<td class="{% if v >= 0 %}up{% else %}dn{% endif %}">{% if v >= 0 %}+{% endif %}{{ v }}%</td>{% endif %}{% endfor %}
+        <td class="{% if p.plan >= 0 %}up{% else %}dn{% endif %}"><b>{% if p.plan >= 0 %}+{% endif %}{{ p.plan }}%</b></td></tr>{% endunless %}
     {% endfor %}
     </tbody>
   </table>
-  <p class="asof">{{ S.previous_note }}</p>
+  <p class="asof"><b>{{ S.previous_note }}</b></p>
+  <p class="asof">Every Fear Swing as it showed up at the 3:40 PM check, on real option prices: the call at the money with the nearest expiry, bought at the 3:45 PM ask. Each time is what it would have sold for at the bid the next day, after $0.65 a side. Our exit = where our exit rule would have sold it. Stock = the stock's move to the next day's close. A new play gets its option prices after the next trading day closes.</p>
 </div>
 
 {% for ty in TYPES %}{% assign kv = ty | split: "|" %}{% assign k = kv[0] %}{% assign R = T.record.types[k] %}
