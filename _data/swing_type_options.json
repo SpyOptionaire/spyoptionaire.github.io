@@ -1,5 +1,5 @@
 {
- "through": "2026-12-21",
+ "through": "2026-12-22",
  "plays": {
   "trend|2026-11-12|AVGO": {
    "contract": "365 call, exp 11/13",
@@ -743,6 +743,26 @@
     -2,
     -11,
     -22
+   ]
+  },
+  "trend|2026-12-21|QQQ": {
+   "contract": "676 call, exp 12/22",
+   "bought": "2.84",
+   "cells": [
+    -95,
+    -99,
+    -99,
+    -100
+   ]
+  },
+  "trend|2026-12-21|NFLX": {
+   "contract": "63 call, exp 12/24",
+   "bought": "0.78",
+   "cells": [
+    42,
+    -14,
+    1,
+    -12
    ]
   }
  }
