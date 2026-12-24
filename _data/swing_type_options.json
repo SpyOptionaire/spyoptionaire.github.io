@@ -1,5 +1,5 @@
 {
- "through": "2026-12-23",
+ "through": "2026-12-24",
  "plays": {
   "trend|2026-11-12|AVGO": {
    "contract": "365 call, exp 11/13",
@@ -783,6 +783,26 @@
     -84,
     -50,
     -44
+   ]
+  },
+  "trend|2026-12-23|SMCI": {
+   "contract": "27.5 call, exp 12/24",
+   "bought": "0.25",
+   "cells": [
+    151,
+    67,
+    -43,
+    -43
+   ]
+  },
+  "trend|2026-12-23|TSLA": {
+   "contract": "395 call, exp 12/24",
+   "bought": "2.18",
+   "cells": [
+    -44,
+    -77,
+    -96,
+    -96
    ]
   }
  }
