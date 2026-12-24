@@ -1,5 +1,5 @@
 {
- "built": "2026-12-23",
+ "built": "2026-12-24",
  "record": {
   "period": "Apr 2023 - Nov 2026",
   "sample": "about 81% of the signal days (a fair random sample; the download stopped at its cost cap)",
@@ -91,42 +91,42 @@
   }
  },
  "today": {
-  "date": "2026-12-23",
-  "label": "Dec 23, 3:40 PM check",
-  "week_end": false,
+  "date": "2026-12-24",
+  "label": "Dec 24, 3:40 PM check",
+  "week_end": true,
   "counts": {
-   "trend": 2,
-   "breakout": 0,
+   "trend": 1,
+   "breakout": 1,
    "dip": 0
   },
   "plays": [
    {
-    "type": "trend",
-    "ticker": "SMCI",
-    "price": 27.32,
-    "reason": "SMCI: its short-term trend just turned up today.",
-    "contract": "Call at the money (about $27), the nearest expiry (within a week).",
+    "type": "breakout",
+    "ticker": "AMZN",
+    "price": 274.21,
+    "reason": "AMZN: it closed the week breaking out above its recent range while in an uptrend.",
+    "contract": "Call at the money (about $275), the nearest expiry (within a week).",
     "etf": false,
-    "option": "$0.28",
-    "option_contract": "27.5 call, exp 12/24",
-    "option_cost": 28,
-    "option_bid": "$0.26",
-    "option_spread_pct": 7.4,
+    "option": "$1.22",
+    "option_contract": "275 call, exp 12/28",
+    "option_cost": 122,
+    "option_bid": "$1.07",
+    "option_spread_pct": 13.1,
     "option_at": "3:37 PM",
-    "why": "Its short-term trend just turned up today."
+    "why": "It closed the week breaking out above its recent range while in an uptrend."
    },
    {
     "type": "trend",
-    "ticker": "TSLA",
-    "price": 394.0,
-    "reason": "TSLA: its short-term trend just turned up today.",
-    "contract": "Call at the money (about $395), the nearest expiry (within a week).",
-    "etf": false,
-    "option": "$2.30",
-    "option_contract": "395 call, exp 12/24",
-    "option_cost": 230,
-    "option_bid": "$2.27",
-    "option_spread_pct": 1.3,
+    "ticker": "SPY",
+    "price": 740.23,
+    "reason": "SPY: its short-term trend just turned up today.",
+    "contract": "Call at the money (about $740), the nearest expiry (within a week).",
+    "etf": true,
+    "option": "$1.55",
+    "option_contract": "740 call, exp 12/28",
+    "option_cost": 155,
+    "option_bid": "$1.54",
+    "option_spread_pct": 0.6,
     "option_at": "3:37 PM",
     "why": "Its short-term trend just turned up today."
    }
@@ -136,31 +136,49 @@
   "trend": [
    {
     "type": "trend",
+    "date": "2026-12-23",
+    "ticker": "SMCI",
+    "entry_price": 27.32,
+    "result": "pending"
+   },
+   {
+    "type": "trend",
+    "date": "2026-12-23",
+    "ticker": "TSLA",
+    "entry_price": 394.0,
+    "result": "pending"
+   },
+   {
     "date": "2026-12-22",
     "ticker": "SMCI",
     "entry_price": 25.85,
-    "result": "pending"
+    "next_day_move_pct": 6.0,
+    "best_move_pct": 6.42,
+    "result": "up"
    },
    {
-    "type": "trend",
     "date": "2026-12-22",
     "ticker": "TSLA",
     "entry_price": 391.63,
-    "result": "pending"
+    "next_day_move_pct": 0.61,
+    "best_move_pct": 0.86,
+    "result": "up"
    },
    {
-    "type": "trend",
     "date": "2026-12-21",
     "ticker": "QQQ",
     "entry_price": 676.2,
-    "result": "pending"
+    "next_day_move_pct": -1.04,
+    "best_move_pct": -0.88,
+    "result": "down"
    },
    {
-    "type": "trend",
     "date": "2026-12-21",
     "ticker": "NFLX",
     "entry_price": 62.98,
-    "result": "pending"
+    "next_day_move_pct": 0.35,
+    "best_move_pct": 2.0,
+    "result": "up"
    },
    {
     "date": "2026-12-18",
@@ -224,38 +242,6 @@
     "entry_price": 276.62,
     "next_day_move_pct": -0.3,
     "best_move_pct": 0.59,
-    "result": "down"
-   },
-   {
-    "date": "2026-12-03",
-    "ticker": "AVGO",
-    "entry_price": 342.56,
-    "next_day_move_pct": -7.41,
-    "best_move_pct": -3.98,
-    "result": "down"
-   },
-   {
-    "date": "2026-12-02",
-    "ticker": "XLF",
-    "entry_price": 57.31,
-    "next_day_move_pct": -1.24,
-    "best_move_pct": -1.19,
-    "result": "down"
-   },
-   {
-    "date": "2026-12-02",
-    "ticker": "AMZN",
-    "entry_price": 261.49,
-    "next_day_move_pct": -1.04,
-    "best_move_pct": -0.2,
-    "result": "down"
-   },
-   {
-    "date": "2026-12-02",
-    "ticker": "META",
-    "entry_price": 646.24,
-    "next_day_move_pct": -2.9,
-    "best_move_pct": -1.43,
     "result": "down"
    }
   ],
@@ -756,9 +742,21 @@
   ]
  },
  "longer": {
-  "date": "2026-12-23",
-  "label": "Dec 23, 3:40 PM check",
-  "plays": [],
+  "date": "2026-12-24",
+  "label": "Dec 24, 3:40 PM check",
+  "plays": [
+   {
+    "ticker": "SHOP",
+    "kind": "newhigh",
+    "label": "New high",
+    "price": 179.99,
+    "why": "It closed at a new 52-week high while its trend is up.",
+    "option_contract": "180 call, exp 1/29",
+    "option": "$12.00",
+    "option_cost": 1200,
+    "option_at": "3:38 PM"
+   }
+  ],
   "open": [],
   "recent": [
    {
@@ -946,30 +944,16 @@
  "recent_pending": [
   {
    "type": "trend",
-   "date": "2026-12-22",
+   "date": "2026-12-23",
    "ticker": "SMCI",
-   "entry_price": 25.85,
+   "entry_price": 27.32,
    "result": "pending"
   },
   {
    "type": "trend",
-   "date": "2026-12-22",
+   "date": "2026-12-23",
    "ticker": "TSLA",
-   "entry_price": 391.63,
-   "result": "pending"
-  },
-  {
-   "type": "trend",
-   "date": "2026-12-21",
-   "ticker": "QQQ",
-   "entry_price": 676.2,
-   "result": "pending"
-  },
-  {
-   "type": "trend",
-   "date": "2026-12-21",
-   "ticker": "NFLX",
-   "entry_price": 62.98,
+   "entry_price": 394.0,
    "result": "pending"
   }
  ]
