@@ -78,6 +78,6 @@ permalink: /diary/
   <p class="note">Education only, not financial advice.</p>
 </div>
 <script>window.DIARY_CFG = {{ DC | jsonify }}; window.DIARY_BASE = "{{ site.baseurl }}";</script>
-{% if DC.supabase_url != "" and DC.anon_key != "" %}<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>{% endif %}
+{% if DC.supabase_url != "" and DC.anon_key != "" %}<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>{% endif %}
 <script src="{{ '/assets/js/diary-firms.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 <script src="{{ '/assets/js/diary.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

@@ -1,0 +1,7 @@
+---
+layout: null
+permalink: /assets/board.json
+sitemap: false
+---
+{%- comment -%} The same levels and odds the Levels page shows, for our own level watcher on the PC (12-26). {%- endcomment -%}
+{"built_et":{{ site.data.levels.built_et | jsonify }},"tickers":[{% for t in site.data.levels.tickers %}{"sym":{{ t.sym | jsonify }},"close":{{ t.close | jsonify }},"supply":[{% for l in t.supply %}{"price":{{ l.price | jsonify }},"p1":{{ l.p1 | jsonify }},"tag":{{ l.tag | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}],"demand":[{% for l in t.demand %}{"price":{{ l.price | jsonify }},"p1":{{ l.p1 | jsonify }},"tag":{{ l.tag | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}]}{% unless forloop.last %},{% endunless %}{% endfor %}]}
