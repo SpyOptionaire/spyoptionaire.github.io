@@ -1,5 +1,5 @@
 {
- "through": "2026-12-24",
+ "through": "2026-12-28",
  "plays": {
   "trend|2026-11-12|AVGO": {
    "contract": "365 call, exp 11/13",
@@ -803,6 +803,26 @@
     -77,
     -96,
     -96
+   ]
+  },
+  "breakout|2026-12-24|AMZN": {
+   "contract": "275 call, exp 12/28",
+   "bought": "0.79",
+   "cells": [
+    -39,
+    -94,
+    -94,
+    -100
+   ]
+  },
+  "trend|2026-12-24|SPY": {
+   "contract": "740 call, exp 12/28",
+   "bought": "1.50",
+   "cells": [
+    -87,
+    -91,
+    -95,
+    -99
    ]
   }
  }
