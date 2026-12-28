@@ -1,5 +1,5 @@
 {
- "built": "2026-12-24",
+ "built": "2026-12-28",
  "record": {
   "period": "Apr 2023 - Nov 2026",
   "sample": "about 81% of the signal days (a fair random sample; the download stopped at its cost cap)",
@@ -91,62 +91,40 @@
   }
  },
  "today": {
-  "date": "2026-12-24",
-  "label": "Dec 24, 3:40 PM check",
-  "week_end": true,
+  "date": "2026-12-28",
+  "label": "Dec 28, 3:40 PM check",
+  "week_end": false,
   "counts": {
-   "trend": 1,
-   "breakout": 1,
+   "trend": 0,
+   "breakout": 0,
    "dip": 0
   },
-  "plays": [
-   {
-    "type": "breakout",
-    "ticker": "AMZN",
-    "price": 274.21,
-    "reason": "AMZN: it closed the week breaking out above its recent range while in an uptrend.",
-    "contract": "Call at the money (about $275), the nearest expiry (within a week).",
-    "etf": false,
-    "option": "$1.22",
-    "option_contract": "275 call, exp 12/28",
-    "option_cost": 122,
-    "option_bid": "$1.07",
-    "option_spread_pct": 13.1,
-    "option_at": "3:37 PM",
-    "why": "It closed the week breaking out above its recent range while in an uptrend."
-   },
-   {
-    "type": "trend",
-    "ticker": "SPY",
-    "price": 740.23,
-    "reason": "SPY: its short-term trend just turned up today.",
-    "contract": "Call at the money (about $740), the nearest expiry (within a week).",
-    "etf": true,
-    "option": "$1.55",
-    "option_contract": "740 call, exp 12/28",
-    "option_cost": 155,
-    "option_bid": "$1.54",
-    "option_spread_pct": 0.6,
-    "option_at": "3:37 PM",
-    "why": "Its short-term trend just turned up today."
-   }
-  ]
+  "plays": []
  },
  "recent": {
   "trend": [
    {
     "type": "trend",
-    "date": "2026-12-23",
-    "ticker": "SMCI",
-    "entry_price": 27.32,
+    "date": "2026-12-24",
+    "ticker": "SPY",
+    "entry_price": 740.23,
     "result": "pending"
    },
    {
-    "type": "trend",
+    "date": "2026-12-23",
+    "ticker": "SMCI",
+    "entry_price": 27.32,
+    "next_day_move_pct": 1.32,
+    "best_move_pct": 3.59,
+    "result": "up"
+   },
+   {
     "date": "2026-12-23",
     "ticker": "TSLA",
     "entry_price": 394.0,
-    "result": "pending"
+    "next_day_move_pct": -0.12,
+    "best_move_pct": 1.4,
+    "result": "down"
    },
    {
     "date": "2026-12-22",
@@ -227,25 +205,16 @@
     "next_day_move_pct": 0.42,
     "best_move_pct": 0.85,
     "result": "up"
-   },
-   {
-    "date": "2026-12-08",
-    "ticker": "AMZN",
-    "entry_price": 259.79,
-    "next_day_move_pct": -0.86,
-    "best_move_pct": 0.39,
-    "result": "down"
-   },
-   {
-    "date": "2026-12-03",
-    "ticker": "IWM",
-    "entry_price": 276.62,
-    "next_day_move_pct": -0.3,
-    "best_move_pct": 0.59,
-    "result": "down"
    }
   ],
   "breakout": [
+   {
+    "type": "breakout",
+    "date": "2026-12-24",
+    "ticker": "AMZN",
+    "entry_price": 274.21,
+    "result": "pending"
+   },
    {
     "date": "2026-11-27",
     "ticker": "WMT",
@@ -742,22 +711,21 @@
   ]
  },
  "longer": {
-  "date": "2026-12-24",
-  "label": "Dec 24, 3:40 PM check",
-  "plays": [
+  "date": "2026-12-28",
+  "label": "Dec 28, 3:40 PM check",
+  "plays": [],
+  "open": [
    {
     "ticker": "SHOP",
-    "kind": "newhigh",
     "label": "New high",
-    "price": 179.99,
-    "why": "It closed at a new 52-week high while its trend is up.",
-    "option_contract": "180 call, exp 1/29",
-    "option": "$12.00",
-    "option_cost": 1200,
-    "option_at": "3:38 PM"
+    "date": "2026-12-24",
+    "contract": "180 call, exp 1/29",
+    "bought": "12.00",
+    "day": 1,
+    "now": -16,
+    "best": -16
    }
   ],
-  "open": [],
   "recent": [
    {
     "kind": "earnings",
@@ -943,17 +911,17 @@
  },
  "recent_pending": [
   {
-   "type": "trend",
-   "date": "2026-12-23",
-   "ticker": "SMCI",
-   "entry_price": 27.32,
+   "type": "breakout",
+   "date": "2026-12-24",
+   "ticker": "AMZN",
+   "entry_price": 274.21,
    "result": "pending"
   },
   {
    "type": "trend",
-   "date": "2026-12-23",
-   "ticker": "TSLA",
-   "entry_price": 394.0,
+   "date": "2026-12-24",
+   "ticker": "SPY",
+   "entry_price": 740.23,
    "result": "pending"
   }
  ]
