@@ -2,7 +2,7 @@
 layout: post
 title: "12-29-26 SPY/ ES, QQQ/ NQ, VIX and Bitcoin Daily Market Analysis"
 kind: Daily TA
-description: "The quietest day since October. SPY, ES, QQQ and NQ all drifted red inside the same box, with Thursday's supply on top and the 50ema underneath. ES slipped back under its 100ema, QQQ lost its 200ema, VIX barely moved, and Bitcoin is back in balance under 48,840."
+description: "The quietest day since October. SPY, ES, QQQ and NQ drifted red inside the same box: Thursday's supply on top, the 50ema below. ES lost its 100ema, QQQ its 200ema, VIX barely moved, and Bitcoin is back in balance."
 image: /assets/og/2026-12-29-daily-analysis.png
 ---
 
