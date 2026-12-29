@@ -1,5 +1,5 @@
 {
- "built": "2026-12-28",
+ "built": "2026-12-29",
  "record": {
   "period": "Apr 2023 - Nov 2026",
   "sample": "about 81% of the signal days (a fair random sample; the download stopped at its cost cap)",
@@ -91,24 +91,86 @@
   }
  },
  "today": {
-  "date": "2026-12-28",
-  "label": "Dec 28, 3:40 PM check",
+  "date": "2026-12-29",
+  "label": "Dec 29, 3:40 PM check",
   "week_end": false,
   "counts": {
-   "trend": 0,
+   "trend": 4,
    "breakout": 0,
    "dip": 0
   },
-  "plays": []
+  "plays": [
+   {
+    "type": "trend",
+    "ticker": "DIA",
+    "price": 504.15,
+    "reason": "DIA: its short-term trend just turned up today.",
+    "contract": "Call at the money (about $504), the nearest expiry (within a week).",
+    "etf": true,
+    "option": "$1.90",
+    "option_contract": "504 call, exp 12/31",
+    "option_cost": 190,
+    "option_bid": "$1.81",
+    "option_spread_pct": 4.9,
+    "option_at": "3:37 PM",
+    "why": "Its short-term trend just turned up today."
+   },
+   {
+    "type": "trend",
+    "ticker": "XLE",
+    "price": 63.12,
+    "reason": "XLE: its short-term trend just turned up today.",
+    "contract": "Call at the money (about $63), the nearest expiry (within a week).",
+    "etf": true,
+    "option": "$0.38",
+    "option_contract": "63 call, exp 12/30",
+    "option_cost": 38,
+    "option_bid": "$0.31",
+    "option_spread_pct": 20.3,
+    "option_at": "3:38 PM",
+    "why": "Its short-term trend just turned up today."
+   },
+   {
+    "type": "trend",
+    "ticker": "XLF",
+    "price": 55.99,
+    "reason": "XLF: its short-term trend just turned up today.",
+    "contract": "Call at the money (about $56), the nearest expiry (within a week).",
+    "etf": true,
+    "option": "$0.16",
+    "option_contract": "56 call, exp 12/30",
+    "option_cost": 16,
+    "option_bid": "$0.13",
+    "option_spread_pct": 20.7,
+    "option_at": "3:38 PM",
+    "why": "Its short-term trend just turned up today."
+   },
+   {
+    "type": "trend",
+    "ticker": "XOM",
+    "price": 163.09,
+    "reason": "XOM: its short-term trend just turned up today.",
+    "contract": "Call at the money (about $163), the nearest expiry (within a week).",
+    "etf": false,
+    "option": "$1.55",
+    "option_contract": "162.5 call, exp 12/31",
+    "option_cost": 155,
+    "option_bid": "$1.40",
+    "option_spread_pct": 10.2,
+    "option_at": "3:38 PM",
+    "why": "Its short-term trend just turned up today."
+   }
+  ]
  },
  "recent": {
   "trend": [
    {
-    "type": "trend",
     "date": "2026-12-24",
     "ticker": "SPY",
     "entry_price": 740.23,
-    "result": "pending"
+    "next_day_move_pct": -0.22,
+    "best_move_pct": -0.15,
+    "result": "down"
    },
    {
     "date": "2026-12-23",
@@ -197,23 +259,16 @@
     "next_day_move_pct": 6.43,
     "best_move_pct": 7.66,
     "result": "up"
-   },
-   {
-    "date": "2026-12-10",
-    "ticker": "TLT",
-    "entry_price": 81.44,
-    "next_day_move_pct": 0.42,
-    "best_move_pct": 0.85,
-    "result": "up"
    }
   ],
   "breakout": [
    {
-    "type": "breakout",
     "date": "2026-12-24",
     "ticker": "AMZN",
     "entry_price": 274.21,
-    "result": "pending"
+    "next_day_move_pct": -0.06,
+    "best_move_pct": 0.27,
+    "result": "down"
    },
    {
     "date": "2026-11-27",
@@ -301,14 +356,6 @@
     "entry_price": 1273.46,
     "next_day_move_pct": 0.45,
     "best_move_pct": 1.84,
-    "result": "up"
-   },
-   {
-    "date": "2026-10-23",
-    "ticker": "XOM",
-    "entry_price": 183.21,
-    "next_day_move_pct": 0.73,
-    "best_move_pct": 0.75,
     "result": "up"
    }
   ],
@@ -711,8 +758,8 @@
   ]
  },
  "longer": {
-  "date": "2026-12-28",
-  "label": "Dec 28, 3:40 PM check",
+  "date": "2026-12-29",
+  "label": "Dec 29, 3:40 PM check",
   "plays": [],
   "open": [
    {
@@ -721,8 +768,8 @@
     "date": "2026-12-24",
     "contract": "180 call, exp 1/29",
     "bought": "12.00",
-    "day": 1,
-    "now": -16,
+    "day": 2,
+    "now": -36,
     "best": -16
    }
   ],
@@ -909,20 +956,5 @@
    }
   ]
  },
- "recent_pending": [
-  {
-   "type": "breakout",
-   "date": "2026-12-24",
-   "ticker": "AMZN",
-   "entry_price": 274.21,
-   "result": "pending"
-  },
-  {
-   "type": "trend",
-   "date": "2026-12-24",
-   "ticker": "SPY",
-   "entry_price": 740.23,
-   "result": "pending"
-  }
- ]
+ "recent_pending": []
 }
