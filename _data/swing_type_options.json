@@ -1,5 +1,5 @@
 {
- "through": "2026-12-28",
+ "through": "2026-12-30",
  "plays": {
   "trend|2026-11-12|AVGO": {
    "contract": "365 call, exp 11/13",
@@ -823,6 +823,46 @@
     -91,
     -95,
     -99
+   ]
+  },
+  "trend|2026-12-29|DIA": {
+   "contract": "504 call, exp 12/31",
+   "bought": "1.80",
+   "cells": [
+    -59,
+    -84,
+    -93,
+    -93
+   ]
+  },
+  "trend|2026-12-29|XLE": {
+   "contract": "63 call, exp 12/30",
+   "bought": "0.36",
+   "cells": [
+    -87,
+    -95,
+    -97,
+    -100
+   ]
+  },
+  "trend|2026-12-29|XLF": {
+   "contract": "56 call, exp 12/30",
+   "bought": "0.16",
+   "cells": [
+    -94,
+    -100,
+    -100,
+    -100
+   ]
+  },
+  "trend|2026-12-29|XOM": {
+   "contract": "162.5 call, exp 12/31",
+   "bought": "1.51",
+   "cells": [
+    -49,
+    -55,
+    -61,
+    -66
    ]
   }
  }
