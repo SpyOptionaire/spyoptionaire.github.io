@@ -44,7 +44,7 @@
       </a>
     </div>
     {% if latest %}<a class="tile dlatest" href="{{ latest.url | relative_url }}">
-      <span class="k">Latest analysis &middot; {{ latest.kind }} &middot; {{ latest.date | date: '%b %-d' }}</span>
+      <span class="k">Latest analysis &middot; {{ latest.label | default: latest.kind }} &middot; {{ latest.date | date: '%b %-d' }}</span>
       <b>{{ latest.title | split: '…' | first | split: '...' | first }}</b>
       <span>{{ latest.description | truncate: 220 }}</span>
     </a>{% endif %}
